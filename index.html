@@ -1046,7 +1046,7 @@
           <div class="form-group">
             <label class="form-label" for="costCategorySelect">نوع البند</label>
             <select id="costCategorySelect" class="select-control">
-              <option value="invoice">فاتورة</option>
+              <option value="invoice">الهوية</option>
               <option value="individuals">أفراد</option>
               <option value="employees">موظفين</option>
               <option value="rents">إيجارات</option>
@@ -1054,7 +1054,7 @@
             </select>
           </div>
 
-          <!-- أ) نموذج فاتورة -->
+          <!-- 1) الهوية: رقم الهوية + العدد + السعر -->
           <div id="invoiceCostForm">
             <div class="grid-3" style="margin-bottom:14px;">
               <div>
@@ -1070,60 +1070,53 @@
                 <input type="number" id="costPrice" class="input-control" placeholder="0.00" step="0.01" min="0" />
               </div>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="invoiceNoteInput">ملاحظة (اختياري)</label>
-              <input type="text" id="invoiceNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
-            </div>
           </div>
 
-          <!-- ب) نموذج (أفراد / موظفين / إيجارات) -->
+          <!-- 2) أفراد / موظفين / إيجارات: قائمة منسدلة + أزرار (+ ، تعديل ، حذف) + المبلغ + الملاحظات -->
           <div id="itemCostForm" class="hidden">
-            <div class="grid-2" style="margin-bottom:14px;">
-              <div>
-                <label class="form-label" for="costEntitySelect">الاسم</label>
-                <div class="select-action-row">
-                  <select id="costEntitySelect" class="select-control">
-                    <option value="">-- اختر الاسم --</option>
-                  </select>
-                  <button type="button" class="icon-btn add" title="إضافة اسم" onclick="openCostEntityModal()">+</button>
-                  <button type="button" class="icon-btn del" title="حذف الاسم" onclick="deleteCostEntity()">🗑</button>
-                </div>
-              </div>
-              <div>
-                <label class="form-label" for="costEntityAmount">المبلغ</label>
-                <input type="number" id="costEntityAmount" class="input-control" placeholder="0.00" step="0.01" min="0" />
+            <div class="form-group">
+              <label class="form-label" for="costEntitySelect" id="costEntityLabel">الاسم</label>
+              <div class="select-action-row">
+                <select id="costEntitySelect" class="select-control">
+                  <option value="">-- اختر الاسم --</option>
+                </select>
+                <button type="button" class="icon-btn add" title="إضافة" onclick="openCostEntityModal('add')">+</button>
+                <button type="button" class="icon-btn edit" title="تعديل" onclick="openCostEntityModal('edit')">✎</button>
+                <button type="button" class="icon-btn del" title="حذف" onclick="deleteCostEntity()">🗑</button>
               </div>
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="entityNoteInput">ملاحظة (اختياري)</label>
+              <label class="form-label" for="costEntityAmount">المبلغ</label>
+              <input type="number" id="costEntityAmount" class="input-control" placeholder="0.00" step="0.01" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="entityNoteInput">الملاحظات</label>
               <input type="text" id="entityNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
             </div>
           </div>
 
-          <!-- ج) نموذج (مصروفات أخرى - إدخال يدوي مباشر بدون قائمة أو أزرار) -->
+          <!-- 3) مصروفات أخرى: مستطيل اسم المصروف وجنبه مستطيل المبلغ فقط -->
           <div id="otherCostForm" class="hidden">
             <div class="grid-2" style="margin-bottom:14px;">
               <div>
-                <label class="form-label" for="otherExpenseNameInput">البيان / البند</label>
-                <input type="text" id="otherExpenseNameInput" class="input-control" placeholder="اكتب المصروف يدوياً..." />
+                <label class="form-label" for="otherExpenseNameInput">اسم المصروف</label>
+                <input type="text" id="otherExpenseNameInput" class="input-control" placeholder="اكتب اسم المصروف..." />
               </div>
               <div>
                 <label class="form-label" for="otherExpenseAmountInput">المبلغ</label>
                 <input type="number" id="otherExpenseAmountInput" class="input-control" placeholder="0.00" step="0.01" min="0" />
               </div>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="otherExpenseNoteInput">ملاحظة (اختياري)</label>
-              <input type="text" id="otherExpenseNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
-            </div>
           </div>
 
           <button type="button" id="saveCostBtn" class="btn btn-primary btn-full">حفظ</button>
         </div>
 
-        <!-- فلتر مصروفات (لفاتورة) -->
+        <!-- فلتر مصروفات (للهوية) -->
         <div id="invoiceFilterSection" class="filter-section">
-          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر الفواتير</div>
+          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر الهوية</div>
           <div class="grid-2">
             <div>
               <label class="form-label" for="filterCostId">بحث برقم الهوية</label>
@@ -1167,7 +1160,7 @@
           <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر المصروفات الأخرى</div>
           <div class="grid-2">
             <div>
-              <label class="form-label" for="filterOtherName">بحث بالاسم</label>
+              <label class="form-label" for="filterOtherName">بحث باسم المصروف</label>
               <input type="text" id="filterOtherName" class="input-control" placeholder="اكتب للبحث..." />
             </div>
             <div>
@@ -1186,7 +1179,7 @@
           <button type="button" class="inline-note-close" onclick="hideCostNote()">إخفاء</button>
         </div>
 
-        <!-- سجل المصروفات (لفاتورة) -->
+        <!-- سجل المصروفات (للهوية) -->
         <div id="invoiceTableWrap" class="table-wrap">
           <table>
             <thead>
@@ -1222,7 +1215,7 @@
           <table>
             <thead>
               <tr>
-                <th>الاسم</th>
+                <th>اسم المصروف</th>
                 <th>المبلغ</th>
                 <th>التاريخ</th>
                 <th style="text-align:left;">إجراءات</th>
@@ -1292,7 +1285,7 @@
     ].map((e) => e.toLowerCase().trim());
 
     const COST_CATEGORY_LABELS = {
-      invoice: "فاتورة",
+      invoice: "الهوية",
       individuals: "أفراد",
       employees: "موظفين",
       rents: "إيجارات",
@@ -1349,7 +1342,7 @@
       editingCostId: null,
       editingEntityCostId: null,
       editingPaymentId: null,
-      modalContext: { type: null, mode: null, id: null }
+      modalContext: { type: null, mode: null, id: null, category: null }
     };
 
     function getCurrentMonthString(dateObj = new Date()) {
@@ -1700,7 +1693,7 @@
       renderSimpleDropdown("filterCostEntity", items, "الكل", true);
     }
 
-    // ==================== إدارة القوائم المنسدلة (مبيعات) ====================
+    // ==================== إدارة القوائم المنسدلة (مبيعات + بنود المصروفات) ====================
     const collectionLabels = {
       customers: "العميل",
       simTypes: "نوع الشريحة",
@@ -1739,12 +1732,32 @@
       setTimeout(() => modalInput.focus(), 50);
     };
 
-    window.openCostEntityModal = function () {
+    window.openCostEntityModal = function (mode = "add") {
       const cat = state.activeCostCategory;
       if (cat === "invoice" || cat === "other") return;
-      state.modalContext = { type: "costEntities", mode: "add", id: null, category: cat };
-      document.getElementById("modalTitle").textContent = `إضافة اسم (${COST_CATEGORY_LABELS[cat]})`;
-      document.getElementById("modalInput").value = "";
+      const catLabel = COST_CATEGORY_LABELS[cat] || "البند";
+      const sel = document.getElementById("costEntitySelect");
+      const selectedName = sel.value;
+
+      if (mode === "edit") {
+        if (!selectedName) {
+          showToast(`اختر الاسم (${catLabel}) أولاً للتعديل`);
+          return;
+        }
+        const match = state.entityNames.find((x) => x.category === cat && x.name === selectedName);
+        if (!match) {
+          showToast("تعذر العثور على الاسم");
+          return;
+        }
+        state.modalContext = { type: "costEntities", mode: "edit", id: match.id, category: cat, oldName: selectedName };
+        document.getElementById("modalTitle").textContent = `تعديل اسم (${catLabel})`;
+        document.getElementById("modalInput").value = selectedName;
+      } else {
+        state.modalContext = { type: "costEntities", mode: "add", id: null, category: cat, oldName: null };
+        document.getElementById("modalTitle").textContent = `إضافة اسم (${catLabel})`;
+        document.getElementById("modalInput").value = "";
+      }
+
       document.getElementById("masterModal").classList.remove("hidden");
       setTimeout(() => document.getElementById("modalInput").focus(), 50);
     };
@@ -1763,11 +1776,19 @@
       const { type, mode, id, category } = state.modalContext;
       try {
         if (type === "costEntities") {
-          await addDoc(collection(db, "costEntities"), { name: val, category });
-          setTimeout(() => {
-            document.getElementById("costEntitySelect").value = val;
-          }, 150);
-          showToast("تمت الإضافة بنجاح");
+          if (mode === "edit" && id) {
+            await updateDoc(doc(db, "costEntities", id), { name: val });
+            setTimeout(() => {
+              document.getElementById("costEntitySelect").value = val;
+            }, 150);
+            showToast("تم التعديل بنجاح");
+          } else {
+            await addDoc(collection(db, "costEntities"), { name: val, category });
+            setTimeout(() => {
+              document.getElementById("costEntitySelect").value = val;
+            }, 150);
+            showToast("تمت الإضافة بنجاح");
+          }
         } else if (mode === "add") {
           const docRef = await addDoc(collection(db, type), { name: val });
           setTimeout(() => {
@@ -2151,6 +2172,7 @@
         resetOtherCostForm();
         renderOtherCostTable();
       } else {
+        document.getElementById("costEntityLabel").textContent = `الاسم (${label})`;
         resetEntityCostForm();
         document.getElementById("entityFilterTitle").textContent = `فلتر (${label})`;
         renderCostEntityDropdowns();
@@ -2162,16 +2184,15 @@
       switchCostCategory(e.target.value);
     });
 
-    // ==================== 1. بند فاتورة (مصروفات) ====================
+    // ==================== 1. بند الهوية (مصروفات) ====================
     function resetCostForm() {
       state.editingCostId = null;
-      document.getElementById("costSectionHeaderTitle").textContent = "إضافة مصروفات - فاتورة";
+      document.getElementById("costSectionHeaderTitle").textContent = "إضافة مصروفات - الهوية";
       document.getElementById("cancelCostEditBtn").classList.add("hidden");
       document.getElementById("saveCostBtn").textContent = "حفظ";
       document.getElementById("costIdNumber").value = "";
       document.getElementById("costQty").value = "";
       document.getElementById("costPrice").value = "";
-      document.getElementById("invoiceNoteInput").value = "";
     }
 
     document.getElementById("cancelCostEditBtn").addEventListener("click", () => {
@@ -2188,7 +2209,6 @@
       const idNumber = document.getElementById("costIdNumber").value.trim();
       const qty = Number(document.getElementById("costQty").value);
       const price = Number(document.getElementById("costPrice").value);
-      const note = document.getElementById("invoiceNoteInput").value.trim();
 
       if (!idNumber) {
         showToast("يرجى إدخال رقم الهوية");
@@ -2199,8 +2219,7 @@
       const payload = {
         idNumber,
         qty: isNaN(qty) ? 0 : qty,
-        price: isNaN(price) ? 0 : price,
-        note
+        price: isNaN(price) ? 0 : price
       };
 
       if (state.editingCostId) {
@@ -2222,16 +2241,15 @@
       costCategorySelect.value = "invoice";
       switchCostCategory("invoice");
       state.editingCostId = id;
-      document.getElementById("costSectionHeaderTitle").textContent = "تعديل فاتورة";
+      document.getElementById("costSectionHeaderTitle").textContent = "تعديل - الهوية";
       document.getElementById("cancelCostEditBtn").classList.remove("hidden");
       document.getElementById("costIdNumber").value = rec.idNumber || "";
       document.getElementById("costQty").value = rec.qty ?? "";
       document.getElementById("costPrice").value = rec.price ?? "";
-      document.getElementById("invoiceNoteInput").value = rec.note || "";
     };
 
     window.deleteCostRecord = async function (id) {
-      if (!confirm("هل تريد حذف سجل الفاتورة؟")) return;
+      if (!confirm("هل تريد حذف هذا السجل؟")) return;
       try {
         await deleteDoc(doc(db, "costRecords", id));
         hideCostNote();
@@ -2259,7 +2277,7 @@
       const tbody = document.getElementById("costTableBody");
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">لا توجد سجلات فواتير</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">لا توجد سجلات</td></tr>`;
         document.getElementById("costTotalQty").textContent = "0";
         document.getElementById("costTotalPrice").textContent = "0";
         return;
@@ -2272,11 +2290,6 @@
           totalQty += rowQty;
           totalPrice += rowQty * rowPrice;
 
-          const hasNote = Boolean(rec.note && String(rec.note).trim());
-          const noteBtn = hasNote
-            ? `<button type="button" class="mini-btn note" title="عرض الملاحظة" data-label="${escapeAttrText(rec.idNumber || "فاتورة")}" data-note="${escapeAttrText(rec.note)}" onclick="showInlineNote(this.dataset.label, this.dataset.note)">📝</button>`
-            : "";
-
           return `
             <tr>
               <td><strong>${rec.idNumber || "-"}</strong></td>
@@ -2285,7 +2298,6 @@
               <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
               <td>
                 <div class="row-actions">
-                  ${noteBtn}
                   <button type="button" class="mini-btn edit" title="تعديل" onclick="editCostRecord('${rec.id}')">✎</button>
                   <button type="button" class="mini-btn del" title="حذف" onclick="deleteCostRecord('${rec.id}')">🗑</button>
                 </div>
@@ -2348,7 +2360,7 @@
       resetEntityCostForm();
     }
 
-    // ==================== 3. بند (مصروفات أخرى - إدخال يدوي مباشر) ====================
+    // ==================== 3. بند (مصروفات أخرى - اسم المصروف والمبلغ فقط) ====================
     function resetOtherCostForm() {
       state.editingEntityCostId = null;
       document.getElementById("costSectionHeaderTitle").textContent = "إضافة مصروفات - مصروفات أخرى";
@@ -2356,13 +2368,11 @@
       document.getElementById("saveCostBtn").textContent = "حفظ";
       document.getElementById("otherExpenseNameInput").value = "";
       document.getElementById("otherExpenseAmountInput").value = "";
-      document.getElementById("otherExpenseNoteInput").value = "";
     }
 
     async function saveOtherCost() {
       const name = document.getElementById("otherExpenseNameInput").value.trim();
       const amount = Number(document.getElementById("otherExpenseAmountInput").value);
-      const note = document.getElementById("otherExpenseNoteInput").value.trim();
 
       if (!name) {
         showToast("يرجى كتابة اسم المصروف");
@@ -2378,7 +2388,7 @@
         category: "other",
         entityName: name,
         amount,
-        note
+        note: ""
       };
 
       if (state.editingEntityCostId) {
@@ -2421,7 +2431,6 @@
       if (cat === "other") {
         document.getElementById("otherExpenseNameInput").value = rec.entityName || "";
         document.getElementById("otherExpenseAmountInput").value = rec.amount ?? "";
-        document.getElementById("otherExpenseNoteInput").value = rec.note || "";
       } else {
         document.getElementById("costEntitySelect").value = rec.entityName || "";
         document.getElementById("costEntityAmount").value = rec.amount ?? "";
@@ -2523,11 +2532,6 @@
           const amt = Number(rec.amount) || 0;
           totalAmount += amt;
 
-          const hasNote = Boolean(rec.note && String(rec.note).trim());
-          const noteBtn = hasNote
-            ? `<button type="button" class="mini-btn note" title="عرض الملاحظة" data-label="${escapeAttrText(rec.entityName || "")}" data-note="${escapeAttrText(rec.note)}" onclick="showInlineNote(this.dataset.label, this.dataset.note)">📝</button>`
-            : "";
-
           return `
             <tr>
               <td><strong>${rec.entityName || "-"}</strong></td>
@@ -2535,7 +2539,6 @@
               <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
               <td>
                 <div class="row-actions">
-                  ${noteBtn}
                   <button type="button" class="mini-btn edit" title="تعديل" onclick="editEntityCostRecord('${rec.id}')">✎</button>
                   <button type="button" class="mini-btn del" title="حذف" onclick="deleteEntityCostRecord('${rec.id}')">🗑</button>
                 </div>
