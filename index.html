@@ -666,15 +666,19 @@
 
 
 
-    /* ملخص الشهر الحالي تحت التابات الرئيسية */
+    /* شريط الملخص + فلتر الشهر الأنيق */
 
-    .monthly-summary-grid {
+    .summary-wrapper {
 
-      display: grid;
+      background: var(--bg-surface);
 
-      grid-template-columns: repeat(3, 1fr);
+      border-radius: var(--radius-md);
 
-      gap: 12px;
+      padding: 12px 14px;
+
+      border: 1px solid var(--border-color);
+
+      box-shadow: var(--shadow-sm);
 
       margin-bottom: 18px;
 
@@ -682,23 +686,123 @@
 
 
 
-    .summary-metric-card {
+    .summary-topbar {
 
-      background: var(--bg-surface);
+      display: flex;
 
-      border-radius: var(--radius-md);
+      align-items: center;
 
-      padding: 13px 16px;
+      justify-content: space-between;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      margin-bottom: 10px;
+
+      padding-bottom: 8px;
+
+      border-bottom: 1px solid #f1f5f9;
+
+    }
+
+
+
+    .summary-topbar-title {
+
+      font-size: 0.85rem;
+
+      font-weight: 800;
+
+      color: var(--text-muted);
+
+    }
+
+
+
+    .summary-month-picker {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      background: var(--bg-subtle);
 
       border: 1px solid var(--border-color);
 
-      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+
+      padding: 3px 10px;
+
+    }
+
+
+
+    .summary-month-picker label {
+
+      font-size: 0.78rem;
+
+      font-weight: 700;
+
+      color: var(--text-muted);
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .summary-month-picker input[type="month"] {
+
+      border: none;
+
+      background: transparent;
+
+      font-family: 'Cairo', sans-serif;
+
+      font-size: 0.8rem;
+
+      font-weight: 700;
+
+      color: var(--text-main);
+
+      outline: none;
+
+      cursor: pointer;
+
+      height: 26px;
+
+    }
+
+
+
+    .monthly-summary-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 10px;
+
+    }
+
+
+
+    .summary-metric-card {
+
+      border-radius: var(--radius-sm);
+
+      padding: 11px 14px;
+
+      border: 1px solid var(--border-color);
 
       display: flex;
 
       flex-direction: column;
 
-      gap: 4px;
+      gap: 2px;
 
     }
 
@@ -736,7 +840,7 @@
 
     .summary-metric-label {
 
-      font-size: 0.88rem;
+      font-size: 0.84rem;
 
       font-weight: 700;
 
@@ -770,7 +874,7 @@
 
     .summary-metric-value {
 
-      font-size: 1.35rem;
+      font-size: 1.3rem;
 
       font-weight: 800;
 
@@ -860,6 +964,64 @@
 
 
 
+    /* تابات سجل الدفعات والمديونيات */
+
+    .records-tabs-bar {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      margin-bottom: 14px;
+
+      border-bottom: 1px solid var(--border-color);
+
+      padding-bottom: 10px;
+
+    }
+
+
+
+    .record-tab-btn {
+
+      padding: 7px 13px;
+
+      border-radius: var(--radius-sm);
+
+      border: 1px solid var(--border-color);
+
+      background: var(--bg-subtle);
+
+      font-family: 'Cairo', sans-serif;
+
+      font-size: 0.84rem;
+
+      font-weight: 700;
+
+      color: var(--text-main);
+
+      cursor: pointer;
+
+      transition: all 0.2s ease;
+
+    }
+
+
+
+    .record-tab-btn.active {
+
+      background: var(--primary);
+
+      color: #ffffff;
+
+      border-color: var(--primary);
+
+    }
+
+
+
     /* البطاقات والنماذج */
 
     .card {
@@ -918,7 +1080,7 @@
 
 
 
-    /* صف المبيعات: تكبير المدة وخصم نفس القيمة من اسم العميل، وتصغير الرمز والعدد */
+    /* صف المبيعات */
 
     .sales-form-grid {
 
@@ -1080,8 +1242,6 @@
 
 
 
-    /* إزالة أسهم الزيادة والنقصان من حقل العدد */
-
     input.no-spinners::-webkit-outer-spin-button,
 
     input.no-spinners::-webkit-inner-spin-button {
@@ -1216,7 +1376,7 @@
 
       border-collapse: collapse;
 
-      min-width: 680px;
+      min-width: 640px;
 
       background: #ffffff;
 
@@ -1300,7 +1460,47 @@
 
 
 
-    /* نافذة منبثقة لإدارة الأسماء والمدد وأنواع الشرائح */
+    .badge-debt {
+
+      display: inline-block;
+
+      padding: 2px 8px;
+
+      border-radius: 999px;
+
+      font-weight: 800;
+
+      font-size: 0.8rem;
+
+      background: var(--warning-bg);
+
+      color: var(--warning);
+
+    }
+
+
+
+    .badge-paid {
+
+      display: inline-block;
+
+      padding: 2px 8px;
+
+      border-radius: 999px;
+
+      font-weight: 800;
+
+      font-size: 0.8rem;
+
+      background: var(--success-bg);
+
+      color: var(--success);
+
+    }
+
+
+
+    /* نافذة منبثقة */
 
     .modal-backdrop {
 
@@ -1442,7 +1642,7 @@
 
       .summary-metric-card {
 
-        padding: 10px 12px;
+        padding: 9px 11px;
 
       }
 
@@ -1510,6 +1710,12 @@
 
       }
 
+      .summary-wrapper {
+
+        padding: 10px;
+
+      }
+
       .monthly-summary-grid {
 
         grid-template-columns: 1fr;
@@ -1526,7 +1732,7 @@
 
         justify-content: space-between;
 
-        padding: 10px 14px;
+        padding: 9px 12px;
 
       }
 
@@ -1539,6 +1745,18 @@
         padding: 8px 8px;
 
         font-size: 0.82rem;
+
+      }
+
+      .record-tab-btn {
+
+        flex: 1 1 46%;
+
+        text-align: center;
+
+        font-size: 0.79rem;
+
+        padding: 7px 8px;
 
       }
 
@@ -1684,35 +1902,55 @@
 
 
 
-      <!-- ملخص الشهر الحالي تحت التابات الرئيسية -->
+      <!-- ملخص الشهر مع فلتر المدة بالشهر -->
 
-      <section class="monthly-summary-grid" aria-label="ملخص الشهر الحالي">
+      <section class="summary-wrapper" aria-label="ملخص الإيرادات والمصروفات والمديونيات">
 
-        <div class="summary-metric-card revenue-card">
+        <div class="summary-topbar">
 
-          <span class="summary-metric-label">إجمالي الإيرادات (الشهر الحالي)</span>
+          <span class="summary-topbar-title">ملخص الحركة المالية</span>
 
-          <span id="current-month-revenue" class="summary-metric-value">0.00</span>
+          <div class="summary-month-picker">
 
-        </div>
+            <label for="summary-month-filter">الشهر:</label>
 
+            <input type="month" id="summary-month-filter" />
 
-
-        <div class="summary-metric-card expense-card">
-
-          <span class="summary-metric-label">إجمالي المصروفات (الشهر الحالي)</span>
-
-          <span id="current-month-expense" class="summary-metric-value">0.00</span>
+          </div>
 
         </div>
 
 
 
-        <div class="summary-metric-card debt-card">
+        <div class="monthly-summary-grid">
 
-          <span class="summary-metric-label">إجمالي مديونيات العملاء (الشهر الحالي)</span>
+          <div class="summary-metric-card revenue-card">
 
-          <span id="current-month-debt" class="summary-metric-value">0.00</span>
+            <span class="summary-metric-label">إجمالي الإيرادات</span>
+
+            <span id="current-month-revenue" class="summary-metric-value">0.00</span>
+
+          </div>
+
+
+
+          <div class="summary-metric-card expense-card">
+
+            <span class="summary-metric-label">إجمالي المصروفات</span>
+
+            <span id="current-month-expense" class="summary-metric-value">0.00</span>
+
+          </div>
+
+
+
+          <div class="summary-metric-card debt-card">
+
+            <span class="summary-metric-label">إجمالي مديونيات العملاء</span>
+
+            <span id="current-month-debt" class="summary-metric-value">0.00</span>
+
+          </div>
 
         </div>
 
@@ -1778,7 +2016,7 @@
 
                   <label for="sales-code">الرمز</label>
 
-                  <input type="text" id="sales-code" class="form-control sales-compact-input draft-field" maxlength="4" placeholder="0000" />
+                  <input type="text" id="sales-code" class="form-control sales-compact-input draft-field" maxlength="4" placeholder="" />
 
                 </div>
 
@@ -2082,9 +2320,23 @@
 
           <div class="card">
 
-            <h2 class="card-title">سجل الدفعات المسددة</h2>
+            <div class="records-tabs-bar" role="tablist">
 
-            <div class="table-responsive">
+              <button type="button" id="rec-tab-paid-list" class="record-tab-btn active">سجل الدفعات المسددة</button>
+
+              <button type="button" id="rec-tab-current-debt" class="record-tab-btn">إجمالي المديونية</button>
+
+              <button type="button" id="rec-tab-total-paid" class="record-tab-btn">إجمالي السداد</button>
+
+              <button type="button" id="rec-tab-prev-debt" class="record-tab-btn">مديونية سابقة</button>
+
+            </div>
+
+
+
+            <!-- 1. سجل الدفعات المسددة -->
+
+            <div id="rec-view-paid-list" class="table-responsive">
 
               <table>
 
@@ -2128,13 +2380,159 @@
 
             </div>
 
+
+
+            <!-- 2. إجمالي المديونية (الشهر الحالي) -->
+
+            <div id="rec-view-current-debt" class="table-responsive hidden">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+
+                    <th>العميل</th>
+
+                    <th>فواتير الشهر الحالي</th>
+
+                    <th>سداد الشهر الحالي</th>
+
+                    <th>صافي مديونية الشهر الحالي</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="current-debt-tbody">
+
+                  <tr><td colspan="4" class="empty-row">لا توجد بيانات</td></tr>
+
+                </tbody>
+
+                <tfoot>
+
+                  <tr>
+
+                    <td>الإجمالي</td>
+
+                    <td id="cdebt-foot-sales">0.00</td>
+
+                    <td id="cdebt-foot-paid">0.00</td>
+
+                    <td id="cdebt-foot-net">0.00</td>
+
+                  </tr>
+
+                </tfoot>
+
+              </table>
+
+            </div>
+
+
+
+            <!-- 3. إجمالي السداد -->
+
+            <div id="rec-view-total-paid" class="table-responsive hidden">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+
+                    <th>العميل</th>
+
+                    <th>عدد الدفعات</th>
+
+                    <th>إجمالي السداد</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="total-paid-tbody">
+
+                  <tr><td colspan="3" class="empty-row">لا توجد بيانات</td></tr>
+
+                </tbody>
+
+                <tfoot>
+
+                  <tr>
+
+                    <td>الإجمالي</td>
+
+                    <td id="tpaid-foot-count">0</td>
+
+                    <td id="tpaid-foot-amount">0.00</td>
+
+                  </tr>
+
+                </tfoot>
+
+              </table>
+
+            </div>
+
+
+
+            <!-- 4. مديونية سابقة -->
+
+            <div id="rec-view-prev-debt" class="table-responsive hidden">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+
+                    <th>العميل</th>
+
+                    <th>إجمالي الفواتير السابقة</th>
+
+                    <th>إجمالي السداد السابق</th>
+
+                    <th>المديونية السابقة المتبقية</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="prev-debt-tbody">
+
+                  <tr><td colspan="4" class="empty-row">لا توجد مديونيات سابقة</td></tr>
+
+                </tbody>
+
+                <tfoot>
+
+                  <tr>
+
+                    <td>الإجمالي</td>
+
+                    <td id="pdebt-foot-sales">0.00</td>
+
+                    <td id="pdebt-foot-paid">0.00</td>
+
+                    <td id="pdebt-foot-net">0.00</td>
+
+                  </tr>
+
+                </tfoot>
+
+              </table>
+
+            </div>
+
           </div>
 
         </div>
 
 
 
-        <!-- تبويب فرعي: تعويضات (تحت الإيرادات: قائمة العملاء + العدد بدون السعر والإجمالي) -->
+        <!-- تبويب فرعي: تعويضات -->
 
         <div id="panel-compensations" class="hidden">
 
@@ -2812,7 +3210,7 @@
 
                     <select id="rents-name" class="form-control draft-field" required>
 
-                      <option value="">-- اختر الإيجار --</option>
+                      <option value="">اختر</option>
 
                     </select>
 
@@ -3324,11 +3722,7 @@
 
       doc,
 
-      onSnapshot,
-
-      query,
-
-      orderBy
+      onSnapshot
 
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -3362,9 +3756,9 @@
 
 
 
-    const NAV_STORAGE_KEY = "rev_exp_last_nav_v3";
+    const NAV_STORAGE_KEY = "rev_exp_last_nav_v4";
 
-    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v3";
+    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v4";
 
 
 
@@ -3425,8 +3819,6 @@
     let isRestoringDrafts = false;
 
 
-
-    // أدوات مساعدة للتاريخ والأرقام
 
     function getTodayDateString() {
 
@@ -3562,6 +3954,8 @@
 
       [
 
+        "summary-month-filter",
+
         "sales-filter-month",
 
         "payments-filter-month",
@@ -3592,9 +3986,9 @@
 
 
 
-    // حفظ واستعادة آخر مكان مفتوح في المتصفح
+    // حفظ واستعادة آخر مكان مفتوح
 
-    function saveNavState(mainTab, revenueSubTab, expenseSubTab) {
+    function saveNavState(mainTab, revenueSubTab, expenseSubTab, recordSubTab) {
 
       try {
 
@@ -3606,7 +4000,9 @@
 
           revenueSubTab: revenueSubTab ?? current.revenueSubTab ?? "subtab-sales",
 
-          expenseSubTab: expenseSubTab ?? current.expenseSubTab ?? "subtab-id-invoices"
+          expenseSubTab: expenseSubTab ?? current.expenseSubTab ?? "subtab-id-invoices",
+
+          recordSubTab: recordSubTab ?? current.recordSubTab ?? "rec-tab-paid-list"
 
         };
 
@@ -3634,7 +4030,7 @@
 
 
 
-    // حفظ واستعادة المسودات أثناء الكتابة لمنع ضياع البيانات عند إغلاق المتصفح
+    // حفظ واستعادة المسودات أثناء الكتابة
 
     const draftFieldIds = [
 
@@ -3952,6 +4348,18 @@
 
       }
 
+      for (const [key, val] of Object.entries(data)) {
+
+        if (key !== "createdAt" && key !== "id" && (typeof val === "string" || typeof val === "number")) {
+
+          const s = String(val).trim();
+
+          if (s) return s;
+
+        }
+
+      }
+
       return "";
 
     }
@@ -3970,61 +4378,41 @@
 
 
 
+    // قراءة مباشرة من Firestore بدون orderBy حتى لا تُستبعد المستندات التي لا تحتوي على createdAt
+
     function subscribeCollection(colName, onData, labelCandidates) {
 
       const ref = collection(db, colName);
 
-      const q = query(ref, orderBy("createdAt", "desc"));
-
-
-
-      const handleSnapshot = (snap) => {
-
-        const rows = snap.docs.map((d) => {
-
-          const data = d.data();
-
-          const resolvedName = labelCandidates ? extractLabelFromDoc(data, labelCandidates) : (data.name || "");
-
-          return { id: d.id, ...data, name: resolvedName };
-
-        });
-
-        rows.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-
-        onData(rows);
-
-        recomputeAll();
-
-      };
-
-
-
       const unsub = onSnapshot(
 
-        q,
+        ref,
 
-        handleSnapshot,
+        (snap) => {
 
-        () => {
+          const rows = snap.docs.map((d) => {
 
-          const fallbackUnsub = onSnapshot(
+            const data = d.data();
 
-            ref,
+            const resolvedName = labelCandidates ? extractLabelFromDoc(data, labelCandidates) : (data.name || "");
 
-            handleSnapshot,
+            return { id: d.id, ...data, name: resolvedName };
 
-            (err2) => {
+          });
 
-              console.error(colName, err2);
+          rows.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
 
-              showToast(`خطأ في تحميل بيانات ${colName}`, true);
+          onData(rows);
 
-            }
+          recomputeAll();
 
-          );
+        },
 
-          unsubscribers.push(fallbackUnsub);
+        (err) => {
+
+          console.error(colName, err);
+
+          showToast(`خطأ في تحميل بيانات ${colName}`, true);
 
         }
 
@@ -4102,15 +4490,13 @@
 
         state.rents_list = rows;
 
-        populateEntitySelect("rents-name", "rents-filter-name", rows, "-- اختر الإيجار --");
+        populateEntitySelect("rents-name", "rents-filter-name", rows, "اختر");
 
         restoreDrafts();
 
       });
 
 
-
-      // ربط المبيعات بمجموعة sarfRecords الفعلية مع دعم السجلات السابقة والجديدة
 
       subscribeCollection("sarfRecords", (rows) => {
 
@@ -4147,8 +4533,6 @@
       });
 
 
-
-      // ربط سداد الدفعات بمجموعة paymentRecords الفعلية
 
       subscribeCollection("paymentRecords", (rows) => {
 
@@ -4232,7 +4616,7 @@
 
 
 
-    // تعبئة قوائم العملاء والمدد وأنواع الشرائح والأسماء
+    // تعبئة القوائم المنسدلة
 
     function populateCustomerSelects() {
 
@@ -4450,7 +4834,7 @@
 
 
 
-    // إدارة أزرار (+ ، ✎ ، 🗑) للقوائم المنسدلة
+    // إدارة أزرار (+ ، ✎ ، 🗑)
 
     const entityModal = document.getElementById("entity-modal");
 
@@ -4650,7 +5034,7 @@
 
 
 
-    // التنقل بين التابات الرئيسية والفرعية
+    // التنقل بين التابات الرئيسية والفرعية وتابات الدفعات
 
     const tabRevenue = document.getElementById("tab-revenue");
 
@@ -4692,6 +5076,20 @@
 
 
 
+    const recordSubTabs = [
+
+      { btn: "rec-tab-paid-list", view: "rec-view-paid-list" },
+
+      { btn: "rec-tab-current-debt", view: "rec-view-current-debt" },
+
+      { btn: "rec-tab-total-paid", view: "rec-view-total-paid" },
+
+      { btn: "rec-tab-prev-debt", view: "rec-view-prev-debt" }
+
+    ];
+
+
+
     function activateMainTab(tabName) {
 
       if (tabName === "expense") {
@@ -4704,7 +5102,7 @@
 
         sectionRevenue.classList.add("hidden");
 
-        saveNavState("expense", null, null);
+        saveNavState("expense", null, null, null);
 
       } else {
 
@@ -4716,7 +5114,7 @@
 
         sectionExpense.classList.add("hidden");
 
-        saveNavState("revenue", null, null);
+        saveNavState("revenue", null, null, null);
 
       }
 
@@ -4736,7 +5134,7 @@
 
       });
 
-      saveNavState(null, target.btn, null);
+      saveNavState(null, target.btn, null, null);
 
     }
 
@@ -4754,7 +5152,25 @@
 
       });
 
-      saveNavState(null, null, target.btn);
+      saveNavState(null, null, target.btn, null);
+
+    }
+
+
+
+    function activateRecordSubTab(btnId) {
+
+      const target = recordSubTabs.find((x) => x.btn === btnId) || recordSubTabs[0];
+
+      recordSubTabs.forEach((item) => {
+
+        document.getElementById(item.btn).classList.toggle("active", item.btn === target.btn);
+
+        document.getElementById(item.view).classList.toggle("hidden", item.view !== target.view);
+
+      });
+
+      saveNavState(null, null, null, target.btn);
 
     }
 
@@ -4767,6 +5183,8 @@
       activateRevenueSubTab(saved.revenueSubTab || "subtab-sales");
 
       activateExpenseSubTab(saved.expenseSubTab || "subtab-id-invoices");
+
+      activateRecordSubTab(saved.recordSubTab || "rec-tab-paid-list");
 
       activateMainTab(saved.mainTab || "revenue");
 
@@ -4796,7 +5214,15 @@
 
 
 
-    // حسابات الإجمالي التلقائية لنماذج (العدد × السعر)
+    recordSubTabs.forEach(({ btn }) => {
+
+      document.getElementById(btn).addEventListener("click", () => activateRecordSubTab(btn));
+
+    });
+
+
+
+    // حسابات الإجمالي التلقائية
 
     function bindMultiplication(inputClass, qtyId, priceId, totalId) {
 
@@ -4830,8 +5256,6 @@
 
 
 
-    // السماح بكتابة أرقام ونقطة عشرية فقط في حقول العدد بدون أسهم
-
     ["sales-qty", "comp-qty"].forEach((id) => {
 
       const el = document.getElementById(id);
@@ -4850,7 +5274,7 @@
 
 
 
-    // ================= عمليات المبيعات (sarfRecords) =================
+    // ================= عمليات المبيعات =================
 
     const salesForm = document.getElementById("sales-form");
 
@@ -5090,7 +5514,7 @@
 
 
 
-    // ================= عمليات سداد دفعات العملاء (paymentRecords) =================
+    // ================= عمليات سداد دفعات العملاء =================
 
     const paymentsForm = document.getElementById("payments-form");
 
@@ -5246,7 +5670,7 @@
 
 
 
-    // ================= عمليات التعويضات (تحت الإيرادات: عميل + عدد + تاريخ) =================
+    // ================= عمليات التعويضات =================
 
     const compForm = document.getElementById("comp-form");
 
@@ -6012,9 +6436,11 @@
 
 
 
-    // ربط مستمعات الفلاتر لتحديث الجداول فوراً
+    // ربط مستمعات الفلاتر
 
     [
+
+      "summary-month-filter",
 
       "sales-filter-customer",
 
@@ -6068,13 +6494,11 @@
 
 
 
-    // عرض الجداول وحساب أرقام الشهر الحالي
-
     function recomputeAll() {
 
       renderSalesTable();
 
-      renderPaymentsTable();
+      renderPaymentsAndDebtsTables();
 
       renderCompTable();
 
@@ -6198,15 +6622,21 @@
 
 
 
-    function renderPaymentsTable() {
+    // جداول سجل الدفعات المسددة + إجمالي المديونية + إجمالي السداد + مديونية سابقة
+
+    function renderPaymentsAndDebtsTables() {
 
       const filterCust = document.getElementById("payments-filter-customer").value;
 
       const filterMonth = document.getElementById("payments-filter-month").value;
 
+      const currentMonth = getCurrentMonthString();
 
 
-      const rows = state.payments.filter((item) => {
+
+      // 1. سجل الدفعات المسددة
+
+      const paidRows = state.payments.filter((item) => {
 
         if (!matchesCustomerFilter(item, filterCust)) return false;
 
@@ -6222,13 +6652,13 @@
 
       const tbody = document.getElementById("payments-tbody");
 
-      if (!rows.length) {
+      if (!paidRows.length) {
 
         tbody.innerHTML = `<tr><td colspan="4" class="empty-row">لا توجد دفعات مطابقة</td></tr>`;
 
       } else {
 
-        tbody.innerHTML = rows
+        tbody.innerHTML = paidRows
 
           .map((item) => {
 
@@ -6268,9 +6698,243 @@
 
 
 
-      const sumAmount = rows.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const sumAmount = paidRows.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
 
       document.getElementById("payments-foot-amount").textContent = formatNumber(sumAmount);
+
+
+
+      // تجميع العملاء المراد عرضهم في تقارير المديونية والسداد
+
+      const relevantCustomers = filterCust
+
+        ? state.customers.filter((c) => c.id === filterCust)
+
+        : state.customers;
+
+
+
+      // 2. إجمالي المديونية (الشهر الحالي)
+
+      let totalCurSales = 0;
+
+      let totalCurPaid = 0;
+
+      let totalCurNet = 0;
+
+      const currentDebtRowsHtml = relevantCustomers
+
+        .map((c) => {
+
+          const cSales = state.sales
+
+            .filter((s) => matchesCustomerFilter(s, c.id) && (s.date || "").startsWith(currentMonth))
+
+            .reduce((acc, s) => acc + ((Number(s.qty) || 0) * (Number(s.price) || 0)), 0);
+
+          const cPaid = state.payments
+
+            .filter((p) => matchesCustomerFilter(p, c.id) && (p.month || (p.date || "").slice(0, 7)) === currentMonth)
+
+            .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+
+          const cNet = cSales - cPaid;
+
+
+
+          if (cSales === 0 && cPaid === 0 && !filterCust) return "";
+
+          totalCurSales += cSales;
+
+          totalCurPaid += cPaid;
+
+          totalCurNet += cNet;
+
+
+
+          return `
+
+            <tr>
+
+              <td>${escapeHtml(c.name)}</td>
+
+              <td>${formatNumber(cSales)}</td>
+
+              <td>${formatNumber(cPaid)}</td>
+
+              <td><span class="${cNet > 0 ? "badge-debt" : "badge-paid"}">${formatNumber(cNet)}</span></td>
+
+            </tr>
+
+          `;
+
+        })
+
+        .filter(Boolean)
+
+        .join("");
+
+
+
+      document.getElementById("current-debt-tbody").innerHTML =
+
+        currentDebtRowsHtml || `<tr><td colspan="4" class="empty-row">لا توجد مديونيات للشهر الحالي</td></tr>`;
+
+      document.getElementById("cdebt-foot-sales").textContent = formatNumber(totalCurSales);
+
+      document.getElementById("cdebt-foot-paid").textContent = formatNumber(totalCurPaid);
+
+      document.getElementById("cdebt-foot-net").textContent = formatNumber(totalCurNet);
+
+
+
+      // 3. إجمالي السداد (حسب الفلتر أو الإجمالي العام)
+
+      let totalPaidCount = 0;
+
+      let totalPaidVal = 0;
+
+      const totalPaidRowsHtml = relevantCustomers
+
+        .map((c) => {
+
+          const cPayments = state.payments.filter((p) => {
+
+            if (!matchesCustomerFilter(p, c.id)) return false;
+
+            const pMonth = p.month || (p.date || "").slice(0, 7);
+
+            if (filterMonth && pMonth !== filterMonth) return false;
+
+            return true;
+
+          });
+
+          const sumP = cPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+
+          if (cPayments.length === 0 && !filterCust) return "";
+
+          totalPaidCount += cPayments.length;
+
+          totalPaidVal += sumP;
+
+          return `
+
+            <tr>
+
+              <td>${escapeHtml(c.name)}</td>
+
+              <td>${cPayments.length}</td>
+
+              <td>${formatNumber(sumP)}</td>
+
+            </tr>
+
+          `;
+
+        })
+
+        .filter(Boolean)
+
+        .join("");
+
+
+
+      document.getElementById("total-paid-tbody").innerHTML =
+
+        totalPaidRowsHtml || `<tr><td colspan="3" class="empty-row">لا توجد دفعات مسددة</td></tr>`;
+
+      document.getElementById("tpaid-foot-count").textContent = String(totalPaidCount);
+
+      document.getElementById("tpaid-foot-amount").textContent = formatNumber(totalPaidVal);
+
+
+
+      // 4. مديونية سابقة (الأشهر السابقة للشهر الحالي)
+
+      let totalPrevSales = 0;
+
+      let totalPrevPaid = 0;
+
+      let totalPrevNet = 0;
+
+      const prevDebtRowsHtml = relevantCustomers
+
+        .map((c) => {
+
+          const prevSales = state.sales
+
+            .filter((s) => {
+
+              const m = (s.date || "").slice(0, 7);
+
+              return matchesCustomerFilter(s, c.id) && m && m < currentMonth;
+
+            })
+
+            .reduce((acc, s) => acc + ((Number(s.qty) || 0) * (Number(s.price) || 0)), 0);
+
+
+
+          const prevPaid = state.payments
+
+            .filter((p) => {
+
+              const m = p.month || (p.date || "").slice(0, 7);
+
+              return matchesCustomerFilter(p, c.id) && m && m < currentMonth;
+
+            })
+
+            .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+
+
+
+          const prevNet = prevSales - prevPaid;
+
+          if (prevNet <= 0 && !filterCust) return "";
+
+          totalPrevSales += prevSales;
+
+          totalPrevPaid += prevPaid;
+
+          totalPrevNet += prevNet;
+
+
+
+          return `
+
+            <tr>
+
+              <td>${escapeHtml(c.name)}</td>
+
+              <td>${formatNumber(prevSales)}</td>
+
+              <td>${formatNumber(prevPaid)}</td>
+
+              <td><span class="${prevNet > 0 ? "badge-debt" : "badge-paid"}">${formatNumber(prevNet)}</span></td>
+
+            </tr>
+
+          `;
+
+        })
+
+        .filter(Boolean)
+
+        .join("");
+
+
+
+      document.getElementById("prev-debt-tbody").innerHTML =
+
+        prevDebtRowsHtml || `<tr><td colspan="4" class="empty-row">لا توجد مديونيات سابقة غير مسددة</td></tr>`;
+
+      document.getElementById("pdebt-foot-sales").textContent = formatNumber(totalPrevSales);
+
+      document.getElementById("pdebt-foot-paid").textContent = formatNumber(totalPrevPaid);
+
+      document.getElementById("pdebt-foot-net").textContent = formatNumber(totalPrevNet);
 
     }
 
@@ -6674,17 +7338,17 @@
 
 
 
-    // حساب ملخص الشهر الحالي فقط
+    // حساب ملخص الإيرادات والمصروفات والمديونيات بناءً على الشهر المختار
 
     function renderCurrentMonthSummary() {
 
-      const currentMonth = getCurrentMonthString();
+      const selectedMonth = document.getElementById("summary-month-filter").value || getCurrentMonthString();
 
 
 
       const monthSales = state.sales
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + ((Number(item.qty) || 0) * (Number(item.price) || 0)), 0);
 
@@ -6692,7 +7356,7 @@
 
       const monthPayments = state.payments
 
-        .filter((item) => (item.month || (item.date || "").slice(0, 7)) === currentMonth)
+        .filter((item) => (item.month || (item.date || "").slice(0, 7)) === selectedMonth)
 
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
@@ -6700,7 +7364,7 @@
 
       const monthIdExpenses = state.idInvoices
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + ((Number(item.qty) || 0) * (Number(item.price) || 0)), 0);
 
@@ -6708,7 +7372,7 @@
 
       const monthIndividualsExpenses = state.individualsExpenses
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
@@ -6716,7 +7380,7 @@
 
       const monthEmployeesExpenses = state.employeesExpenses
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
@@ -6724,7 +7388,7 @@
 
       const monthRentsExpenses = state.rentsExpenses
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
@@ -6732,7 +7396,7 @@
 
       const monthGoodsExpenses = state.goodsExpenses
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + ((Number(item.qty) || 0) * (Number(item.price) || 0)), 0);
 
@@ -6740,7 +7404,7 @@
 
       const monthOtherExpenses = state.otherExpenses
 
-        .filter((item) => (item.date || "").startsWith(currentMonth))
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
 
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
