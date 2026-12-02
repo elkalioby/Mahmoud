@@ -22,6 +22,7 @@
       --danger-soft: #fee2e2;
       --warning: #d97706;
       --warning-soft: #fef3c7;
+      --green-qty: #16a34a;
       --text: #0f172a;
       --text-muted: #64748b;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
@@ -69,7 +70,7 @@
 
     .login-header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .login-badge {
@@ -129,11 +130,15 @@
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
+    .code-input {
+      text-transform: uppercase;
+    }
+
     .remember-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 12px 0 18px;
+      margin: 12px 0 16px;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
@@ -165,7 +170,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       transition: all 0.18s ease;
     }
 
@@ -176,6 +181,18 @@
 
     .btn-primary:hover {
       background: var(--primary-hover);
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-google:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
     }
 
     .btn-secondary {
@@ -190,6 +207,31 @@
 
     .btn-full {
       width: 100%;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .divider:not(:empty)::before {
+      margin-left: 10px;
+    }
+
+    .divider:not(:empty)::after {
+      margin-right: 10px;
     }
 
     .error-msg {
@@ -250,7 +292,7 @@
       padding: 5px 10px;
       border-radius: 999px;
       color: #e2e8f0;
-      max-width: 180px;
+      max-width: 190px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -603,6 +645,11 @@
       margin: 2px;
     }
 
+    .qty-paren {
+      color: var(--green-qty);
+      font-weight: 800;
+    }
+
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -683,9 +730,21 @@
 
       <div id="loginError" class="error-msg hidden"></div>
 
+      <button type="button" id="googleLoginBtn" class="btn btn-google btn-full">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>تسجيل الدخول باستخدام Google</span>
+      </button>
+
+      <div class="divider">أو بالبريد الإلكتروني</div>
+
       <form id="loginForm">
         <div class="form-group">
-          <label class="form-label" for="loginEmail">البريد الإلكتروني / اسم المستخدم</label>
+          <label class="form-label" for="loginEmail">البريد الإلكتروني</label>
           <input type="email" id="loginEmail" class="input-control" placeholder="example@domain.com" required />
         </div>
 
@@ -794,19 +853,19 @@
               </div>
             </div>
 
-            <!-- 5. تاريخ الصرف والساعة -->
+            <!-- 5. التوقيت -->
             <div class="form-group">
-              <label class="form-label" for="sarfDateTime">تاريخ الصرف والساعة</label>
+              <label class="form-label" for="sarfDateTime">التوقيت</label>
               <input type="datetime-local" id="sarfDateTime" class="input-control" />
             </div>
 
-            <button type="button" id="saveSarfBtn" class="btn btn-primary btn-full">حفظ أمر الصرف</button>
+            <button type="button" id="saveSarfBtn" class="btn btn-primary btn-full">حفظ</button>
           </div>
         </div>
 
-        <!-- فلاتر باقة (صرف) -->
+        <!-- فلتر (صرف) -->
         <div class="filter-section">
-          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">باقة — فلترة السجل</div>
+          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
           <div class="grid-4">
             <div>
               <label class="form-label" for="filterSarfCustomer">اسم العميل</label>
@@ -827,7 +886,7 @@
               </select>
             </div>
             <div>
-              <label class="form-label" for="filterSarfMonth">التاريخ (الشهر)</label>
+              <label class="form-label" for="filterSarfMonth">التاريخ</label>
               <input type="month" id="filterSarfMonth" class="input-control" />
             </div>
           </div>
@@ -849,7 +908,7 @@
                 <th>نوع الشريحة</th>
                 <th>الرموز والأعداد</th>
                 <th>المدة</th>
-                <th>تاريخ الصرف والساعة</th>
+                <th>التوقيت</th>
                 <th style="text-align:left;">إجراءات</th>
               </tr>
             </thead>
@@ -889,18 +948,19 @@
               </div>
             </div>
 
-            <button type="button" id="saveCostBtn" class="btn btn-primary btn-full">حفظ التكلفة</button>
+            <button type="button" id="saveCostBtn" class="btn btn-primary btn-full">حفظ</button>
           </div>
 
           <!-- فلتر إضافة تكلفة -->
           <div class="filter-section">
+            <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
             <div class="grid-2">
               <div>
                 <label class="form-label" for="filterCostId">بحث برقم الهوية</label>
                 <input type="text" id="filterCostId" class="input-control" placeholder="اكتب رقم الهوية للفلترة..." />
               </div>
               <div>
-                <label class="form-label" for="filterCostMonth">التاريخ (الشهر)</label>
+                <label class="form-label" for="filterCostMonth">التاريخ</label>
                 <input type="month" id="filterCostMonth" class="input-control" />
               </div>
             </div>
@@ -918,7 +978,7 @@
                   <th>رقم الهوية</th>
                   <th>العدد</th>
                   <th>السعر</th>
-                  <th>التاريخ والوقت</th>
+                  <th>التوقيت</th>
                   <th style="text-align:left;">إجراءات</th>
                 </tr>
               </thead>
@@ -948,11 +1008,12 @@
               </div>
             </div>
 
-            <button type="button" id="savePaymentBtn" class="btn btn-primary btn-full">حفظ الدفعة</button>
+            <button type="button" id="savePaymentBtn" class="btn btn-primary btn-full">حفظ</button>
           </div>
 
           <!-- فلتر سداد دفعات عملاء -->
           <div class="filter-section">
+            <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
             <div class="grid-2">
               <div>
                 <label class="form-label" for="filterPaymentCustomer">اسم العميل</label>
@@ -961,7 +1022,7 @@
                 </select>
               </div>
               <div>
-                <label class="form-label" for="filterPaymentMonth">التاريخ (الشهر)</label>
+                <label class="form-label" for="filterPaymentMonth">التاريخ</label>
                 <input type="month" id="filterPaymentMonth" class="input-control" />
               </div>
             </div>
@@ -977,7 +1038,7 @@
                 <tr>
                   <th>اسم العميل</th>
                   <th>المبلغ</th>
-                  <th>التاريخ والوقت</th>
+                  <th>التوقيت</th>
                   <th style="text-align:left;">إجراءات</th>
                 </tr>
               </thead>
@@ -989,7 +1050,7 @@
     </main>
   </div>
 
-  <!-- نافذة منبثقة لإضافة / تعديل عناصر القوائم المنسدلة -->
+  <!-- نافذة منبثقة للإضافة / التعديل -->
   <div id="masterModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div id="modalTitle" class="modal-title">إضافة</div>
@@ -1009,6 +1070,8 @@
     import {
       getAuth,
       signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
       onAuthStateChanged,
       signOut,
       setPersistence,
@@ -1036,9 +1099,17 @@
       appId: "1:667636099028:web:5e8ecac5292775f14b9841"
     };
 
+    // الإيميلات المسموح لها بالوصول فقط
+    const ALLOWED_EMAILS = [
+      "mahmoud.sebaey2000@gmail.com",
+      "indexelkalioby@gmail.com"
+    ].map((e) => e.toLowerCase().trim());
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
 
     // حالة البيانات المحلية المتزامنة لحظياً مع Firestore
     const state = {
@@ -1058,13 +1129,13 @@
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const loginForm = document.getElementById("loginForm");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
     const loginEmail = document.getElementById("loginEmail");
     const loginPassword = document.getElementById("loginPassword");
     const rememberMe = document.getElementById("rememberMe");
     const loginError = document.getElementById("loginError");
     const currentUserEmail = document.getElementById("currentUserEmail");
 
-    // استرجاع البريد المحفوظ إن وجد
     const savedEmail = localStorage.getItem("remembered_email");
     if (savedEmail) {
       loginEmail.value = savedEmail;
@@ -1078,6 +1149,16 @@
       setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
+    function showLoginError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
+    function isEmailAllowed(email) {
+      if (!email) return false;
+      return ALLOWED_EMAILS.includes(email.toLowerCase().trim());
+    }
+
     function getLocalDateTimeString(dateObj = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
       return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
@@ -1088,7 +1169,40 @@
       return dtStr.replace("T", " | ");
     }
 
-    // ==================== تسجيل الدخول والخروج ====================
+    // دوال الفرز: أبجدي للعملاء، وتسلسلي رقمي للمدة
+    function sortArabicAlpha(a, b) {
+      return (a.name || "").localeCompare(b.name || "", "ar", { sensitivity: "base" });
+    }
+
+    function sortNumericSeq(a, b) {
+      return (a.name || "").localeCompare(b.name || "", "ar", { numeric: true, sensitivity: "base" });
+    }
+
+    // ==================== تسجيل الدخول عبر Google ====================
+    googleLoginBtn.addEventListener("click", async () => {
+      loginError.classList.add("hidden");
+      googleLoginBtn.disabled = true;
+
+      try {
+        const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
+        await setPersistence(auth, persistence);
+        const result = await signInWithPopup(auth, googleProvider);
+        const userEmail = result.user?.email || "";
+
+        if (!isEmailAllowed(userEmail)) {
+          await signOut(auth);
+          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+        }
+      } catch (err) {
+        if (err.code !== "auth/popup-closed-by-user") {
+          showLoginError("تعذر تسجيل الدخول عبر Google. تأكد من تفعيل Google في Firebase وإضافة النطاق.");
+        }
+      } finally {
+        googleLoginBtn.disabled = false;
+      }
+    });
+
+    // ==================== تسجيل الدخول بالبريد وكلمة المرور ====================
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.classList.add("hidden");
@@ -1097,18 +1211,23 @@
       btn.textContent = "جاري الدخول...";
 
       try {
+        const emailVal = loginEmail.value.trim();
+        if (!isEmailAllowed(emailVal)) {
+          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+          return;
+        }
+
         const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
         await setPersistence(auth, persistence);
-        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+        await signInWithEmailAndPassword(auth, emailVal, loginPassword.value);
 
         if (rememberMe.checked) {
-          localStorage.setItem("remembered_email", loginEmail.value.trim());
+          localStorage.setItem("remembered_email", emailVal);
         } else {
           localStorage.removeItem("remembered_email");
         }
       } catch (err) {
-        loginError.textContent = "تعذر تسجيل الدخول: تأكد من صحة البريد الإلكتروني وكلمة المرور.";
-        loginError.classList.remove("hidden");
+        showLoginError("تعذر تسجيل الدخول: تأكد من صحة البريد الإلكتروني وكلمة المرور.");
       } finally {
         btn.disabled = false;
         btn.textContent = "دخول";
@@ -1125,8 +1244,13 @@
       unsubscribers = [];
     }
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
+        if (!isEmailAllowed(user.email)) {
+          await signOut(auth);
+          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+          return;
+        }
         loginScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
         currentUserEmail.textContent = user.email;
@@ -1164,10 +1288,12 @@
     function initRealtimeData() {
       clearListeners();
 
-      // 1. العملاء
+      // 1. العملاء (مرتبون أبجدياً)
       unsubscribers.push(
-        onSnapshot(query(collection(db, "customers"), orderBy("name")), (snap) => {
-          state.customers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        onSnapshot(collection(db, "customers"), (snap) => {
+          state.customers = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortArabicAlpha);
           renderCustomerDropdowns();
           renderSarfTable();
           renderPaymentTable();
@@ -1176,16 +1302,20 @@
 
       // 2. أنواع الشرائح
       unsubscribers.push(
-        onSnapshot(query(collection(db, "simTypes"), orderBy("name")), (snap) => {
-          state.simTypes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        onSnapshot(collection(db, "simTypes"), (snap) => {
+          state.simTypes = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortArabicAlpha);
           renderSimpleDropdown("sarfSimTypeSelect", state.simTypes, "-- اختر نوع الشريحة --");
         })
       );
 
-      // 3. المدد
+      // 3. المدد (مرتبة تسلسلياً حسب الأرقام)
       unsubscribers.push(
-        onSnapshot(query(collection(db, "durations"), orderBy("name")), (snap) => {
-          state.durations = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        onSnapshot(collection(db, "durations"), (snap) => {
+          state.durations = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortNumericSeq);
           renderSimpleDropdown("sarfDurationSelect", state.durations, "-- اختر المدة --");
           renderSimpleDropdown("filterSarfDuration", state.durations, "الكل", true);
         })
@@ -1233,13 +1363,9 @@
     }
 
     function renderCustomerDropdowns() {
-      // قائمة الصرف
       renderSimpleDropdown("sarfCustomerSelect", state.customers, "-- اختر اسم العميل --", false);
-      // فلتر الصرف
       renderSimpleDropdown("filterSarfCustomer", state.customers, "الكل", true);
-      // قائمة سداد دفعات عملاء
       renderSimpleDropdown("paymentCustomerSelect", state.customers, "-- اختر العميل --", true);
-      // فلتر سداد دفعات عملاء
       renderSimpleDropdown("filterPaymentCustomer", state.customers, "الكل", true);
     }
 
@@ -1320,7 +1446,7 @@
         showToast(`اختر ${collectionLabels[type]} أولاً للحذف`);
         return;
       }
-      if (!confirm(`هل أنت متأكد من حذف هذا العنصر؟`)) return;
+      if (!confirm("هل أنت متأكد من حذف هذا العنصر؟")) return;
 
       try {
         await deleteDoc(doc(db, type, selectedId));
@@ -1346,7 +1472,7 @@
 
     sarfCustomerSelect.addEventListener("change", toggleSarfFieldsVisibility);
 
-    // ==================== صفوف الرمز والعدد القابلة للتكرار ====================
+    // ==================== صفوف الرمز والعدد القابلة للتكرار (كابتل تلقائياً) ====================
     const codesContainer = document.getElementById("codesContainer");
 
     function renderCodeRows(rows = [{ code: "", qty: "" }]) {
@@ -1354,8 +1480,9 @@
       rows.forEach((row, index) => {
         const div = document.createElement("div");
         div.className = "code-row";
+        const upperCode = (row.code || "").toUpperCase();
         div.innerHTML = `
-          <input type="text" class="input-control code-input" placeholder="الرمز" value="${row.code || ""}" />
+          <input type="text" class="input-control code-input" placeholder="الرمز" value="${upperCode}" oninput="this.value = this.value.toUpperCase()" />
           <input type="number" class="input-control code-qty-input" placeholder="العدد" min="0" value="${row.qty || ""}" />
           ${
             index === 0
@@ -1371,7 +1498,7 @@
       const div = document.createElement("div");
       div.className = "code-row";
       div.innerHTML = `
-        <input type="text" class="input-control code-input" placeholder="الرمز" />
+        <input type="text" class="input-control code-input" placeholder="الرمز" oninput="this.value = this.value.toUpperCase()" />
         <input type="number" class="input-control code-qty-input" placeholder="العدد" min="0" />
         <button type="button" class="icon-btn del" title="حذف الصف" onclick="this.parentElement.remove()">×</button>
       `;
@@ -1381,7 +1508,7 @@
     function getCodeRowsData() {
       const rows = [];
       codesContainer.querySelectorAll(".code-row").forEach((rowEl) => {
-        const code = rowEl.querySelector(".code-input").value.trim();
+        const code = rowEl.querySelector(".code-input").value.trim().toUpperCase();
         const qty = Number(rowEl.querySelector(".code-qty-input").value) || 0;
         if (code || qty > 0) {
           rows.push({ code, qty });
@@ -1395,7 +1522,7 @@
       state.editingSarfId = null;
       document.getElementById("sarfFormTitle").textContent = "إضافة أمر صرف";
       document.getElementById("cancelSarfEditBtn").classList.add("hidden");
-      document.getElementById("saveSarfBtn").textContent = "حفظ أمر الصرف";
+      document.getElementById("saveSarfBtn").textContent = "حفظ";
 
       document.getElementById("sarfQty").value = "";
       document.getElementById("sarfPrice").value = "";
@@ -1428,408 +1555,4 @@
         return;
       }
       if (!qty || qty <= 0) {
-        showToast("يرجى إدخال العدد");
-        return;
-      }
-
-      const payload = {
-        customerId,
-        customerName: customerObj.name,
-        qty,
-        price: isNaN(price) ? 0 : price,
-        simTypeId: simTypeId || "",
-        simTypeName: simTypeObj ? simTypeObj.name : "-",
-        codes,
-        durationId: durationId || "",
-        durationName: durationObj ? durationObj.name : "-",
-        dateTime,
-        month: dateTime.slice(0, 7)
-      };
-
-      try {
-        if (state.editingSarfId) {
-          await updateDoc(doc(db, "sarfRecords", state.editingSarfId), payload);
-          showToast("تم تحديث أمر الصرف");
-        } else {
-          payload.createdAt = Date.now();
-          await addDoc(collection(db, "sarfRecords"), payload);
-          showToast("تم حفظ أمر الصرف بنجاح");
-        }
-        sarfCustomerSelect.value = "";
-        resetSarfForm();
-      } catch (e) {
-        showToast("حدث خطأ أثناء حفظ أمر الصرف");
-      }
-    });
-
-    window.editSarfRecord = function (id) {
-      const rec = state.sarfRecords.find((r) => r.id === id);
-      if (!rec) return;
-
-      state.editingSarfId = id;
-      document.getElementById("sarfFormTitle").textContent = "تعديل أمر صرف";
-      document.getElementById("cancelSarfEditBtn").classList.remove("hidden");
-      document.getElementById("saveSarfBtn").textContent = "تحديث أمر الصرف";
-
-      sarfCustomerSelect.value = rec.customerId || "";
-      toggleSarfFieldsVisibility();
-
-      document.getElementById("sarfQty").value = rec.qty ?? "";
-      document.getElementById("sarfPrice").value = rec.price ?? "";
-      document.getElementById("sarfSimTypeSelect").value = rec.simTypeId || "";
-      document.getElementById("sarfDurationSelect").value = rec.durationId || "";
-      document.getElementById("sarfDateTime").value = rec.dateTime || getLocalDateTimeString();
-      renderCodeRows(rec.codes && rec.codes.length ? rec.codes : [{ code: "", qty: "" }]);
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.deleteSarfRecord = async function (id) {
-      if (!confirm("هل تريد حذف هذا السجل؟")) return;
-      try {
-        await deleteDoc(doc(db, "sarfRecords", id));
-        showToast("تم حذف السجل");
-      } catch (e) {
-        showToast("تعذر حذف السجل");
-      }
-    };
-
-    // ==================== فلاتر باقة (صرف) + فلتر الرمز الديناميكي ====================
-    const filterSarfCustomer = document.getElementById("filterSarfCustomer");
-    const filterSarfCode = document.getElementById("filterSarfCode");
-    const filterSarfDuration = document.getElementById("filterSarfDuration");
-    const filterSarfMonth = document.getElementById("filterSarfMonth");
-
-    function updateCodeFilterOptions() {
-      const selectedCustomer = filterSarfCustomer.value;
-      const prevCode = filterSarfCode.value;
-      const codesSet = new Set();
-
-      state.sarfRecords.forEach((rec) => {
-        if (!selectedCustomer || rec.customerName === selectedCustomer) {
-          if (Array.isArray(rec.codes)) {
-            rec.codes.forEach((c) => {
-              if (c.code) codesSet.add(c.code);
-            });
-          }
-        }
-      });
-
-      filterSarfCode.innerHTML = `<option value="">الكل</option>`;
-      [...codesSet].sort().forEach((code) => {
-        const opt = document.createElement("option");
-        opt.value = code;
-        opt.textContent = code;
-        filterSarfCode.appendChild(opt);
-      });
-
-      if ([...filterSarfCode.options].some((o) => o.value === prevCode)) {
-        filterSarfCode.value = prevCode;
-      } else {
-        filterSarfCode.value = "";
-      }
-    }
-
-    filterSarfCustomer.addEventListener("change", () => {
-      updateCodeFilterOptions();
-      renderSarfTable();
-    });
-    filterSarfCode.addEventListener("change", renderSarfTable);
-    filterSarfDuration.addEventListener("change", renderSarfTable);
-    filterSarfMonth.addEventListener("change", renderSarfTable);
-
-    function renderSarfTable() {
-      const fCust = filterSarfCustomer.value;
-      const fCode = filterSarfCode.value;
-      const fDur = filterSarfDuration.value;
-      const fMonth = filterSarfMonth.value;
-
-      const filtered = state.sarfRecords.filter((rec) => {
-        if (fCust && rec.customerName !== fCust) return false;
-        if (fDur && rec.durationName !== fDur) return false;
-        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
-        if (fCode) {
-          const hasCode = Array.isArray(rec.codes) && rec.codes.some((c) => c.code === fCode);
-          if (!hasCode) return false;
-        }
-        return true;
-      });
-
-      let totalQty = 0;
-      let totalPrice = 0;
-      const tbody = document.getElementById("sarfTableBody");
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">لا توجد سجلات مطابقة</td></tr>`;
-        document.getElementById("sarfTotalQty").textContent = "0";
-        document.getElementById("sarfTotalPrice").textContent = "0";
-        return;
-      }
-
-      tbody.innerHTML = filtered
-        .map((rec) => {
-          totalQty += Number(rec.qty) || 0;
-          totalPrice += Number(rec.price) || 0;
-
-          const codesHtml =
-            Array.isArray(rec.codes) && rec.codes.length
-              ? rec.codes.map((c) => `<span class="badge-tag">${c.code || "-"} (${c.qty || 0})</span>`).join("")
-              : "-";
-
-          return `
-            <tr>
-              <td><strong>${rec.customerName || "-"}</strong></td>
-              <td>${rec.qty ?? 0}</td>
-              <td>${Number(rec.price || 0).toLocaleString("en-US")}</td>
-              <td>${rec.simTypeName || "-"}</td>
-              <td>${codesHtml}</td>
-              <td>${rec.durationName || "-"}</td>
-              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
-              <td>
-                <div class="row-actions">
-                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editSarfRecord('${rec.id}')">✎</button>
-                  <button type="button" class="mini-btn del" title="حذف" onclick="deleteSarfRecord('${rec.id}')">🗑</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      document.getElementById("sarfTotalQty").textContent = totalQty.toLocaleString("en-US");
-      document.getElementById("sarfTotalPrice").textContent = totalPrice.toLocaleString("en-US");
-    }
-
-    // ==================== قسم: إضافة تكلفة (حسابات) ====================
-    function resetCostForm() {
-      state.editingCostId = null;
-      document.getElementById("costFormTitle").textContent = "إضافة تكلفة";
-      document.getElementById("cancelCostEditBtn").classList.add("hidden");
-      document.getElementById("saveCostBtn").textContent = "حفظ التكلفة";
-      document.getElementById("costIdNumber").value = "";
-      document.getElementById("costQty").value = "";
-      document.getElementById("costPrice").value = "";
-    }
-
-    document.getElementById("cancelCostEditBtn").addEventListener("click", resetCostForm);
-
-    document.getElementById("saveCostBtn").addEventListener("click", async () => {
-      const idNumber = document.getElementById("costIdNumber").value.trim();
-      const qty = Number(document.getElementById("costQty").value);
-      const price = Number(document.getElementById("costPrice").value);
-
-      if (!idNumber) {
-        showToast("يرجى إدخال رقم الهوية");
-        return;
-      }
-
-      const nowStr = getLocalDateTimeString();
-      const payload = {
-        idNumber,
-        qty: isNaN(qty) ? 0 : qty,
-        price: isNaN(price) ? 0 : price
-      };
-
-      try {
-        if (state.editingCostId) {
-          await updateDoc(doc(db, "costRecords", state.editingCostId), payload);
-          showToast("تم تحديث التكلفة");
-        } else {
-          payload.dateTime = nowStr;
-          payload.month = nowStr.slice(0, 7);
-          payload.createdAt = Date.now();
-          await addDoc(collection(db, "costRecords"), payload);
-          showToast("تم حفظ التكلفة بنجاح");
-        }
-        resetCostForm();
-      } catch (e) {
-        showToast("حدث خطأ أثناء حفظ التكلفة");
-      }
-    });
-
-    window.editCostRecord = function (id) {
-      const rec = state.costRecords.find((r) => r.id === id);
-      if (!rec) return;
-      state.editingCostId = id;
-      document.getElementById("costFormTitle").textContent = "تعديل تكلفة";
-      document.getElementById("cancelCostEditBtn").classList.remove("hidden");
-      document.getElementById("saveCostBtn").textContent = "تحديث التكلفة";
-      document.getElementById("costIdNumber").value = rec.idNumber || "";
-      document.getElementById("costQty").value = rec.qty ?? "";
-      document.getElementById("costPrice").value = rec.price ?? "";
-    };
-
-    window.deleteCostRecord = async function (id) {
-      if (!confirm("هل تريد حذف سجل التكلفة؟")) return;
-      try {
-        await deleteDoc(doc(db, "costRecords", id));
-        showToast("تم الحذف");
-      } catch (e) {
-        showToast("تعذر الحذف");
-      }
-    };
-
-    document.getElementById("filterCostId").addEventListener("input", renderCostTable);
-    document.getElementById("filterCostMonth").addEventListener("change", renderCostTable);
-
-    function renderCostTable() {
-      const fId = document.getElementById("filterCostId").value.trim();
-      const fMonth = document.getElementById("filterCostMonth").value;
-
-      const filtered = state.costRecords.filter((rec) => {
-        if (fId && !(rec.idNumber || "").includes(fId)) return false;
-        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
-        return true;
-      });
-
-      let totalQty = 0;
-      let totalPrice = 0;
-      const tbody = document.getElementById("costTableBody");
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">لا توجد سجلات تكلفة</td></tr>`;
-        document.getElementById("costTotalQty").textContent = "0";
-        document.getElementById("costTotalPrice").textContent = "0";
-        return;
-      }
-
-      tbody.innerHTML = filtered
-        .map((rec) => {
-          totalQty += Number(rec.qty) || 0;
-          totalPrice += Number(rec.price) || 0;
-          return `
-            <tr>
-              <td><strong>${rec.idNumber || "-"}</strong></td>
-              <td>${rec.qty ?? 0}</td>
-              <td>${Number(rec.price || 0).toLocaleString("en-US")}</td>
-              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
-              <td>
-                <div class="row-actions">
-                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editCostRecord('${rec.id}')">✎</button>
-                  <button type="button" class="mini-btn del" title="حذف" onclick="deleteCostRecord('${rec.id}')">🗑</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      document.getElementById("costTotalQty").textContent = totalQty.toLocaleString("en-US");
-      document.getElementById("costTotalPrice").textContent = totalPrice.toLocaleString("en-US");
-    }
-
-    // ==================== قسم: سداد دفعات عملاء (حسابات) ====================
-    function resetPaymentForm() {
-      state.editingPaymentId = null;
-      document.getElementById("paymentFormTitle").textContent = "سداد دفعات عملاء";
-      document.getElementById("cancelPaymentEditBtn").classList.add("hidden");
-      document.getElementById("savePaymentBtn").textContent = "حفظ الدفعة";
-      document.getElementById("paymentCustomerSelect").value = "";
-      document.getElementById("paymentAmount").value = "";
-    }
-
-    document.getElementById("cancelPaymentEditBtn").addEventListener("click", resetPaymentForm);
-
-    document.getElementById("savePaymentBtn").addEventListener("click", async () => {
-      const customerName = document.getElementById("paymentCustomerSelect").value;
-      const amount = Number(document.getElementById("paymentAmount").value);
-
-      if (!customerName) {
-        showToast("يرجى اختيار اسم العميل");
-        return;
-      }
-      if (!amount || amount <= 0) {
-        showToast("يرجى إدخال المبلغ");
-        return;
-      }
-
-      const nowStr = getLocalDateTimeString();
-      const payload = {
-        customerName,
-        amount
-      };
-
-      try {
-        if (state.editingPaymentId) {
-          await updateDoc(doc(db, "paymentRecords", state.editingPaymentId), payload);
-          showToast("تم تحديث الدفعة");
-        } else {
-          payload.dateTime = nowStr;
-          payload.month = nowStr.slice(0, 7);
-          payload.createdAt = Date.now();
-          await addDoc(collection(db, "paymentRecords"), payload);
-          showToast("تم حفظ الدفعة بنجاح");
-        }
-        resetPaymentForm();
-      } catch (e) {
-        showToast("حدث خطأ أثناء حفظ الدفعة");
-      }
-    });
-
-    window.editPaymentRecord = function (id) {
-      const rec = state.paymentRecords.find((r) => r.id === id);
-      if (!rec) return;
-      state.editingPaymentId = id;
-      document.getElementById("paymentFormTitle").textContent = "تعديل دفعة عميل";
-      document.getElementById("cancelPaymentEditBtn").classList.remove("hidden");
-      document.getElementById("savePaymentBtn").textContent = "تحديث الدفعة";
-      document.getElementById("paymentCustomerSelect").value = rec.customerName || "";
-      document.getElementById("paymentAmount").value = rec.amount ?? "";
-    };
-
-    window.deletePaymentRecord = async function (id) {
-      if (!confirm("هل تريد حذف هذه الدفعة؟")) return;
-      try {
-        await deleteDoc(doc(db, "paymentRecords", id));
-        showToast("تم حذف الدفعة");
-      } catch (e) {
-        showToast("تعذر حذف الدفعة");
-      }
-    };
-
-    document.getElementById("filterPaymentCustomer").addEventListener("change", renderPaymentTable);
-    document.getElementById("filterPaymentMonth").addEventListener("change", renderPaymentTable);
-
-    function renderPaymentTable() {
-      const fCust = document.getElementById("filterPaymentCustomer").value;
-      const fMonth = document.getElementById("filterPaymentMonth").value;
-
-      const filtered = state.paymentRecords.filter((rec) => {
-        if (fCust && rec.customerName !== fCust) return false;
-        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
-        return true;
-      });
-
-      let totalAmount = 0;
-      const tbody = document.getElementById("paymentTableBody");
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">لا توجد دفعات مسجلة</td></tr>`;
-        document.getElementById("paymentTotalAmount").textContent = "0";
-        return;
-      }
-
-      tbody.innerHTML = filtered
-        .map((rec) => {
-          totalAmount += Number(rec.amount) || 0;
-          return `
-            <tr>
-              <td><strong>${rec.customerName || "-"}</strong></td>
-              <td>${Number(rec.amount || 0).toLocaleString("en-US")}</td>
-              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
-              <td>
-                <div class="row-actions">
-                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editPaymentRecord('${rec.id}')">✎</button>
-                  <button type="button" class="mini-btn del" title="حذف" onclick="deletePaymentRecord('${rec.id}')">🗑</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      document.getElementById("paymentTotalAmount").textContent = totalAmount.toLocaleString("en-US");
-    }
-  </script>
-</body>
-</html>
+        showToast("يرجى
