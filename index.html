@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام إدارة المبيعات والمصروفات</title>
+  <title>نظام إدارة الإيرادات والمصروفات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -49,6 +49,18 @@
 
     .hidden {
       display: none !important;
+    }
+
+    /* ================= شاشة التحقق الأولي ================= */
+    .boot-loader {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
     }
 
     /* ================= شاشة تسجيل الدخول ================= */
@@ -767,13 +779,16 @@
 </head>
 <body>
 
+  <!-- ==================== شاشة التحقق من الجلسة ==================== -->
+  <div id="bootLoader" class="boot-loader">جاري التحقق من الجلسة...</div>
+
   <!-- ==================== 1. شاشة تسجيل الدخول ==================== -->
-  <div id="loginScreen" class="login-wrapper">
+  <div id="loginScreen" class="login-wrapper hidden">
     <div class="login-card">
       <div class="login-header">
         <div class="login-badge">SIM</div>
         <h1>تسجيل الدخول</h1>
-        <p>إدارة المبيعات والمصروفات</p>
+        <p>إدارة الإيرادات والمصروفات</p>
       </div>
 
       <div id="loginError" class="error-msg hidden"></div>
@@ -819,7 +834,7 @@
       <div class="topbar-inner">
         <div class="brand">
           <span class="brand-dot"></span>
-          <span>نظام المبيعات والمصروفات</span>
+          <span>نظام الإيرادات والمصروفات</span>
         </div>
         <div class="user-actions">
           <span id="currentUserEmail" class="user-pill"></span>
@@ -831,23 +846,23 @@
     <main class="container">
       <!-- التبويبات الرئيسية -->
       <div class="main-tabs">
-        <button type="button" class="tab-btn active" data-tab="salesTab">مبيعات</button>
+        <button type="button" class="tab-btn active" data-tab="salesTab">الإيرادات</button>
         <button type="button" class="tab-btn" data-tab="expensesTab">مصروفات</button>
       </div>
 
-      <!-- ==================== تبويب: مبيعات ==================== -->
+      <!-- ==================== تبويب: الإيرادات ==================== -->
       <section id="salesTab">
-        <!-- التبويبات الفرعية داخل مبيعات -->
+        <!-- التبويبات الفرعية داخل الإيرادات -->
         <div class="sub-tabs">
-          <button type="button" class="sub-tab-btn active" data-subtab="sarfSubTab">مبيعات</button>
+          <button type="button" class="sub-tab-btn active" data-subtab="sarfSubTab">الإيرادات</button>
           <button type="button" class="sub-tab-btn" data-subtab="paymentsSubTab">سداد دفعات عملاء</button>
         </div>
 
-        <!-- 1. قسم: مبيعات -->
+        <!-- 1. قسم: الإيرادات -->
         <div id="sarfSubTab">
           <div class="card">
             <div class="card-title">
-              <span id="sarfFormTitle">إضافة مبيعات</span>
+              <span id="sarfFormTitle">إضافة إيراد</span>
               <button type="button" id="cancelSarfEditBtn" class="btn btn-secondary hidden" style="height:32px;font-size:12px;">إلغاء التعديل</button>
             </div>
 
@@ -919,7 +934,7 @@
             </div>
           </div>
 
-          <!-- فلتر (مبيعات) -->
+          <!-- فلتر (الإيرادات) -->
           <div class="filter-section">
             <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
             <div class="grid-4">
@@ -953,7 +968,7 @@
             </div>
           </div>
 
-          <!-- سجل المبيعات -->
+          <!-- سجل الإيرادات -->
           <div class="table-wrap">
             <table>
               <thead>
@@ -973,7 +988,7 @@
           </div>
         </div>
 
-        <!-- 2. قسم: سداد دفعات عملاء (تحت مبيعات) -->
+        <!-- 2. قسم: سداد دفعات عملاء (تحت الإيرادات) -->
         <div id="paymentsSubTab" class="hidden">
           <div class="card">
             <div class="card-title">
@@ -1305,6 +1320,9 @@
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
+    // تثبيت حفظ الجلسة الدائم في localStorage / IndexedDB فور بدء التطبيق
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
     const state = {
       customers: [],
       simTypes: [],
@@ -1322,6 +1340,7 @@
       modalContext: { type: null, mode: null, id: null }
     };
 
+    const bootLoader = document.getElementById("bootLoader");
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const loginForm = document.getElementById("loginForm");
@@ -1337,8 +1356,6 @@
       loginEmail.value = savedEmail;
       rememberMe.checked = true;
     }
-
-    setPersistence(auth, rememberMe.checked ? browserLocalPersistence : browserSessionPersistence).catch(() => {});
 
     function getCurrentMonthString(dateObj = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
@@ -1423,8 +1440,11 @@
         await setPersistence(auth, persistence);
         const result = await signInWithPopup(auth, googleProvider);
         if (result && result.user && !isEmailAllowed(result.user.email)) {
+          localStorage.removeItem("session_active_flag");
           await signOut(auth);
           showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+        } else if (result && result.user) {
+          localStorage.setItem("session_active_flag", result.user.email);
         }
       } catch (err) {
         if (
@@ -1433,6 +1453,7 @@
           err.code === "auth/operation-not-supported-in-this-environment"
         ) {
           try {
+            await setPersistence(auth, browserLocalPersistence);
             await signInWithRedirect(auth, googleProvider);
             return;
           } catch (redirErr) {
@@ -1467,11 +1488,13 @@
 
         const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
         await setPersistence(auth, persistence);
-        await signInWithEmailAndPassword(auth, emailVal, loginPassword.value);
+        const cred = await signInWithEmailAndPassword(auth, emailVal, loginPassword.value);
 
-        if (rememberMe.checked) {
+        if (cred && cred.user && rememberMe.checked) {
+          localStorage.setItem("session_active_flag", emailVal);
           localStorage.setItem("remembered_email", emailVal);
         } else {
+          localStorage.removeItem("session_active_flag");
           localStorage.removeItem("remembered_email");
         }
       } catch (err) {
@@ -1483,6 +1506,7 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
+      localStorage.removeItem("session_active_flag");
       await signOut(auth);
     });
 
@@ -1493,12 +1517,16 @@
     }
 
     onAuthStateChanged(auth, async (user) => {
+      bootLoader.classList.add("hidden");
+
       if (user) {
         if (!isEmailAllowed(user.email)) {
+          localStorage.removeItem("session_active_flag");
           await signOut(auth);
           showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
           return;
         }
+        localStorage.setItem("session_active_flag", user.email);
         loginError.classList.add("hidden");
         loginScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
@@ -1643,7 +1671,7 @@
       renderSimpleDropdown("filterCostEntity", items, "الكل", true);
     }
 
-    // ==================== إدارة القوائم المنسدلة (مبيعات) ====================
+    // ==================== إدارة القوائم المنسدلة (الإيرادات) ====================
     const collectionLabels = {
       customers: "العميل",
       simTypes: "نوع الشريحة",
@@ -1772,7 +1800,7 @@
       }
     };
 
-    // ==================== إظهار باقي حقول المبيعات عند اختيار العميل ====================
+    // ==================== إظهار باقي حقول الإيرادات عند اختيار العميل ====================
     const sarfCustomerSelect = document.getElementById("sarfCustomerSelect");
     const sarfRestFields = document.getElementById("sarfRestFields");
 
@@ -1839,10 +1867,10 @@
       return found;
     }
 
-    // ==================== حفظ وتعديل وحذف المبيعات ====================
+    // ==================== حفظ وتعديل وحذف الإيرادات ====================
     function resetSarfForm() {
       state.editingSarfId = null;
-      document.getElementById("sarfFormTitle").textContent = "إضافة مبيعات";
+      document.getElementById("sarfFormTitle").textContent = "إضافة إيراد";
       document.getElementById("cancelSarfEditBtn").classList.add("hidden");
       document.getElementById("saveSarfBtn").textContent = "حفظ";
 
@@ -1921,7 +1949,7 @@
       if (!rec) return;
 
       state.editingSarfId = id;
-      document.getElementById("sarfFormTitle").textContent = "تعديل مبيعات";
+      document.getElementById("sarfFormTitle").textContent = "تعديل إيراد";
       document.getElementById("cancelSarfEditBtn").classList.remove("hidden");
       document.getElementById("saveSarfBtn").textContent = "حفظ";
 
@@ -1948,7 +1976,7 @@
       }
     };
 
-    // ==================== فلتر (مبيعات) + فلتر الرمز الديناميكي ====================
+    // ==================== فلتر (الإيرادات) + فلتر الرمز الديناميكي ====================
     const filterSarfCustomer = document.getElementById("filterSarfCustomer");
     const filterSarfCode = document.getElementById("filterSarfCode");
     const filterSarfDuration = document.getElementById("filterSarfDuration");
@@ -2491,7 +2519,7 @@
       document.getElementById("otherTotalAmount").textContent = totalAmount.toLocaleString("en-US");
     }
 
-    // ==================== قسم: سداد دفعات عملاء (تحت مبيعات) ====================
+    // ==================== قسم: سداد دفعات عملاء (تحت الإيرادات) ====================
     function resetPaymentForm() {
       state.editingPaymentId = null;
       document.getElementById("paymentFormTitle").textContent = "سداد دفعات عملاء";
