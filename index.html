@@ -350,9 +350,9 @@
 
     .icon-btn {
 
-      width: 40px;
+      width: 36px;
 
-      height: 42px;
+      height: 40px;
 
       border-radius: var(--radius-sm);
 
@@ -362,7 +362,7 @@
 
       color: var(--text-main);
 
-      font-size: 1rem;
+      font-size: 0.95rem;
 
       font-weight: 700;
 
@@ -734,7 +734,7 @@
 
     .summary-metric-label {
 
-      font-size: 0.9rem;
+      font-size: 0.92rem;
 
       font-weight: 700;
 
@@ -799,18 +799,6 @@
     .summary-metric-card.debt-card .summary-metric-value {
 
       color: var(--warning);
-
-    }
-
-
-
-    .summary-metric-sub {
-
-      font-size: 0.78rem;
-
-      color: var(--text-muted);
-
-      font-weight: 600;
 
     }
 
@@ -932,6 +920,42 @@
 
 
 
+    /* صف المبيعات: تكبير اسم العميل وتصغير باقي المستطيلات */
+
+    .sales-form-grid {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      align-items: end;
+
+    }
+
+
+
+    .sales-customer-group {
+
+      flex: 2.3 1 280px;
+
+      min-width: 250px;
+
+    }
+
+
+
+    .sales-compact-group {
+
+      flex: 0.85 1 115px;
+
+      min-width: 105px;
+
+    }
+
+
+
     .form-group {
 
       display: flex;
@@ -960,9 +984,9 @@
 
       width: 100%;
 
-      height: 42px;
+      height: 40px;
 
-      padding: 0 12px;
+      padding: 0 10px;
 
       border: 1px solid var(--border-color);
 
@@ -970,13 +994,23 @@
 
       font-family: 'Cairo', sans-serif;
 
-      font-size: 0.92rem;
+      font-size: 0.9rem;
 
       color: var(--text-main);
 
       background: #ffffff;
 
       transition: border-color 0.2s ease;
+
+    }
+
+
+
+    .sales-compact-group .form-control {
+
+      padding: 0 8px;
+
+      font-size: 0.86rem;
 
     }
 
@@ -1010,7 +1044,7 @@
 
       align-items: center;
 
-      gap: 6px;
+      gap: 5px;
 
     }
 
@@ -1324,6 +1358,16 @@
 
       }
 
+      .sales-customer-group,
+
+      .sales-compact-group {
+
+        flex: 1 1 100%;
+
+        min-width: 100%;
+
+      }
+
     }
 
   </style>
@@ -1412,8 +1456,6 @@
 
           <span id="current-month-revenue" class="summary-metric-value">0.00</span>
 
-          <span class="summary-metric-sub">مبيعات الشهر + دفعات العملاء المسددة في الشهر</span>
-
         </div>
 
 
@@ -1424,8 +1466,6 @@
 
           <span id="current-month-expense" class="summary-metric-value">0.00</span>
 
-          <span class="summary-metric-sub">جميع بنود المصروفات وبضاعة المحل للشهر الحالي</span>
-
         </div>
 
 
@@ -1435,8 +1475,6 @@
           <span class="summary-metric-label">إجمالي مديونيات العملاء (الشهر الحالي)</span>
 
           <span id="current-month-debt" class="summary-metric-value">0.00</span>
-
-          <span class="summary-metric-sub">فواتير مبيعات الشهر ناقص الدفعات المسددة في الشهر</span>
 
         </div>
 
@@ -1474,9 +1512,9 @@
 
               <input type="hidden" id="sales-edit-id" />
 
-              <div class="form-grid">
+              <div class="sales-form-grid">
 
-                <div class="form-group">
+                <div class="form-group sales-customer-group">
 
                   <label for="sales-customer">اسم العميل</label>
 
@@ -1500,7 +1538,7 @@
 
 
 
-                <div class="form-group">
+                <div class="form-group sales-compact-group">
 
                   <label for="sales-date">التاريخ</label>
 
@@ -1510,7 +1548,7 @@
 
 
 
-                <div class="form-group">
+                <div class="form-group sales-compact-group">
 
                   <label for="sales-qty">العدد</label>
 
@@ -1520,7 +1558,7 @@
 
 
 
-                <div class="form-group">
+                <div class="form-group sales-compact-group">
 
                   <label for="sales-price">السعر</label>
 
@@ -1530,7 +1568,7 @@
 
 
 
-                <div class="form-group">
+                <div class="form-group sales-compact-group">
 
                   <label for="sales-total">الإجمالي</label>
 
@@ -2896,6 +2934,8 @@
 
     const googleProvider = new GoogleAuthProvider();
 
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
 
 
     // حالة البيانات المحلية
@@ -3106,11 +3146,15 @@
 
     const authError = document.getElementById("auth-error");
 
+    const loginBtn = document.getElementById("btn-google-login");
 
 
-    document.getElementById("btn-google-login").addEventListener("click", async () => {
+
+    loginBtn.addEventListener("click", async () => {
 
       authError.classList.add("hidden");
+
+      loginBtn.disabled = true;
 
       try {
 
@@ -3122,6 +3166,10 @@
 
         authError.classList.remove("hidden");
 
+      } finally {
+
+        loginBtn.disabled = false;
+
       }
 
     });
@@ -3130,7 +3178,15 @@
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
 
-      await signOut(auth);
+      try {
+
+        await signOut(auth);
+
+      } catch (err) {
+
+        showToast("خطأ أثناء تسجيل الخروج: " + err.message, true);
+
+      }
 
     });
 
@@ -3138,7 +3194,15 @@
 
     function clearListeners() {
 
-      unsubscribers.forEach((unsub) => unsub());
+      unsubscribers.forEach((unsub) => {
+
+        try {
+
+          unsub();
+
+        } catch (_) {}
+
+      });
 
       unsubscribers = [];
 
@@ -3149,6 +3213,8 @@
     onAuthStateChanged(auth, (user) => {
 
       clearListeners();
+
+
 
       if (!user) {
 
@@ -5254,7 +5320,7 @@
 
 
 
-    // حساب ملخص الشهر الحالي فقط (الإيرادات، المصروفات، مديونيات العملاء)
+    // حساب ملخص الشهر الحالي فقط (الإيرادات = الفواتير فقط، المصروفات، مديونيات العملاء)
 
     function renderCurrentMonthSummary() {
 
@@ -5326,7 +5392,7 @@
 
 
 
-      const totalMonthRevenue = monthSales + monthPayments;
+      const totalMonthRevenue = monthSales;
 
       const totalMonthExpenses =
 
