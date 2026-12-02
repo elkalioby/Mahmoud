@@ -1317,48 +1317,23 @@
     const loginError = document.getElementById("loginError");
     const currentUserEmail = document.getElementById("currentUserEmail");
 
+    // تعريف مستمعات Firestore وتنظيفها في الأعلى قبل أي استدعاء
+    let listenersActiveFor = null;
+    let unsubscribers = [];
+
+    function clearListeners() {
+      unsubscribers.forEach((u) => {
+        if (typeof u === "function") {
+          try { u(); } catch (_) {}
+        }
+      });
+      unsubscribers = [];
+    }
+
     function isEmailAllowed(email) {
       if (!email) return false;
       return ALLOWED_EMAILS.includes(email.toLowerCase().trim());
     }
-
-    let listenersActiveFor = null;
-
-    function showApp(email) {
-      loginError.classList.add("hidden");
-      loginScreen.classList.add("hidden");
-      appScreen.classList.remove("hidden");
-      currentUserEmail.textContent = email;
-
-      if (listenersActiveFor !== email) {
-        listenersActiveFor = email;
-        setDefaultMonthInputs();
-        initRealtimeData();
-        resetSarfForm();
-        switchCostCategory(document.getElementById("costCategorySelect").value || "invoice");
-      }
-    }
-
-    function showLogin() {
-      listenersActiveFor = null;
-      clearListeners();
-      appScreen.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-    }
-
-    const savedEmail = localStorage.getItem("remembered_email");
-    if (savedEmail) {
-      loginEmail.value = savedEmail;
-      rememberMe.checked = true;
-    }
-
-    // إظهار الجلسة المحفوظة فوراً عند التحميل لتجنب الرجوع لشاشة الدخول أثناء قراءة الجلسة
-    const storedAuthEmail = localStorage.getItem(AUTH_USER_STORAGE_KEY);
-    if (storedAuthEmail && isEmailAllowed(storedAuthEmail)) {
-      showApp(storedAuthEmail);
-    }
-
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const state = {
       customers: [],
@@ -1444,6 +1419,136 @@
       document.getElementById("costNoteDisplay").classList.add("hidden");
       document.getElementById("costNoteText").textContent = "";
     };
+
+    // ==================== التبديل بين التبويبات ====================
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.getElementById("revenueTab").classList.toggle("hidden", target !== "revenueTab");
+        document.getElementById("expensesTab").classList.toggle("hidden", target !== "expensesTab");
+      });
+    });
+
+    document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.subtab;
+        document.getElementById("salesSubTab").classList.toggle("hidden", target !== "salesSubTab");
+        document.getElementById("paymentsSubTab").classList.toggle("hidden", target !== "paymentsSubTab");
+      });
+    });
+
+    // ==================== المزامنة اللحظية مع Firestore ====================
+    function initRealtimeData() {
+      clearListeners();
+
+      unsubscribers.push(
+        onSnapshot(collection(db, "customers"), (snap) => {
+          state.customers = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortArabicAlpha);
+          renderCustomerDropdowns();
+          renderSarfTable();
+          renderPaymentTable();
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(collection(db, "simTypes"), (snap) => {
+          state.simTypes = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortArabicAlpha);
+          renderSimpleDropdown("sarfSimTypeSelect", state.simTypes, "اختر");
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(collection(db, "durations"), (snap) => {
+          state.durations = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortNumericSeq);
+          renderSimpleDropdown("sarfDurationSelect", state.durations, "-- اختر المدة --");
+          renderSimpleDropdown("filterSarfDuration", state.durations, "الكل", true);
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "sarfRecords"), orderBy("createdAt", "desc")), (snap) => {
+          state.sarfRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          updateCodeFilterOptions();
+          renderSarfTable();
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "costRecords"), orderBy("createdAt", "desc")), (snap) => {
+          state.costRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderCostTable();
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(collection(db, "costEntities"), (snap) => {
+          state.entityNames = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort(sortArabicAlpha);
+          renderCostEntityDropdowns();
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "costEntityRecords"), orderBy("createdAt", "desc")), (snap) => {
+          state.entityCostRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderEntityCostTable();
+          renderOtherCostTable();
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "paymentRecords"), orderBy("createdAt", "desc")), (snap) => {
+          state.paymentRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderPaymentTable();
+        })
+      );
+    }
+
+    function showApp(email) {
+      loginError.classList.add("hidden");
+      loginScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      currentUserEmail.textContent = email;
+
+      if (listenersActiveFor !== email) {
+        listenersActiveFor = email;
+        setDefaultMonthInputs();
+        initRealtimeData();
+        resetSarfForm();
+        switchCostCategory(document.getElementById("costCategorySelect").value || "invoice");
+      }
+    }
+
+    function showLogin() {
+      listenersActiveFor = null;
+      clearListeners();
+      appScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    }
+
+    const savedEmail = localStorage.getItem("remembered_email");
+    if (savedEmail) {
+      loginEmail.value = savedEmail;
+      rememberMe.checked = true;
+    }
+
+    const storedAuthEmail = localStorage.getItem(AUTH_USER_STORAGE_KEY);
+    if (storedAuthEmail && isEmailAllowed(storedAuthEmail)) {
+      showApp(storedAuthEmail);
+    }
+
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     // ==================== تسجيل الدخول عبر Google ====================
     googleLoginBtn.addEventListener("click", async () => {
@@ -1540,12 +1645,6 @@
       showLogin();
     });
 
-    let unsubscribers = [];
-    function clearListeners() {
-      unsubscribers.forEach((u) => u());
-      unsubscribers = [];
-    }
-
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         if (!isEmailAllowed(user.email)) {
@@ -1566,101 +1665,6 @@
         }
       }
     });
-
-    // ==================== التبديل بين التبويبات ====================
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.getElementById("revenueTab").classList.toggle("hidden", target !== "revenueTab");
-        document.getElementById("expensesTab").classList.toggle("hidden", target !== "expensesTab");
-      });
-    });
-
-    document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.subtab;
-        document.getElementById("salesSubTab").classList.toggle("hidden", target !== "salesSubTab");
-        document.getElementById("paymentsSubTab").classList.toggle("hidden", target !== "paymentsSubTab");
-      });
-    });
-
-    // ==================== المزامنة اللحظية مع Firestore ====================
-    function initRealtimeData() {
-      clearListeners();
-
-      unsubscribers.push(
-        onSnapshot(collection(db, "customers"), (snap) => {
-          state.customers = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort(sortArabicAlpha);
-          renderCustomerDropdowns();
-          renderSarfTable();
-          renderPaymentTable();
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(collection(db, "simTypes"), (snap) => {
-          state.simTypes = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort(sortArabicAlpha);
-          renderSimpleDropdown("sarfSimTypeSelect", state.simTypes, "اختر");
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(collection(db, "durations"), (snap) => {
-          state.durations = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort(sortNumericSeq);
-          renderSimpleDropdown("sarfDurationSelect", state.durations, "-- اختر المدة --");
-          renderSimpleDropdown("filterSarfDuration", state.durations, "الكل", true);
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "sarfRecords"), orderBy("createdAt", "desc")), (snap) => {
-          state.sarfRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          updateCodeFilterOptions();
-          renderSarfTable();
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "costRecords"), orderBy("createdAt", "desc")), (snap) => {
-          state.costRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderCostTable();
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(collection(db, "costEntities"), (snap) => {
-          state.entityNames = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort(sortArabicAlpha);
-          renderCostEntityDropdowns();
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "costEntityRecords"), orderBy("createdAt", "desc")), (snap) => {
-          state.entityCostRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderEntityCostTable();
-          renderOtherCostTable();
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "paymentRecords"), orderBy("createdAt", "desc")), (snap) => {
-          state.paymentRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderPaymentTable();
-        })
-      );
-    }
 
     function renderSimpleDropdown(selectId, items, placeholder, useNameAsValue = false) {
       const sel = document.getElementById(selectId);
