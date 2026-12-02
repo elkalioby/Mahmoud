@@ -102,6 +102,8 @@
 
       min-height: 100vh;
 
+      overflow-x: hidden;
+
     }
 
 
@@ -332,9 +334,9 @@
 
     .icon-btn {
 
-      width: 34px;
+      width: 32px;
 
-      height: 40px;
+      height: 38px;
 
       border-radius: var(--radius-sm);
 
@@ -442,7 +444,7 @@
 
       color: #ffffff;
 
-      padding: 14px 24px;
+      padding: 14px 20px;
 
       box-shadow: var(--shadow-sm);
 
@@ -484,7 +486,7 @@
 
       gap: 10px;
 
-      font-size: 1.15rem;
+      font-size: 1.1rem;
 
       font-weight: 800;
 
@@ -566,9 +568,9 @@
 
       max-width: 1280px;
 
-      margin: 22px auto 50px;
+      margin: 20px auto 50px;
 
-      padding: 0 20px;
+      padding: 0 16px;
 
     }
 
@@ -602,7 +604,7 @@
 
     .main-tab-btn {
 
-      padding: 13px 16px;
+      padding: 12px 16px;
 
       border-radius: var(--radius-sm);
 
@@ -612,7 +614,7 @@
 
       font-family: 'Cairo', sans-serif;
 
-      font-size: 1.02rem;
+      font-size: 1rem;
 
       font-weight: 800;
 
@@ -668,7 +670,7 @@
 
       border-radius: var(--radius-md);
 
-      padding: 16px 20px;
+      padding: 14px 18px;
 
       border: 1px solid var(--border-color);
 
@@ -678,7 +680,7 @@
 
       flex-direction: column;
 
-      gap: 6px;
+      gap: 4px;
 
     }
 
@@ -716,7 +718,7 @@
 
     .summary-metric-label {
 
-      font-size: 0.92rem;
+      font-size: 0.9rem;
 
       font-weight: 700;
 
@@ -750,7 +752,7 @@
 
     .summary-metric-value {
 
-      font-size: 1.45rem;
+      font-size: 1.4rem;
 
       font-weight: 800;
 
@@ -790,9 +792,9 @@
 
       flex-wrap: wrap;
 
-      gap: 10px;
+      gap: 8px;
 
-      margin-bottom: 20px;
+      margin-bottom: 18px;
 
     }
 
@@ -802,9 +804,9 @@
 
       flex: 1;
 
-      min-width: 140px;
+      min-width: 120px;
 
-      padding: 11px 14px;
+      padding: 10px 12px;
 
       border-radius: var(--radius-sm);
 
@@ -814,7 +816,7 @@
 
       font-family: 'Cairo', sans-serif;
 
-      font-size: 0.92rem;
+      font-size: 0.9rem;
 
       font-weight: 700;
 
@@ -848,13 +850,13 @@
 
       border-radius: var(--radius-md);
 
-      padding: 22px;
+      padding: 20px;
 
       box-shadow: var(--shadow-sm);
 
       border: 1px solid var(--border-color);
 
-      margin-bottom: 20px;
+      margin-bottom: 18px;
 
     }
 
@@ -862,11 +864,11 @@
 
     .card-title {
 
-      font-size: 1.08rem;
+      font-size: 1.05rem;
 
       font-weight: 800;
 
-      margin-bottom: 16px;
+      margin-bottom: 14px;
 
       color: var(--text-main);
 
@@ -888,9 +890,9 @@
 
       display: grid;
 
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
 
-      gap: 14px;
+      gap: 12px;
 
       align-items: end;
 
@@ -898,7 +900,7 @@
 
 
 
-    /* صف المبيعات: تكبير اسم العميل وتصغير باقي المستطيلات */
+    /* صف المبيعات: تكبير اسم العميل وتصغير الرمز والعدد والمدة وباقي الحقول بدون سكرول أفقي */
 
     .sales-form-grid {
 
@@ -906,7 +908,7 @@
 
       flex-wrap: wrap;
 
-      gap: 9px;
+      gap: 8px;
 
       align-items: end;
 
@@ -916,17 +918,77 @@
 
     .sales-customer-group {
 
-      flex: 2.5 1 280px;
+      flex: 2.2 1 210px;
 
-      min-width: 240px;
+      min-width: 185px;
 
     }
 
 
 
-    .sales-compact-group {
+    .sales-code-group {
 
-      flex: 0.72 1 95px;
+      flex: 0 0 68px;
+
+      width: 68px;
+
+    }
+
+
+
+    .sales-qty-group {
+
+      flex: 0 0 68px;
+
+      width: 68px;
+
+    }
+
+
+
+    .sales-duration-group {
+
+      flex: 0 0 94px;
+
+      width: 94px;
+
+    }
+
+
+
+    .sales-simtype-group {
+
+      flex: 1.1 1 130px;
+
+      min-width: 120px;
+
+    }
+
+
+
+    .sales-date-group {
+
+      flex: 0.95 1 122px;
+
+      min-width: 118px;
+
+    }
+
+
+
+    .sales-price-group {
+
+      flex: 0.8 1 90px;
+
+      min-width: 84px;
+
+    }
+
+
+
+    .sales-total-group {
+
+      flex: 0.85 1 95px;
 
       min-width: 88px;
 
@@ -940,7 +1002,7 @@
 
       flex-direction: column;
 
-      gap: 6px;
+      gap: 5px;
 
     }
 
@@ -948,11 +1010,13 @@
 
     .form-group label {
 
-      font-size: 0.86rem;
+      font-size: 0.82rem;
 
       font-weight: 700;
 
       color: var(--text-main);
+
+      white-space: nowrap;
 
     }
 
@@ -962,9 +1026,9 @@
 
       width: 100%;
 
-      height: 40px;
+      height: 38px;
 
-      padding: 0 10px;
+      padding: 0 8px;
 
       border: 1px solid var(--border-color);
 
@@ -972,7 +1036,7 @@
 
       font-family: 'Cairo', sans-serif;
 
-      font-size: 0.88rem;
+      font-size: 0.86rem;
 
       color: var(--text-main);
 
@@ -984,11 +1048,13 @@
 
 
 
-    .sales-compact-group .form-control {
+    .sales-compact-input {
 
-      padding: 0 7px;
+      padding: 0 6px;
 
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+
+      text-align: center;
 
     }
 
@@ -1040,7 +1106,7 @@
 
     .form-actions-full {
 
-      margin-top: 16px;
+      margin-top: 14px;
 
       display: flex;
 
@@ -1056,7 +1122,7 @@
 
       width: auto;
 
-      min-width: 160px;
+      min-width: 150px;
 
     }
 
@@ -1068,9 +1134,9 @@
 
       display: grid;
 
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
 
-      gap: 14px;
+      gap: 12px;
 
       align-items: end;
 
@@ -1100,7 +1166,7 @@
 
       border-collapse: collapse;
 
-      min-width: 720px;
+      min-width: 760px;
 
       background: #ffffff;
 
@@ -1110,13 +1176,13 @@
 
     th, td {
 
-      padding: 12px 14px;
+      padding: 11px 12px;
 
       text-align: right;
 
       border-bottom: 1px solid var(--border-color);
 
-      font-size: 0.9rem;
+      font-size: 0.88rem;
 
     }
 
@@ -1164,7 +1230,7 @@
 
       color: var(--text-muted);
 
-      padding: 24px !important;
+      padding: 22px !important;
 
       font-weight: 600;
 
@@ -1184,7 +1250,7 @@
 
 
 
-    /* نافذة منبثقة لإدارة الأسماء */
+    /* نافذة منبثقة لإدارة الأسماء والمدد وأنواع الشرائح */
 
     .modal-backdrop {
 
@@ -1218,7 +1284,7 @@
 
       border-radius: var(--radius-md);
 
-      padding: 24px;
+      padding: 22px;
 
       box-shadow: var(--shadow-lg);
 
@@ -1228,11 +1294,11 @@
 
     .modal-title {
 
-      font-size: 1.1rem;
+      font-size: 1.08rem;
 
       font-weight: 800;
 
-      margin-bottom: 14px;
+      margin-bottom: 12px;
 
     }
 
@@ -1240,7 +1306,7 @@
 
     .modal-footer {
 
-      margin-top: 18px;
+      margin-top: 16px;
 
       display: flex;
 
@@ -1286,7 +1352,7 @@
 
       box-shadow: var(--shadow-md);
 
-      font-size: 0.9rem;
+      font-size: 0.88rem;
 
       font-weight: 700;
 
@@ -1332,17 +1398,59 @@
 
       .card {
 
-        padding: 16px;
+        padding: 14px;
 
       }
 
-      .sales-customer-group,
-
-      .sales-compact-group {
+      .sales-customer-group {
 
         flex: 1 1 100%;
 
         min-width: 100%;
+
+      }
+
+      .sales-code-group,
+
+      .sales-qty-group {
+
+        flex: 0 0 64px;
+
+        width: 64px;
+
+      }
+
+      .sales-duration-group {
+
+        flex: 0 0 88px;
+
+        width: 88px;
+
+      }
+
+      .sales-simtype-group {
+
+        flex: 1 1 120px;
+
+        min-width: 110px;
+
+      }
+
+      .sales-date-group {
+
+        flex: 1 1 120px;
+
+        min-width: 112px;
+
+      }
+
+      .sales-price-group,
+
+      .sales-total-group {
+
+        flex: 1 1 82px;
+
+        min-width: 78px;
 
       }
 
@@ -1506,9 +1614,45 @@
 
                     <button type="button" class="icon-btn add" data-entity="customers" data-action="add" title="إضافة عميل">+</button>
 
-                    <button type="button" class="icon-btn edit" data-entity="customers" data-action="edit" title="تعديل عميل">✎</button>
+                  </div>
 
-                    <button type="button" class="icon-btn delete" data-entity="customers" data-action="delete" title="حذف عميل">🗑</button>
+                </div>
+
+
+
+                <div class="form-group sales-code-group">
+
+                  <label for="sales-code">الرمز</label>
+
+                  <input type="text" id="sales-code" class="form-control sales-compact-input draft-field" maxlength="4" placeholder="0000" />
+
+                </div>
+
+
+
+                <div class="form-group sales-qty-group">
+
+                  <label for="sales-qty">العدد</label>
+
+                  <input type="number" id="sales-qty" class="form-control sales-compact-input calc-sales draft-field" min="0.01" max="9999" step="any" placeholder="0" required />
+
+                </div>
+
+
+
+                <div class="form-group sales-duration-group">
+
+                  <label for="sales-duration">المدة</label>
+
+                  <div class="select-with-actions">
+
+                    <select id="sales-duration" class="form-control sales-compact-input draft-field">
+
+                      <option value="">المدة</option>
+
+                    </select>
+
+                    <button type="button" class="icon-btn add" data-entity="durations" data-action="add" title="إضافة مدة">+</button>
 
                   </div>
 
@@ -1516,61 +1660,51 @@
 
 
 
-                <div class="form-group sales-compact-group">
+                <div class="form-group sales-simtype-group">
 
-                  <label for="sales-code">الرمز</label>
+                  <label for="sales-sim-type">نوع الشريحة</label>
 
-                  <input type="text" id="sales-code" class="form-control draft-field" placeholder="الرمز" />
+                  <div class="select-with-actions">
+
+                    <select id="sales-sim-type" class="form-control draft-field">
+
+                      <option value="">-- نوع الشريحة --</option>
+
+                    </select>
+
+                    <button type="button" class="icon-btn add" data-entity="simTypes" data-action="add" title="إضافة نوع شريحة">+</button>
+
+                  </div>
 
                 </div>
 
 
 
-                <div class="form-group sales-compact-group">
-
-                  <label for="sales-duration">المدة</label>
-
-                  <input type="text" id="sales-duration" class="form-control draft-field" placeholder="المدة" />
-
-                </div>
-
-
-
-                <div class="form-group sales-compact-group">
+                <div class="form-group sales-date-group">
 
                   <label for="sales-date">التاريخ</label>
 
-                  <input type="date" id="sales-date" class="form-control draft-field" required />
+                  <input type="date" id="sales-date" class="form-control sales-compact-input draft-field" required />
 
                 </div>
 
 
 
-                <div class="form-group sales-compact-group">
-
-                  <label for="sales-qty">العدد</label>
-
-                  <input type="number" id="sales-qty" class="form-control calc-sales draft-field" min="0.01" step="any" placeholder="0" required />
-
-                </div>
-
-
-
-                <div class="form-group sales-compact-group">
+                <div class="form-group sales-price-group">
 
                   <label for="sales-price">السعر</label>
 
-                  <input type="number" id="sales-price" class="form-control calc-sales draft-field" min="0" step="any" placeholder="0.00" required />
+                  <input type="number" id="sales-price" class="form-control sales-compact-input calc-sales draft-field" min="0" step="any" placeholder="0.00" required />
 
                 </div>
 
 
 
-                <div class="form-group sales-compact-group">
+                <div class="form-group sales-total-group">
 
                   <label for="sales-total">الإجمالي</label>
 
-                  <input type="text" id="sales-total" class="form-control" readonly value="0.00" />
+                  <input type="text" id="sales-total" class="form-control sales-compact-input" readonly value="0.00" />
 
                 </div>
 
@@ -1642,6 +1776,8 @@
 
                     <th>المدة</th>
 
+                    <th>نوع الشريحة</th>
+
                     <th>التاريخ</th>
 
                     <th>العدد</th>
@@ -1658,7 +1794,7 @@
 
                 <tbody id="sales-tbody">
 
-                  <tr><td colspan="8" class="empty-row">جاري التحميل...</td></tr>
+                  <tr><td colspan="9" class="empty-row">جاري التحميل...</td></tr>
 
                 </tbody>
 
@@ -1666,7 +1802,7 @@
 
                   <tr>
 
-                    <td colspan="4">الإجمالي</td>
+                    <td colspan="5">الإجمالي</td>
 
                     <td id="sales-foot-qty">0</td>
 
@@ -2992,19 +3128,19 @@
 
 
 
-  <!-- نافذة إضافة / تعديل اسم -->
+  <!-- نافذة إضافة / تعديل -->
 
   <div id="entity-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
 
     <div class="modal-box">
 
-      <h3 id="entity-modal-title" class="modal-title">إدارة الاسم</h3>
+      <h3 id="entity-modal-title" class="modal-title">إدارة البيانات</h3>
 
       <div class="form-group">
 
-        <label for="entity-modal-input">الاسم</label>
+        <label id="entity-modal-label" for="entity-modal-input">الاسم</label>
 
-        <input type="text" id="entity-modal-input" class="form-control" placeholder="اكتب الاسم هنا..." />
+        <input type="text" id="entity-modal-input" class="form-control" placeholder="اكتب هنا..." />
 
       </div>
 
@@ -3098,9 +3234,9 @@
 
 
 
-    const NAV_STORAGE_KEY = "rev_exp_last_nav_v1";
+    const NAV_STORAGE_KEY = "rev_exp_last_nav_v2";
 
-    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v1";
+    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v2";
 
 
 
@@ -3121,6 +3257,10 @@
     const state = {
 
       customers: [],
+
+      durations: [],
+
+      simTypes: [],
 
       individuals_list: [],
 
@@ -3374,11 +3514,13 @@
 
       "sales-code",
 
+      "sales-qty",
+
       "sales-duration",
 
-      "sales-date",
+      "sales-sim-type",
 
-      "sales-qty",
+      "sales-date",
 
       "sales-price",
 
@@ -3674,31 +3816,83 @@
 
 
 
-    // اشتراكات Firestore اللحظية
+    // قراءة اسم العنصر من المستند بمرونة مع اختلاف أسماء الحقول القديمة في Firestore
 
-    function subscribeCollection(colName, onData) {
+    function extractLabelFromDoc(data, candidates = ["name", "title", "label", "duration", "type"]) {
 
-      const q = query(collection(db, colName), orderBy("createdAt", "desc"));
+      for (const key of candidates) {
+
+        if (data[key] !== undefined && data[key] !== null && String(data[key]).trim() !== "") {
+
+          return String(data[key]).trim();
+
+        }
+
+      }
+
+      return "";
+
+    }
+
+
+
+    function subscribeCollection(colName, onData, labelCandidates) {
+
+      const ref = collection(db, colName);
+
+      const q = query(ref, orderBy("createdAt", "desc"));
+
+
+
+      const handleSnapshot = (snap) => {
+
+        const rows = snap.docs.map((d) => {
+
+          const data = d.data();
+
+          const resolvedName = labelCandidates ? extractLabelFromDoc(data, labelCandidates) : (data.name || "");
+
+          return { id: d.id, ...data, name: resolvedName };
+
+        });
+
+        onData(rows);
+
+        recomputeAll();
+
+      };
+
+
 
       const unsub = onSnapshot(
 
         q,
 
-        (snap) => {
-
-          const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-
-          onData(rows);
-
-          recomputeAll();
-
-        },
+        handleSnapshot,
 
         (err) => {
 
-          console.error(colName, err);
+          // في حال وجود مستندات قديمة بدون حقل createdAt، يتم الاشتراك على المجموعة مباشرة كبديل آمن
 
-          showToast(`خطأ في تحميل بيانات ${colName}`, true);
+          console.warn(`Fallback snapshot for ${colName}:`, err.message);
+
+          const fallbackUnsub = onSnapshot(
+
+            ref,
+
+            handleSnapshot,
+
+            (err2) => {
+
+              console.error(colName, err2);
+
+              showToast(`خطأ في تحميل بيانات ${colName}`, true);
+
+            }
+
+          );
+
+          unsubscribers.push(fallbackUnsub);
 
         }
 
@@ -3720,7 +3914,31 @@
 
         restoreDrafts();
 
-      });
+      }, ["name", "customerName", "title"]);
+
+
+
+      subscribeCollection("durations", (rows) => {
+
+        state.durations = rows;
+
+        populateSingleSelect("sales-duration", rows, "المدة");
+
+        restoreDrafts();
+
+      }, ["name", "duration", "value", "label", "title"]);
+
+
+
+      subscribeCollection("simTypes", (rows) => {
+
+        state.simTypes = rows;
+
+        populateSingleSelect("sales-sim-type", rows, "-- نوع الشريحة --");
+
+        restoreDrafts();
+
+      }, ["name", "type", "simType", "title", "label"]);
 
 
 
@@ -3834,7 +4052,7 @@
 
 
 
-    // تعبئة قوائم العملاء والأسماء
+    // تعبئة قوائم العملاء والمدد وأنواع الشرائح والأسماء
 
     function populateCustomerSelects() {
 
@@ -3884,6 +4102,8 @@
 
       state.customers.forEach((c) => {
 
+        if (!c.name) return;
+
         [formSel, paySel, compSel, filterSalesSel, filterPaySel, filterCompSel].forEach((sel) => {
 
           const opt = document.createElement("option");
@@ -3916,6 +4136,36 @@
 
 
 
+    function populateSingleSelect(selectId, rows, placeholderText) {
+
+      const sel = document.getElementById(selectId);
+
+      if (!sel) return;
+
+      const prevVal = sel.value;
+
+      sel.innerHTML = `<option value="">${placeholderText}</option>`;
+
+      rows.forEach((item) => {
+
+        if (!item.name) return;
+
+        const opt = document.createElement("option");
+
+        opt.value = item.id;
+
+        opt.textContent = item.name;
+
+        sel.appendChild(opt);
+
+      });
+
+      if (prevVal) sel.value = prevVal;
+
+    }
+
+
+
     function populateEntitySelect(formSelectId, filterSelectId, rows, placeholderText) {
 
       const formSel = document.getElementById(formSelectId);
@@ -3935,6 +4185,8 @@
 
 
       rows.forEach((item) => {
+
+        if (!item.name) return;
 
         const opt1 = document.createElement("option");
 
@@ -3968,9 +4220,17 @@
 
     function getNameById(list, id, fallback = "-") {
 
+      if (!id) return fallback;
+
       const found = list.find((item) => item.id === id);
 
-      return found ? found.name : fallback;
+      if (found && found.name) return found.name;
+
+      // إذا كان مخزناً كنص مباشر في سجل قديم
+
+      const byName = list.find((item) => item.name === id);
+
+      return byName ? byName.name : (typeof id === "string" && id.length < 30 ? id : fallback);
 
     }
 
@@ -3982,19 +4242,25 @@
 
     const entityModalTitle = document.getElementById("entity-modal-title");
 
+    const entityModalLabel = document.getElementById("entity-modal-label");
+
     const entityModalInput = document.getElementById("entity-modal-input");
 
 
 
     const entityConfig = {
 
-      customers: { label: "عميل", selectId: "sales-customer" },
+      customers: { label: "عميل", inputLabel: "اسم العميل", selectId: "sales-customer", maxLen: 100 },
 
-      individuals_list: { label: "اسم فرد", selectId: "individuals-name" },
+      durations: { label: "مدة", inputLabel: "المدة (حتى 3 خانات)", selectId: "sales-duration", maxLen: 3 },
 
-      employees_list: { label: "موظف", selectId: "employees-name" },
+      simTypes: { label: "نوع شريحة", inputLabel: "نوع الشريحة", selectId: "sales-sim-type", maxLen: 80 },
 
-      rents_list: { label: "بند إيجار", selectId: "rents-name" }
+      individuals_list: { label: "اسم فرد", inputLabel: "اسم الفرد", selectId: "individuals-name", maxLen: 100 },
+
+      employees_list: { label: "موظف", inputLabel: "اسم الموظف", selectId: "employees-name", maxLen: 100 },
+
+      rents_list: { label: "بند إيجار", inputLabel: "بند الإيجار", selectId: "rents-name", maxLen: 100 }
 
     };
 
@@ -4024,6 +4290,10 @@
 
           entityModalTitle.textContent = `إضافة ${cfg.label}`;
 
+          entityModalLabel.textContent = cfg.inputLabel;
+
+          entityModalInput.maxLength = cfg.maxLen || 100;
+
           entityModalInput.value = "";
 
           entityModal.classList.remove("hidden");
@@ -4047,6 +4317,10 @@
           modalContext = { entity, action: "edit", targetId: selectedId };
 
           entityModalTitle.textContent = `تعديل ${cfg.label}`;
+
+          entityModalLabel.textContent = cfg.inputLabel;
+
+          entityModalInput.maxLength = cfg.maxLen || 100;
 
           entityModalInput.value = item.name;
 
@@ -4104,7 +4378,7 @@
 
       if (!name) {
 
-        showToast("يرجى إدخال الاسم", true);
+        showToast("يرجى إدخال القيمة المطلوبة", true);
 
         return;
 
@@ -4138,7 +4412,7 @@
 
             }
 
-          }, 150);
+          }, 180);
 
           showToast("تمت الإضافة بنجاح");
 
@@ -4356,13 +4630,15 @@
 
       const customerId = document.getElementById("sales-customer").value;
 
-      const code = document.getElementById("sales-code").value.trim();
-
-      const duration = document.getElementById("sales-duration").value.trim();
-
-      const date = document.getElementById("sales-date").value;
+      const code = document.getElementById("sales-code").value.trim().slice(0, 4);
 
       const qty = Number(document.getElementById("sales-qty").value) || 0;
+
+      const durationId = document.getElementById("sales-duration").value;
+
+      const simTypeId = document.getElementById("sales-sim-type").value;
+
+      const date = document.getElementById("sales-date").value;
 
       const price = Number(document.getElementById("sales-price").value) || 0;
 
@@ -4380,7 +4656,7 @@
 
 
 
-      const payload = { customerId, code, duration, date, qty, price, total };
+      const payload = { customerId, code, qty, durationId, simTypeId, date, price, total };
 
       try {
 
@@ -4404,11 +4680,13 @@
 
           "sales-code",
 
+          "sales-qty",
+
           "sales-duration",
 
-          "sales-date",
+          "sales-sim-type",
 
-          "sales-qty",
+          "sales-date",
 
           "sales-price"
 
@@ -4458,17 +4736,19 @@
 
       document.getElementById("sales-edit-id").value = item.id;
 
-      document.getElementById("sales-customer").value = item.customerId;
+      document.getElementById("sales-customer").value = item.customerId || "";
 
       document.getElementById("sales-code").value = item.code || "";
 
-      document.getElementById("sales-duration").value = item.duration || "";
+      document.getElementById("sales-qty").value = item.qty ?? "";
 
-      document.getElementById("sales-date").value = item.date;
+      document.getElementById("sales-duration").value = item.durationId || item.duration || "";
 
-      document.getElementById("sales-qty").value = item.qty;
+      document.getElementById("sales-sim-type").value = item.simTypeId || item.simType || "";
 
-      document.getElementById("sales-price").value = item.price;
+      document.getElementById("sales-date").value = item.date || "";
+
+      document.getElementById("sales-price").value = item.price ?? "";
 
       updateSalesTotal();
 
@@ -5504,7 +5784,7 @@
 
       if (!rows.length) {
 
-        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">لا توجد فواتير مطابقة</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-row">لا توجد فواتير مطابقة</td></tr>`;
 
       } else {
 
@@ -5514,6 +5794,10 @@
 
             const total = (Number(item.qty) || 0) * (Number(item.price) || 0);
 
+            const durationLabel = getNameById(state.durations, item.durationId || item.duration, "-");
+
+            const simTypeLabel = getNameById(state.simTypes, item.simTypeId || item.simType, "-");
+
             return `
 
               <tr>
@@ -5522,7 +5806,9 @@
 
                 <td>${escapeHtml(item.code || "-")}</td>
 
-                <td>${escapeHtml(item.duration || "-")}</td>
+                <td>${escapeHtml(durationLabel)}</td>
+
+                <td>${escapeHtml(simTypeLabel)}</td>
 
                 <td>${escapeHtml(item.date || "")}</td>
 
