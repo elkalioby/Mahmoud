@@ -262,24 +262,6 @@
 
 
 
-    .btn-secondary {
-
-      background: var(--secondary);
-
-      color: #ffffff;
-
-    }
-
-
-
-    .btn-secondary:hover:not(:disabled) {
-
-      background: var(--secondary-hover);
-
-    }
-
-
-
     .btn-outline {
 
       background: #ffffff;
@@ -350,7 +332,7 @@
 
     .icon-btn {
 
-      width: 36px;
+      width: 34px;
 
       height: 40px;
 
@@ -362,7 +344,7 @@
 
       color: var(--text-main);
 
-      font-size: 0.95rem;
+      font-size: 0.92rem;
 
       font-weight: 700;
 
@@ -738,8 +720,6 @@
 
       font-weight: 700;
 
-      color: var(--text-muted);
-
     }
 
 
@@ -773,8 +753,6 @@
       font-size: 1.45rem;
 
       font-weight: 800;
-
-      color: var(--text-main);
 
     }
 
@@ -824,9 +802,9 @@
 
       flex: 1;
 
-      min-width: 150px;
+      min-width: 140px;
 
-      padding: 11px 16px;
+      padding: 11px 14px;
 
       border-radius: var(--radius-sm);
 
@@ -836,7 +814,7 @@
 
       font-family: 'Cairo', sans-serif;
 
-      font-size: 0.95rem;
+      font-size: 0.92rem;
 
       font-weight: 700;
 
@@ -910,7 +888,7 @@
 
       display: grid;
 
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
 
       gap: 14px;
 
@@ -928,7 +906,7 @@
 
       flex-wrap: wrap;
 
-      gap: 10px;
+      gap: 9px;
 
       align-items: end;
 
@@ -938,9 +916,9 @@
 
     .sales-customer-group {
 
-      flex: 2.3 1 280px;
+      flex: 2.5 1 280px;
 
-      min-width: 250px;
+      min-width: 240px;
 
     }
 
@@ -948,9 +926,9 @@
 
     .sales-compact-group {
 
-      flex: 0.85 1 115px;
+      flex: 0.72 1 95px;
 
-      min-width: 105px;
+      min-width: 88px;
 
     }
 
@@ -970,7 +948,7 @@
 
     .form-group label {
 
-      font-size: 0.88rem;
+      font-size: 0.86rem;
 
       font-weight: 700;
 
@@ -994,7 +972,7 @@
 
       font-family: 'Cairo', sans-serif;
 
-      font-size: 0.9rem;
+      font-size: 0.88rem;
 
       color: var(--text-main);
 
@@ -1008,9 +986,9 @@
 
     .sales-compact-group .form-control {
 
-      padding: 0 8px;
+      padding: 0 7px;
 
-      font-size: 0.86rem;
+      font-size: 0.84rem;
 
     }
 
@@ -1044,7 +1022,7 @@
 
       align-items: center;
 
-      gap: 5px;
+      gap: 4px;
 
     }
 
@@ -1122,7 +1100,7 @@
 
       border-collapse: collapse;
 
-      min-width: 650px;
+      min-width: 720px;
 
       background: #ffffff;
 
@@ -1520,7 +1498,7 @@
 
                   <div class="select-with-actions">
 
-                    <select id="sales-customer" class="form-control" required>
+                    <select id="sales-customer" class="form-control draft-field" required>
 
                       <option value="">-- اختر العميل --</option>
 
@@ -1540,9 +1518,29 @@
 
                 <div class="form-group sales-compact-group">
 
+                  <label for="sales-code">الرمز</label>
+
+                  <input type="text" id="sales-code" class="form-control draft-field" placeholder="الرمز" />
+
+                </div>
+
+
+
+                <div class="form-group sales-compact-group">
+
+                  <label for="sales-duration">المدة</label>
+
+                  <input type="text" id="sales-duration" class="form-control draft-field" placeholder="المدة" />
+
+                </div>
+
+
+
+                <div class="form-group sales-compact-group">
+
                   <label for="sales-date">التاريخ</label>
 
-                  <input type="date" id="sales-date" class="form-control" required />
+                  <input type="date" id="sales-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -1552,7 +1550,7 @@
 
                   <label for="sales-qty">العدد</label>
 
-                  <input type="number" id="sales-qty" class="form-control calc-sales" min="0.01" step="any" placeholder="0" required />
+                  <input type="number" id="sales-qty" class="form-control calc-sales draft-field" min="0.01" step="any" placeholder="0" required />
 
                 </div>
 
@@ -1562,7 +1560,7 @@
 
                   <label for="sales-price">السعر</label>
 
-                  <input type="number" id="sales-price" class="form-control calc-sales" min="0" step="any" placeholder="0.00" required />
+                  <input type="number" id="sales-price" class="form-control calc-sales draft-field" min="0" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -1640,6 +1638,10 @@
 
                     <th>العميل</th>
 
+                    <th>الرمز</th>
+
+                    <th>المدة</th>
+
                     <th>التاريخ</th>
 
                     <th>العدد</th>
@@ -1656,7 +1658,7 @@
 
                 <tbody id="sales-tbody">
 
-                  <tr><td colspan="6" class="empty-row">جاري التحميل...</td></tr>
+                  <tr><td colspan="8" class="empty-row">جاري التحميل...</td></tr>
 
                 </tbody>
 
@@ -1664,7 +1666,7 @@
 
                   <tr>
 
-                    <td colspan="2">الإجمالي</td>
+                    <td colspan="4">الإجمالي</td>
 
                     <td id="sales-foot-qty">0</td>
 
@@ -1710,7 +1712,7 @@
 
                   <label for="payments-customer">اسم العميل</label>
 
-                  <select id="payments-customer" class="form-control" required>
+                  <select id="payments-customer" class="form-control draft-field" required>
 
                     <option value="">-- اختر العميل --</option>
 
@@ -1724,7 +1726,7 @@
 
                   <label for="payments-amount">المبلغ</label>
 
-                  <input type="number" id="payments-amount" class="form-control" min="0.01" step="any" placeholder="0.00" required />
+                  <input type="number" id="payments-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -1734,7 +1736,7 @@
 
                   <label for="payments-date">التاريخ</label>
 
-                  <input type="date" id="payments-date" class="form-control" required />
+                  <input type="date" id="payments-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -1858,9 +1860,11 @@
 
           <button id="subtab-rents" class="sub-tab-btn" type="button">إيجارات</button>
 
-          <button id="subtab-other" class="sub-tab-btn" type="button">مصروفات أخرى</button>
-
           <button id="subtab-goods" class="sub-tab-btn" type="button">بضاعة المحل</button>
+
+          <button id="subtab-compensations" class="sub-tab-btn" type="button">تعويضات</button>
+
+          <button id="subtab-other" class="sub-tab-btn" type="button">مصروفات أخرى</button>
 
         </div>
 
@@ -1884,7 +1888,7 @@
 
                   <label for="id-number">رقم الهوية</label>
 
-                  <input type="text" id="id-number" class="form-control" placeholder="أدخل رقم الهوية" required />
+                  <input type="text" id="id-number" class="form-control draft-field" placeholder="أدخل رقم الهوية" required />
 
                 </div>
 
@@ -1892,7 +1896,7 @@
 
                   <label for="id-date">التاريخ</label>
 
-                  <input type="date" id="id-date" class="form-control" required />
+                  <input type="date" id="id-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -1900,7 +1904,7 @@
 
                   <label for="id-qty">العدد</label>
 
-                  <input type="number" id="id-qty" class="form-control calc-id" min="0.01" step="any" placeholder="0" required />
+                  <input type="number" id="id-qty" class="form-control calc-id draft-field" min="0.01" step="any" placeholder="0" required />
 
                 </div>
 
@@ -1908,7 +1912,7 @@
 
                   <label for="id-price">السعر</label>
 
-                  <input type="number" id="id-price" class="form-control calc-id" min="0" step="any" placeholder="0.00" required />
+                  <input type="number" id="id-price" class="form-control calc-id draft-field" min="0" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -2046,7 +2050,7 @@
 
                   <div class="select-with-actions">
 
-                    <select id="individuals-name" class="form-control" required>
+                    <select id="individuals-name" class="form-control draft-field" required>
 
                       <option value="">-- اختر الاسم --</option>
 
@@ -2066,7 +2070,7 @@
 
                   <label for="individuals-amount">المبلغ</label>
 
-                  <input type="number" id="individuals-amount" class="form-control" min="0.01" step="any" placeholder="0.00" required />
+                  <input type="number" id="individuals-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -2074,7 +2078,7 @@
 
                   <label for="individuals-date">التاريخ</label>
 
-                  <input type="date" id="individuals-date" class="form-control" required />
+                  <input type="date" id="individuals-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -2082,7 +2086,7 @@
 
                   <label for="individuals-notes">الملاحظات</label>
 
-                  <input type="text" id="individuals-notes" class="form-control" placeholder="ملاحظات إضافية..." />
+                  <input type="text" id="individuals-notes" class="form-control draft-field" placeholder="ملاحظات إضافية..." />
 
                 </div>
 
@@ -2210,7 +2214,7 @@
 
                   <div class="select-with-actions">
 
-                    <select id="employees-name" class="form-control" required>
+                    <select id="employees-name" class="form-control draft-field" required>
 
                       <option value="">-- اختر الموظف --</option>
 
@@ -2230,7 +2234,7 @@
 
                   <label for="employees-amount">المبلغ</label>
 
-                  <input type="number" id="employees-amount" class="form-control" min="0.01" step="any" placeholder="0.00" required />
+                  <input type="number" id="employees-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -2238,7 +2242,7 @@
 
                   <label for="employees-date">التاريخ</label>
 
-                  <input type="date" id="employees-date" class="form-control" required />
+                  <input type="date" id="employees-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -2246,7 +2250,7 @@
 
                   <label for="employees-notes">الملاحظات</label>
 
-                  <input type="text" id="employees-notes" class="form-control" placeholder="ملاحظات إضافية..." />
+                  <input type="text" id="employees-notes" class="form-control draft-field" placeholder="ملاحظات إضافية..." />
 
                 </div>
 
@@ -2374,7 +2378,7 @@
 
                   <div class="select-with-actions">
 
-                    <select id="rents-name" class="form-control" required>
+                    <select id="rents-name" class="form-control draft-field" required>
 
                       <option value="">-- اختر الإيجار --</option>
 
@@ -2394,7 +2398,7 @@
 
                   <label for="rents-amount">المبلغ</label>
 
-                  <input type="number" id="rents-amount" class="form-control" min="0.01" step="any" placeholder="0.00" required />
+                  <input type="number" id="rents-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -2402,7 +2406,7 @@
 
                   <label for="rents-date">التاريخ</label>
 
-                  <input type="date" id="rents-date" class="form-control" required />
+                  <input type="date" id="rents-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -2410,7 +2414,7 @@
 
                   <label for="rents-notes">الملاحظات</label>
 
-                  <input type="text" id="rents-notes" class="form-control" placeholder="ملاحظات إضافية..." />
+                  <input type="text" id="rents-notes" class="form-control draft-field" placeholder="ملاحظات إضافية..." />
 
                 </div>
 
@@ -2518,143 +2522,7 @@
 
 
 
-        <!-- 5. مصروفات أخرى -->
-
-        <div id="panel-other" class="hidden">
-
-          <div class="card">
-
-            <h2 class="card-title"><span id="other-form-title">إضافة مصروف آخر</span></h2>
-
-            <form id="other-form">
-
-              <input type="hidden" id="other-edit-id" />
-
-              <div class="form-grid">
-
-                <div class="form-group">
-
-                  <label for="other-name">اسم المصروف</label>
-
-                  <input type="text" id="other-name" class="form-control" placeholder="أدخل اسم المصروف" required />
-
-                </div>
-
-                <div class="form-group">
-
-                  <label for="other-amount">المبلغ</label>
-
-                  <input type="number" id="other-amount" class="form-control" min="0.01" step="any" placeholder="0.00" required />
-
-                </div>
-
-                <div class="form-group">
-
-                  <label for="other-date">التاريخ</label>
-
-                  <input type="date" id="other-date" class="form-control" required />
-
-                </div>
-
-              </div>
-
-              <div class="form-actions-full">
-
-                <button type="submit" id="other-submit-btn" class="btn btn-primary">حفظ</button>
-
-                <button type="button" id="other-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
-
-              </div>
-
-            </form>
-
-          </div>
-
-
-
-          <div class="card">
-
-            <h2 class="card-title">فلتر المصروفات الأخرى</h2>
-
-            <div class="filter-grid">
-
-              <div class="form-group">
-
-                <label for="other-filter-name">اسم المصروف</label>
-
-                <input type="text" id="other-filter-name" class="form-control" placeholder="بحث باسم المصروف..." />
-
-              </div>
-
-              <div class="form-group">
-
-                <label for="other-filter-month">الشهر</label>
-
-                <input type="month" id="other-filter-month" class="form-control" />
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-
-          <div class="card">
-
-            <h2 class="card-title">سجل المصروفات الأخرى</h2>
-
-            <div class="table-responsive">
-
-              <table>
-
-                <thead>
-
-                  <tr>
-
-                    <th>اسم المصروف</th>
-
-                    <th>التاريخ</th>
-
-                    <th>المبلغ</th>
-
-                    <th>إجراءات</th>
-
-                  </tr>
-
-                </thead>
-
-                <tbody id="other-tbody">
-
-                  <tr><td colspan="4" class="empty-row">جاري التحميل...</td></tr>
-
-                </tbody>
-
-                <tfoot>
-
-                  <tr>
-
-                    <td colspan="2">الإجمالي</td>
-
-                    <td id="other-foot-amount">0.00</td>
-
-                    <td></td>
-
-                  </tr>
-
-                </tfoot>
-
-              </table>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- 6. بضاعة المحل (مستطيل اسم البند + العدد + السعر) -->
+        <!-- 5. بضاعة المحل (اسم البند + العدد + السعر) -->
 
         <div id="panel-goods" class="hidden">
 
@@ -2672,7 +2540,7 @@
 
                   <label for="goods-name">اسم البند</label>
 
-                  <input type="text" id="goods-name" class="form-control" placeholder="أدخل اسم البند" required />
+                  <input type="text" id="goods-name" class="form-control draft-field" placeholder="أدخل اسم البند" required />
 
                 </div>
 
@@ -2680,7 +2548,7 @@
 
                   <label for="goods-qty">العدد</label>
 
-                  <input type="number" id="goods-qty" class="form-control calc-goods" min="0.01" step="any" placeholder="0" required />
+                  <input type="number" id="goods-qty" class="form-control calc-goods draft-field" min="0.01" step="any" placeholder="0" required />
 
                 </div>
 
@@ -2688,7 +2556,7 @@
 
                   <label for="goods-price">السعر</label>
 
-                  <input type="number" id="goods-price" class="form-control calc-goods" min="0" step="any" placeholder="0.00" required />
+                  <input type="number" id="goods-price" class="form-control calc-goods draft-field" min="0" step="any" placeholder="0.00" required />
 
                 </div>
 
@@ -2696,7 +2564,7 @@
 
                   <label for="goods-date">التاريخ</label>
 
-                  <input type="date" id="goods-date" class="form-control" required />
+                  <input type="date" id="goods-date" class="form-control draft-field" required />
 
                 </div>
 
@@ -2797,6 +2665,310 @@
                     <td id="goods-foot-price">0.00</td>
 
                     <td id="goods-foot-total">0.00</td>
+
+                    <td></td>
+
+                  </tr>
+
+                </tfoot>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 6. تعويضات (قائمة منسدلة للعملاء + العدد + السعر) -->
+
+        <div id="panel-compensations" class="hidden">
+
+          <div class="card">
+
+            <h2 class="card-title"><span id="comp-form-title">إضافة تعويض</span></h2>
+
+            <form id="comp-form">
+
+              <input type="hidden" id="comp-edit-id" />
+
+              <div class="form-grid">
+
+                <div class="form-group">
+
+                  <label for="comp-customer">اسم العميل</label>
+
+                  <select id="comp-customer" class="form-control draft-field" required>
+
+                    <option value="">-- اختر العميل --</option>
+
+                  </select>
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="comp-qty">العدد</label>
+
+                  <input type="number" id="comp-qty" class="form-control calc-comp draft-field" min="0.01" step="any" placeholder="0" required />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="comp-price">السعر</label>
+
+                  <input type="number" id="comp-price" class="form-control calc-comp draft-field" min="0" step="any" placeholder="0.00" required />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="comp-date">التاريخ</label>
+
+                  <input type="date" id="comp-date" class="form-control draft-field" required />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="comp-total">الإجمالي</label>
+
+                  <input type="text" id="comp-total" class="form-control" readonly value="0.00" />
+
+                </div>
+
+              </div>
+
+              <div class="form-actions-full">
+
+                <button type="submit" id="comp-submit-btn" class="btn btn-primary">حفظ</button>
+
+                <button type="button" id="comp-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
+
+              </div>
+
+            </form>
+
+          </div>
+
+
+
+          <div class="card">
+
+            <h2 class="card-title">فلتر التعويضات</h2>
+
+            <div class="filter-grid">
+
+              <div class="form-group">
+
+                <label for="comp-filter-customer">اسم العميل</label>
+
+                <select id="comp-filter-customer" class="form-control">
+
+                  <option value="">الكل</option>
+
+                </select>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="comp-filter-month">الشهر</label>
+
+                <input type="month" id="comp-filter-month" class="form-control" />
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="card">
+
+            <h2 class="card-title">سجل التعويضات</h2>
+
+            <div class="table-responsive">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+
+                    <th>العميل</th>
+
+                    <th>التاريخ</th>
+
+                    <th>العدد</th>
+
+                    <th>السعر</th>
+
+                    <th>الإجمالي</th>
+
+                    <th>إجراءات</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="comp-tbody">
+
+                  <tr><td colspan="6" class="empty-row">جاري التحميل...</td></tr>
+
+                </tbody>
+
+                <tfoot>
+
+                  <tr>
+
+                    <td colspan="2">الإجمالي</td>
+
+                    <td id="comp-foot-qty">0</td>
+
+                    <td id="comp-foot-price">0.00</td>
+
+                    <td id="comp-foot-total">0.00</td>
+
+                    <td></td>
+
+                  </tr>
+
+                </tfoot>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- 7. مصروفات أخرى (آخر تاب) -->
+
+        <div id="panel-other" class="hidden">
+
+          <div class="card">
+
+            <h2 class="card-title"><span id="other-form-title">إضافة مصروف آخر</span></h2>
+
+            <form id="other-form">
+
+              <input type="hidden" id="other-edit-id" />
+
+              <div class="form-grid">
+
+                <div class="form-group">
+
+                  <label for="other-name">اسم المصروف</label>
+
+                  <input type="text" id="other-name" class="form-control draft-field" placeholder="أدخل اسم المصروف" required />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="other-amount">المبلغ</label>
+
+                  <input type="number" id="other-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="other-date">التاريخ</label>
+
+                  <input type="date" id="other-date" class="form-control draft-field" required />
+
+                </div>
+
+              </div>
+
+              <div class="form-actions-full">
+
+                <button type="submit" id="other-submit-btn" class="btn btn-primary">حفظ</button>
+
+                <button type="button" id="other-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
+
+              </div>
+
+            </form>
+
+          </div>
+
+
+
+          <div class="card">
+
+            <h2 class="card-title">فلتر المصروفات الأخرى</h2>
+
+            <div class="filter-grid">
+
+              <div class="form-group">
+
+                <label for="other-filter-name">اسم المصروف</label>
+
+                <input type="text" id="other-filter-name" class="form-control" placeholder="بحث باسم المصروف..." />
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="other-filter-month">الشهر</label>
+
+                <input type="month" id="other-filter-month" class="form-control" />
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="card">
+
+            <h2 class="card-title">سجل المصروفات الأخرى</h2>
+
+            <div class="table-responsive">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+
+                    <th>اسم المصروف</th>
+
+                    <th>التاريخ</th>
+
+                    <th>المبلغ</th>
+
+                    <th>إجراءات</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="other-tbody">
+
+                  <tr><td colspan="4" class="empty-row">جاري التحميل...</td></tr>
+
+                </tbody>
+
+                <tfoot>
+
+                  <tr>
+
+                    <td colspan="2">الإجمالي</td>
+
+                    <td id="other-foot-amount">0.00</td>
 
                     <td></td>
 
@@ -2926,6 +3098,12 @@
 
 
 
+    const NAV_STORAGE_KEY = "rev_exp_last_nav_v1";
+
+    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v1";
+
+
+
     const app = initializeApp(firebaseConfig);
 
     const auth = getAuth(app);
@@ -2962,9 +3140,11 @@
 
       rentsExpenses: [],
 
-      otherExpenses: [],
+      goodsExpenses: [],
 
-      goodsExpenses: []
+      compensations: [],
+
+      otherExpenses: []
 
     };
 
@@ -2973,6 +3153,8 @@
     let unsubscribers = [];
 
     let modalContext = { entity: null, action: null, targetId: null };
+
+    let isRestoringDrafts = false;
 
 
 
@@ -3094,9 +3276,11 @@
 
         "rents-date",
 
-        "other-date",
+        "goods-date",
 
-        "goods-date"
+        "comp-date",
+
+        "other-date"
 
       ].forEach((id) => {
 
@@ -3122,9 +3306,11 @@
 
         "rents-filter-month",
 
-        "other-filter-month",
+        "goods-filter-month",
 
-        "goods-filter-month"
+        "comp-filter-month",
+
+        "other-filter-month"
 
       ].forEach((id) => {
 
@@ -3135,6 +3321,220 @@
       });
 
     }
+
+
+
+    // حفظ واستعادة آخر مكان مفتوح في المتصفح
+
+    function saveNavState(mainTab, revenueSubTab, expenseSubTab) {
+
+      try {
+
+        const current = getSavedNavState();
+
+        const next = {
+
+          mainTab: mainTab ?? current.mainTab ?? "revenue",
+
+          revenueSubTab: revenueSubTab ?? current.revenueSubTab ?? "subtab-sales",
+
+          expenseSubTab: expenseSubTab ?? current.expenseSubTab ?? "subtab-id-invoices"
+
+        };
+
+        localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(next));
+
+      } catch (_) {}
+
+    }
+
+
+
+    function getSavedNavState() {
+
+      try {
+
+        return JSON.parse(localStorage.getItem(NAV_STORAGE_KEY) || "{}");
+
+      } catch (_) {
+
+        return {};
+
+      }
+
+    }
+
+
+
+    // حفظ واستعادة المسودات أثناء الكتابة لمنع ضياع البيانات عند إغلاق المتصفح
+
+    const draftFieldIds = [
+
+      "sales-customer",
+
+      "sales-code",
+
+      "sales-duration",
+
+      "sales-date",
+
+      "sales-qty",
+
+      "sales-price",
+
+      "payments-customer",
+
+      "payments-amount",
+
+      "payments-date",
+
+      "id-number",
+
+      "id-date",
+
+      "id-qty",
+
+      "id-price",
+
+      "individuals-name",
+
+      "individuals-amount",
+
+      "individuals-date",
+
+      "individuals-notes",
+
+      "employees-name",
+
+      "employees-amount",
+
+      "employees-date",
+
+      "employees-notes",
+
+      "rents-name",
+
+      "rents-amount",
+
+      "rents-date",
+
+      "rents-notes",
+
+      "goods-name",
+
+      "goods-qty",
+
+      "goods-price",
+
+      "goods-date",
+
+      "comp-customer",
+
+      "comp-qty",
+
+      "comp-price",
+
+      "comp-date",
+
+      "other-name",
+
+      "other-amount",
+
+      "other-date"
+
+    ];
+
+
+
+    function saveDrafts() {
+
+      if (isRestoringDrafts) return;
+
+      try {
+
+        const drafts = {};
+
+        draftFieldIds.forEach((id) => {
+
+          const el = document.getElementById(id);
+
+          if (el) drafts[id] = el.value;
+
+        });
+
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(drafts));
+
+      } catch (_) {}
+
+    }
+
+
+
+    function restoreDrafts() {
+
+      isRestoringDrafts = true;
+
+      try {
+
+        const drafts = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || "{}");
+
+        draftFieldIds.forEach((id) => {
+
+          const el = document.getElementById(id);
+
+          if (el && Object.prototype.hasOwnProperty.call(drafts, id) && drafts[id] !== "") {
+
+            el.value = drafts[id];
+
+          }
+
+        });
+
+      } catch (_) {}
+
+      isRestoringDrafts = false;
+
+      updateSalesTotal();
+
+      updateIdTotal();
+
+      updateGoodsTotal();
+
+      updateCompTotal();
+
+    }
+
+
+
+    function clearFormDrafts(ids) {
+
+      try {
+
+        const drafts = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || "{}");
+
+        ids.forEach((id) => delete drafts[id]);
+
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(drafts));
+
+      } catch (_) {}
+
+    }
+
+
+
+    draftFieldIds.forEach((id) => {
+
+      const el = document.getElementById(id);
+
+      if (el) {
+
+        el.addEventListener("input", saveDrafts);
+
+        el.addEventListener("change", saveDrafts);
+
+      }
+
+    });
 
 
 
@@ -3264,6 +3664,10 @@
 
       setDefaultDatesAndMonths();
 
+      restoreSavedNavigation();
+
+      restoreDrafts();
+
       startRealtimeListeners();
 
     });
@@ -3314,6 +3718,8 @@
 
         populateCustomerSelects();
 
+        restoreDrafts();
+
       });
 
 
@@ -3323,6 +3729,8 @@
         state.individuals_list = rows;
 
         populateEntitySelect("individuals-name", "individuals-filter-name", rows, "-- اختر الاسم --");
+
+        restoreDrafts();
 
       });
 
@@ -3334,6 +3742,8 @@
 
         populateEntitySelect("employees-name", "employees-filter-name", rows, "-- اختر الموظف --");
 
+        restoreDrafts();
+
       });
 
 
@@ -3343,6 +3753,8 @@
         state.rents_list = rows;
 
         populateEntitySelect("rents-name", "rents-filter-name", rows, "-- اختر الإيجار --");
+
+        restoreDrafts();
 
       });
 
@@ -3396,17 +3808,25 @@
 
 
 
-      subscribeCollection("other_expenses", (rows) => {
+      subscribeCollection("goods_expenses", (rows) => {
 
-        state.otherExpenses = rows;
+        state.goodsExpenses = rows;
 
       });
 
 
 
-      subscribeCollection("goods_expenses", (rows) => {
+      subscribeCollection("compensations", (rows) => {
 
-        state.goodsExpenses = rows;
+        state.compensations = rows;
+
+      });
+
+
+
+      subscribeCollection("other_expenses", (rows) => {
+
+        state.otherExpenses = rows;
 
       });
 
@@ -3422,9 +3842,13 @@
 
       const paySel = document.getElementById("payments-customer");
 
+      const compSel = document.getElementById("comp-customer");
+
       const filterSalesSel = document.getElementById("sales-filter-customer");
 
       const filterPaySel = document.getElementById("payments-filter-customer");
+
+      const filterCompSel = document.getElementById("comp-filter-customer");
 
 
 
@@ -3432,61 +3856,45 @@
 
       const prevPayVal = paySel.value;
 
+      const prevCompVal = compSel.value;
+
       const prevFilterSalesVal = filterSalesSel.value;
 
       const prevFilterPayVal = filterPaySel.value;
 
+      const prevFilterCompVal = filterCompSel.value;
 
 
-      formSel.innerHTML = `<option value="">-- اختر العميل --</option>`;
 
-      paySel.innerHTML = `<option value="">-- اختر العميل --</option>`;
+      [formSel, paySel, compSel].forEach((sel) => {
 
-      filterSalesSel.innerHTML = `<option value="">الكل</option>`;
+        sel.innerHTML = `<option value="">-- اختر العميل --</option>`;
 
-      filterPaySel.innerHTML = `<option value="">الكل</option>`;
+      });
+
+
+
+      [filterSalesSel, filterPaySel, filterCompSel].forEach((sel) => {
+
+        sel.innerHTML = `<option value="">الكل</option>`;
+
+      });
 
 
 
       state.customers.forEach((c) => {
 
-        const opt1 = document.createElement("option");
+        [formSel, paySel, compSel, filterSalesSel, filterPaySel, filterCompSel].forEach((sel) => {
 
-        opt1.value = c.id;
+          const opt = document.createElement("option");
 
-        opt1.textContent = c.name;
+          opt.value = c.id;
 
-        formSel.appendChild(opt1);
+          opt.textContent = c.name;
 
+          sel.appendChild(opt);
 
-
-        const opt2 = document.createElement("option");
-
-        opt2.value = c.id;
-
-        opt2.textContent = c.name;
-
-        paySel.appendChild(opt2);
-
-
-
-        const opt3 = document.createElement("option");
-
-        opt3.value = c.id;
-
-        opt3.textContent = c.name;
-
-        filterSalesSel.appendChild(opt3);
-
-
-
-        const opt4 = document.createElement("option");
-
-        opt4.value = c.id;
-
-        opt4.textContent = c.name;
-
-        filterPaySel.appendChild(opt4);
+        });
 
       });
 
@@ -3496,9 +3904,13 @@
 
       if (prevPayVal) paySel.value = prevPayVal;
 
+      if (prevCompVal) compSel.value = prevCompVal;
+
       if (prevFilterSalesVal) filterSalesSel.value = prevFilterSalesVal;
 
       if (prevFilterPayVal) filterPaySel.value = prevFilterPayVal;
+
+      if (prevFilterCompVal) filterCompSel.value = prevFilterCompVal;
 
     }
 
@@ -3718,9 +4130,15 @@
 
             const sel = document.getElementById(cfg.selectId);
 
-            if (sel) sel.value = docRef.id;
+            if (sel) {
 
-          }, 120);
+              sel.value = docRef.id;
+
+              saveDrafts();
+
+            }
+
+          }, 150);
 
           showToast("تمت الإضافة بنجاح");
 
@@ -3756,34 +4174,6 @@
 
 
 
-    tabRevenue.addEventListener("click", () => {
-
-      tabRevenue.classList.add("active-revenue");
-
-      tabExpense.classList.remove("active-expense");
-
-      sectionRevenue.classList.remove("hidden");
-
-      sectionExpense.classList.add("hidden");
-
-    });
-
-
-
-    tabExpense.addEventListener("click", () => {
-
-      tabExpense.classList.add("active-expense");
-
-      tabRevenue.classList.remove("active-revenue");
-
-      sectionExpense.classList.remove("hidden");
-
-      sectionRevenue.classList.add("hidden");
-
-    });
-
-
-
     const revenueSubTabs = [
 
       { btn: "subtab-sales", panel: "panel-sales" },
@@ -3791,24 +4181,6 @@
       { btn: "subtab-payments", panel: "panel-payments" }
 
     ];
-
-
-
-    revenueSubTabs.forEach(({ btn, panel }) => {
-
-      document.getElementById(btn).addEventListener("click", () => {
-
-        revenueSubTabs.forEach((item) => {
-
-          document.getElementById(item.btn).classList.toggle("active", item.btn === btn);
-
-          document.getElementById(item.panel).classList.toggle("hidden", item.panel !== panel);
-
-        });
-
-      });
-
-    });
 
 
 
@@ -3822,27 +4194,115 @@
 
       { btn: "subtab-rents", panel: "panel-rents" },
 
-      { btn: "subtab-other", panel: "panel-other" },
+      { btn: "subtab-goods", panel: "panel-goods" },
 
-      { btn: "subtab-goods", panel: "panel-goods" }
+      { btn: "subtab-compensations", panel: "panel-compensations" },
+
+      { btn: "subtab-other", panel: "panel-other" }
 
     ];
 
 
 
-    expenseSubTabs.forEach(({ btn, panel }) => {
+    function activateMainTab(tabName) {
 
-      document.getElementById(btn).addEventListener("click", () => {
+      if (tabName === "expense") {
 
-        expenseSubTabs.forEach((item) => {
+        tabExpense.classList.add("active-expense");
 
-          document.getElementById(item.btn).classList.toggle("active", item.btn === btn);
+        tabRevenue.classList.remove("active-revenue");
 
-          document.getElementById(item.panel).classList.toggle("hidden", item.panel !== panel);
+        sectionExpense.classList.remove("hidden");
 
-        });
+        sectionRevenue.classList.add("hidden");
+
+        saveNavState("expense", null, null);
+
+      } else {
+
+        tabRevenue.classList.add("active-revenue");
+
+        tabExpense.classList.remove("active-expense");
+
+        sectionRevenue.classList.remove("hidden");
+
+        sectionExpense.classList.add("hidden");
+
+        saveNavState("revenue", null, null);
+
+      }
+
+    }
+
+
+
+    function activateRevenueSubTab(btnId) {
+
+      const target = revenueSubTabs.find((x) => x.btn === btnId) || revenueSubTabs[0];
+
+      revenueSubTabs.forEach((item) => {
+
+        document.getElementById(item.btn).classList.toggle("active", item.btn === target.btn);
+
+        document.getElementById(item.panel).classList.toggle("hidden", item.panel !== target.panel);
 
       });
+
+      saveNavState(null, target.btn, null);
+
+    }
+
+
+
+    function activateExpenseSubTab(btnId) {
+
+      const target = expenseSubTabs.find((x) => x.btn === btnId) || expenseSubTabs[0];
+
+      expenseSubTabs.forEach((item) => {
+
+        document.getElementById(item.btn).classList.toggle("active", item.btn === target.btn);
+
+        document.getElementById(item.panel).classList.toggle("hidden", item.panel !== target.panel);
+
+      });
+
+      saveNavState(null, null, target.btn);
+
+    }
+
+
+
+    function restoreSavedNavigation() {
+
+      const saved = getSavedNavState();
+
+      activateRevenueSubTab(saved.revenueSubTab || "subtab-sales");
+
+      activateExpenseSubTab(saved.expenseSubTab || "subtab-id-invoices");
+
+      activateMainTab(saved.mainTab || "revenue");
+
+    }
+
+
+
+    tabRevenue.addEventListener("click", () => activateMainTab("revenue"));
+
+    tabExpense.addEventListener("click", () => activateMainTab("expense"));
+
+
+
+    revenueSubTabs.forEach(({ btn }) => {
+
+      document.getElementById(btn).addEventListener("click", () => activateRevenueSubTab(btn));
+
+    });
+
+
+
+    expenseSubTabs.forEach(({ btn }) => {
+
+      document.getElementById(btn).addEventListener("click", () => activateExpenseSubTab(btn));
 
     });
 
@@ -3880,6 +4340,8 @@
 
     const updateGoodsTotal = bindMultiplication("calc-goods", "goods-qty", "goods-price", "goods-total");
 
+    const updateCompTotal = bindMultiplication("calc-comp", "comp-qty", "comp-price", "comp-total");
+
 
 
     // ================= عمليات المبيعات =================
@@ -3893,6 +4355,10 @@
       const editId = document.getElementById("sales-edit-id").value;
 
       const customerId = document.getElementById("sales-customer").value;
+
+      const code = document.getElementById("sales-code").value.trim();
+
+      const duration = document.getElementById("sales-duration").value.trim();
 
       const date = document.getElementById("sales-date").value;
 
@@ -3914,7 +4380,7 @@
 
 
 
-      const payload = { customerId, date, qty, price, total };
+      const payload = { customerId, code, duration, date, qty, price, total };
 
       try {
 
@@ -3931,6 +4397,22 @@
           showToast("تم حفظ فاتورة المبيعات");
 
         }
+
+        clearFormDrafts([
+
+          "sales-customer",
+
+          "sales-code",
+
+          "sales-duration",
+
+          "sales-date",
+
+          "sales-qty",
+
+          "sales-price"
+
+        ]);
 
         resetSalesForm();
 
@@ -3977,6 +4459,10 @@
       document.getElementById("sales-edit-id").value = item.id;
 
       document.getElementById("sales-customer").value = item.customerId;
+
+      document.getElementById("sales-code").value = item.code || "";
+
+      document.getElementById("sales-duration").value = item.duration || "";
 
       document.getElementById("sales-date").value = item.date;
 
@@ -4063,6 +4549,8 @@
           showToast("تم تسجيل الدفعة بنجاح");
 
         }
+
+        clearFormDrafts(["payments-customer", "payments-amount", "payments-date"]);
 
         resetPaymentsForm();
 
@@ -4194,6 +4682,8 @@
 
         }
 
+        clearFormDrafts(["id-number", "id-date", "id-qty", "id-price"]);
+
         resetIdForm();
 
       } catch (err) {
@@ -4288,8 +4778,6 @@
 
       colName,
 
-      listKey,
-
       stateKey,
 
       addLabel,
@@ -4347,6 +4835,18 @@
             showToast("تم الحفظ بنجاح");
 
           }
+
+          clearFormDrafts([
+
+            `${prefix}-name`,
+
+            `${prefix}-amount`,
+
+            `${prefix}-date`,
+
+            `${prefix}-notes`
+
+          ]);
 
           resetForm();
 
@@ -4438,8 +4938,6 @@
 
       colName: "individuals_expenses",
 
-      listKey: "individuals_list",
-
       stateKey: "individualsExpenses",
 
       addLabel: "إضافة مصروف أفراد",
@@ -4459,8 +4957,6 @@
       prefix: "employees",
 
       colName: "employees_expenses",
-
-      listKey: "employees_list",
 
       stateKey: "employeesExpenses",
 
@@ -4482,8 +4978,6 @@
 
       colName: "rents_expenses",
 
-      listKey: "rents_list",
-
       stateKey: "rentsExpenses",
 
       addLabel: "إضافة مصروف إيجارات",
@@ -4495,132 +4989,6 @@
       deleteFnName: "deleteRentExpense"
 
     });
-
-
-
-    // ================= عمليات المصروفات الأخرى =================
-
-    const otherForm = document.getElementById("other-form");
-
-    otherForm.addEventListener("submit", async (e) => {
-
-      e.preventDefault();
-
-      const editId = document.getElementById("other-edit-id").value;
-
-      const name = document.getElementById("other-name").value.trim();
-
-      const amount = Number(document.getElementById("other-amount").value) || 0;
-
-      const date = document.getElementById("other-date").value;
-
-
-
-      if (!name || amount <= 0 || !date) {
-
-        showToast("يرجى استكمال اسم المصروف والمبلغ والتاريخ", true);
-
-        return;
-
-      }
-
-
-
-      const payload = { name, amount, date };
-
-      try {
-
-        if (editId) {
-
-          await updateDoc(doc(db, "other_expenses", editId), payload);
-
-          showToast("تم التعديل بنجاح");
-
-        } else {
-
-          await addDoc(collection(db, "other_expenses"), { ...payload, createdAt: Date.now() });
-
-          showToast("تم الحفظ بنجاح");
-
-        }
-
-        resetOtherForm();
-
-      } catch (err) {
-
-        showToast("خطأ في الحفظ: " + err.message, true);
-
-      }
-
-    });
-
-
-
-    function resetOtherForm() {
-
-      otherForm.reset();
-
-      document.getElementById("other-edit-id").value = "";
-
-      document.getElementById("other-date").value = getTodayDateString();
-
-      document.getElementById("other-form-title").textContent = "إضافة مصروف آخر";
-
-      document.getElementById("other-submit-btn").textContent = "حفظ";
-
-      document.getElementById("other-cancel-edit").classList.add("hidden");
-
-    }
-
-
-
-    document.getElementById("other-cancel-edit").addEventListener("click", resetOtherForm);
-
-
-
-    window.editOtherExpense = (id) => {
-
-      const item = state.otherExpenses.find((x) => x.id === id);
-
-      if (!item) return;
-
-      document.getElementById("other-edit-id").value = item.id;
-
-      document.getElementById("other-name").value = item.name;
-
-      document.getElementById("other-amount").value = item.amount;
-
-      document.getElementById("other-date").value = item.date;
-
-      document.getElementById("other-form-title").textContent = "تعديل مصروف آخر";
-
-      document.getElementById("other-submit-btn").textContent = "تحديث";
-
-      document.getElementById("other-cancel-edit").classList.remove("hidden");
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-    };
-
-
-
-    window.deleteOtherExpense = async (id) => {
-
-      if (!confirm("هل تريد حذف هذا المصروف؟")) return;
-
-      try {
-
-        await deleteDoc(doc(db, "other_expenses", id));
-
-        showToast("تم الحذف بنجاح");
-
-      } catch (err) {
-
-        showToast("خطأ في الحذف: " + err.message, true);
-
-      }
-
-    };
 
 
 
@@ -4673,6 +5041,8 @@
           showToast("تم حفظ بند بضاعة المحل");
 
         }
+
+        clearFormDrafts(["goods-name", "goods-qty", "goods-price", "goods-date"]);
 
         resetGoodsForm();
 
@@ -4760,6 +5130,272 @@
 
 
 
+    // ================= عمليات التعويضات =================
+
+    const compForm = document.getElementById("comp-form");
+
+    compForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const editId = document.getElementById("comp-edit-id").value;
+
+      const customerId = document.getElementById("comp-customer").value;
+
+      const qty = Number(document.getElementById("comp-qty").value) || 0;
+
+      const price = Number(document.getElementById("comp-price").value) || 0;
+
+      const date = document.getElementById("comp-date").value;
+
+      const total = qty * price;
+
+
+
+      if (!customerId || !date || qty <= 0) {
+
+        showToast("يرجى اختيار العميل وإدخال العدد والسعر والتاريخ", true);
+
+        return;
+
+      }
+
+
+
+      const payload = { customerId, qty, price, total, date };
+
+      try {
+
+        if (editId) {
+
+          await updateDoc(doc(db, "compensations", editId), payload);
+
+          showToast("تم تعديل التعويض");
+
+        } else {
+
+          await addDoc(collection(db, "compensations"), { ...payload, createdAt: Date.now() });
+
+          showToast("تم حفظ التعويض");
+
+        }
+
+        clearFormDrafts(["comp-customer", "comp-qty", "comp-price", "comp-date"]);
+
+        resetCompForm();
+
+      } catch (err) {
+
+        showToast("خطأ في الحفظ: " + err.message, true);
+
+      }
+
+    });
+
+
+
+    function resetCompForm() {
+
+      compForm.reset();
+
+      document.getElementById("comp-edit-id").value = "";
+
+      document.getElementById("comp-date").value = getTodayDateString();
+
+      document.getElementById("comp-total").value = "0.00";
+
+      document.getElementById("comp-form-title").textContent = "إضافة تعويض";
+
+      document.getElementById("comp-submit-btn").textContent = "حفظ";
+
+      document.getElementById("comp-cancel-edit").classList.add("hidden");
+
+    }
+
+
+
+    document.getElementById("comp-cancel-edit").addEventListener("click", resetCompForm);
+
+
+
+    window.editCompensation = (id) => {
+
+      const item = state.compensations.find((x) => x.id === id);
+
+      if (!item) return;
+
+      document.getElementById("comp-edit-id").value = item.id;
+
+      document.getElementById("comp-customer").value = item.customerId;
+
+      document.getElementById("comp-qty").value = item.qty;
+
+      document.getElementById("comp-price").value = item.price;
+
+      document.getElementById("comp-date").value = item.date;
+
+      updateCompTotal();
+
+      document.getElementById("comp-form-title").textContent = "تعديل تعويض";
+
+      document.getElementById("comp-submit-btn").textContent = "تحديث";
+
+      document.getElementById("comp-cancel-edit").classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+    };
+
+
+
+    window.deleteCompensation = async (id) => {
+
+      if (!confirm("هل تريد حذف هذا التعويض؟")) return;
+
+      try {
+
+        await deleteDoc(doc(db, "compensations", id));
+
+        showToast("تم الحذف بنجاح");
+
+      } catch (err) {
+
+        showToast("خطأ في الحذف: " + err.message, true);
+
+      }
+
+    };
+
+
+
+    // ================= عمليات المصروفات الأخرى =================
+
+    const otherForm = document.getElementById("other-form");
+
+    otherForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const editId = document.getElementById("other-edit-id").value;
+
+      const name = document.getElementById("other-name").value.trim();
+
+      const amount = Number(document.getElementById("other-amount").value) || 0;
+
+      const date = document.getElementById("other-date").value;
+
+
+
+      if (!name || amount <= 0 || !date) {
+
+        showToast("يرجى استكمال اسم المصروف والمبلغ والتاريخ", true);
+
+        return;
+
+      }
+
+
+
+      const payload = { name, amount, date };
+
+      try {
+
+        if (editId) {
+
+          await updateDoc(doc(db, "other_expenses", editId), payload);
+
+          showToast("تم التعديل بنجاح");
+
+        } else {
+
+          await addDoc(collection(db, "other_expenses"), { ...payload, createdAt: Date.now() });
+
+          showToast("تم الحفظ بنجاح");
+
+        }
+
+        clearFormDrafts(["other-name", "other-amount", "other-date"]);
+
+        resetOtherForm();
+
+      } catch (err) {
+
+        showToast("خطأ في الحفظ: " + err.message, true);
+
+      }
+
+    });
+
+
+
+    function resetOtherForm() {
+
+      otherForm.reset();
+
+      document.getElementById("other-edit-id").value = "";
+
+      document.getElementById("other-date").value = getTodayDateString();
+
+      document.getElementById("other-form-title").textContent = "إضافة مصروف آخر";
+
+      document.getElementById("other-submit-btn").textContent = "حفظ";
+
+      document.getElementById("other-cancel-edit").classList.add("hidden");
+
+    }
+
+
+
+    document.getElementById("other-cancel-edit").addEventListener("click", resetOtherForm);
+
+
+
+    window.editOtherExpense = (id) => {
+
+      const item = state.otherExpenses.find((x) => x.id === id);
+
+      if (!item) return;
+
+      document.getElementById("other-edit-id").value = item.id;
+
+      document.getElementById("other-name").value = item.name;
+
+      document.getElementById("other-amount").value = item.amount;
+
+      document.getElementById("other-date").value = item.date;
+
+      document.getElementById("other-form-title").textContent = "تعديل مصروف آخر";
+
+      document.getElementById("other-submit-btn").textContent = "تحديث";
+
+      document.getElementById("other-cancel-edit").classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+    };
+
+
+
+    window.deleteOtherExpense = async (id) => {
+
+      if (!confirm("هل تريد حذف هذا المصروف؟")) return;
+
+      try {
+
+        await deleteDoc(doc(db, "other_expenses", id));
+
+        showToast("تم الحذف بنجاح");
+
+      } catch (err) {
+
+        showToast("خطأ في الحذف: " + err.message, true);
+
+      }
+
+    };
+
+
+
     // ربط مستمعات الفلاتر لتحديث الجداول فوراً
 
     [
@@ -4788,13 +5424,17 @@
 
       "rents-filter-month",
 
-      "other-filter-name",
-
-      "other-filter-month",
-
       "goods-filter-name",
 
-      "goods-filter-month"
+      "goods-filter-month",
+
+      "comp-filter-customer",
+
+      "comp-filter-month",
+
+      "other-filter-name",
+
+      "other-filter-month"
 
     ].forEach((id) => {
 
@@ -4828,9 +5468,11 @@
 
       renderNamedExpenseTable("rents", "rentsExpenses", "rents_list", "editRentExpense", "deleteRentExpense");
 
-      renderOtherTable();
-
       renderGoodsTable();
+
+      renderCompTable();
+
+      renderOtherTable();
 
       renderCurrentMonthSummary();
 
@@ -4862,7 +5504,7 @@
 
       if (!rows.length) {
 
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-row">لا توجد فواتير مطابقة</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">لا توجد فواتير مطابقة</td></tr>`;
 
       } else {
 
@@ -4877,6 +5519,10 @@
               <tr>
 
                 <td>${escapeHtml(getNameById(state.customers, item.customerId, "عميل محذوف"))}</td>
+
+                <td>${escapeHtml(item.code || "-")}</td>
+
+                <td>${escapeHtml(item.duration || "-")}</td>
 
                 <td>${escapeHtml(item.date || "")}</td>
 
@@ -5160,76 +5806,6 @@
 
 
 
-    function renderOtherTable() {
-
-      const filterName = document.getElementById("other-filter-name").value.trim().toLowerCase();
-
-      const filterMonth = document.getElementById("other-filter-month").value;
-
-
-
-      const rows = state.otherExpenses.filter((item) => {
-
-        if (filterName && !(item.name || "").toLowerCase().includes(filterName)) return false;
-
-        if (filterMonth && !(item.date || "").startsWith(filterMonth)) return false;
-
-        return true;
-
-      });
-
-
-
-      const tbody = document.getElementById("other-tbody");
-
-      if (!rows.length) {
-
-        tbody.innerHTML = `<tr><td colspan="4" class="empty-row">لا توجد مصروفات مطابقة</td></tr>`;
-
-      } else {
-
-        tbody.innerHTML = rows
-
-          .map((item) => `
-
-            <tr>
-
-              <td>${escapeHtml(item.name)}</td>
-
-              <td>${escapeHtml(item.date || "")}</td>
-
-              <td>${formatNumber(item.amount)}</td>
-
-              <td>
-
-                <div class="action-btns">
-
-                  <button type="button" class="btn btn-edit-outline" onclick="editOtherExpense('${item.id}')">تعديل</button>
-
-                  <button type="button" class="btn btn-danger-outline" onclick="deleteOtherExpense('${item.id}')">حذف</button>
-
-                </div>
-
-              </td>
-
-            </tr>
-
-          `)
-
-          .join("");
-
-      }
-
-
-
-      const sumAmount = rows.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
-
-      document.getElementById("other-foot-amount").textContent = formatNumber(sumAmount);
-
-    }
-
-
-
     function renderGoodsTable() {
 
       const filterName = document.getElementById("goods-filter-name").value.trim().toLowerCase();
@@ -5320,6 +5896,166 @@
 
 
 
+    function renderCompTable() {
+
+      const filterCust = document.getElementById("comp-filter-customer").value;
+
+      const filterMonth = document.getElementById("comp-filter-month").value;
+
+
+
+      const rows = state.compensations.filter((item) => {
+
+        if (filterCust && item.customerId !== filterCust) return false;
+
+        if (filterMonth && !(item.date || "").startsWith(filterMonth)) return false;
+
+        return true;
+
+      });
+
+
+
+      const tbody = document.getElementById("comp-tbody");
+
+      if (!rows.length) {
+
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-row">لا توجد تعويضات مطابقة</td></tr>`;
+
+      } else {
+
+        tbody.innerHTML = rows
+
+          .map((item) => {
+
+            const total = (Number(item.qty) || 0) * (Number(item.price) || 0);
+
+            return `
+
+              <tr>
+
+                <td>${escapeHtml(getNameById(state.customers, item.customerId, "عميل محذوف"))}</td>
+
+                <td>${escapeHtml(item.date || "")}</td>
+
+                <td>${formatQty(item.qty)}</td>
+
+                <td>${formatNumber(item.price)}</td>
+
+                <td>${formatNumber(total)}</td>
+
+                <td>
+
+                  <div class="action-btns">
+
+                    <button type="button" class="btn btn-edit-outline" onclick="editCompensation('${item.id}')">تعديل</button>
+
+                    <button type="button" class="btn btn-danger-outline" onclick="deleteCompensation('${item.id}')">حذف</button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            `;
+
+          })
+
+          .join("");
+
+      }
+
+
+
+      const sumQty = rows.reduce((acc, x) => acc + (Number(x.qty) || 0), 0);
+
+      const sumPrice = rows.reduce((acc, x) => acc + (Number(x.price) || 0), 0);
+
+      const sumTotal = rows.reduce((acc, x) => acc + ((Number(x.qty) || 0) * (Number(x.price) || 0)), 0);
+
+
+
+      document.getElementById("comp-foot-qty").textContent = formatQty(sumQty);
+
+      document.getElementById("comp-foot-price").textContent = formatNumber(sumPrice);
+
+      document.getElementById("comp-foot-total").textContent = formatNumber(sumTotal);
+
+    }
+
+
+
+    function renderOtherTable() {
+
+      const filterName = document.getElementById("other-filter-name").value.trim().toLowerCase();
+
+      const filterMonth = document.getElementById("other-filter-month").value;
+
+
+
+      const rows = state.otherExpenses.filter((item) => {
+
+        if (filterName && !(item.name || "").toLowerCase().includes(filterName)) return false;
+
+        if (filterMonth && !(item.date || "").startsWith(filterMonth)) return false;
+
+        return true;
+
+      });
+
+
+
+      const tbody = document.getElementById("other-tbody");
+
+      if (!rows.length) {
+
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-row">لا توجد مصروفات مطابقة</td></tr>`;
+
+      } else {
+
+        tbody.innerHTML = rows
+
+          .map((item) => `
+
+            <tr>
+
+              <td>${escapeHtml(item.name)}</td>
+
+              <td>${escapeHtml(item.date || "")}</td>
+
+              <td>${formatNumber(item.amount)}</td>
+
+              <td>
+
+                <div class="action-btns">
+
+                  <button type="button" class="btn btn-edit-outline" onclick="editOtherExpense('${item.id}')">تعديل</button>
+
+                  <button type="button" class="btn btn-danger-outline" onclick="deleteOtherExpense('${item.id}')">حذف</button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          `)
+
+          .join("");
+
+      }
+
+
+
+      const sumAmount = rows.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+
+      document.getElementById("other-foot-amount").textContent = formatNumber(sumAmount);
+
+    }
+
+
+
     // حساب ملخص الشهر الحالي فقط (الإيرادات = الفواتير فقط، المصروفات، مديونيات العملاء)
 
     function renderCurrentMonthSummary() {
@@ -5376,19 +6112,27 @@
 
 
 
-      const monthOtherExpenses = state.otherExpenses
-
-        .filter((item) => (item.date || "").startsWith(currentMonth))
-
-        .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
-
-
-
       const monthGoodsExpenses = state.goodsExpenses
 
         .filter((item) => (item.date || "").startsWith(currentMonth))
 
         .reduce((acc, item) => acc + ((Number(item.qty) || 0) * (Number(item.price) || 0)), 0);
+
+
+
+      const monthCompExpenses = state.compensations
+
+        .filter((item) => (item.date || "").startsWith(currentMonth))
+
+        .reduce((acc, item) => acc + ((Number(item.qty) || 0) * (Number(item.price) || 0)), 0);
+
+
+
+      const monthOtherExpenses = state.otherExpenses
+
+        .filter((item) => (item.date || "").startsWith(currentMonth))
+
+        .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
 
 
@@ -5404,9 +6148,11 @@
 
         monthRentsExpenses +
 
-        monthOtherExpenses +
+        monthGoodsExpenses +
 
-        monthGoodsExpenses;
+        monthCompExpenses +
+
+        monthOtherExpenses;
 
       const totalMonthDebts = monthSales - monthPayments;
 
