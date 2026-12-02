@@ -1071,7 +1071,8 @@
       getAuth,
       signInWithEmailAndPassword,
       GoogleAuthProvider,
-      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       onAuthStateChanged,
       signOut,
       setPersistence,
@@ -1178,7 +1179,7 @@
       return (a.name || "").localeCompare(b.name || "", "ar", { numeric: true, sensitivity: "base" });
     }
 
-    // ==================== تسجيل الدخول عبر Google ====================
+    // ==================== تسجيل الدخول عبر Google (تحويل مباشر) ====================
     googleLoginBtn.addEventListener("click", async () => {
       loginError.classList.add("hidden");
       googleLoginBtn.disabled = true;
@@ -1186,21 +1187,29 @@
       try {
         const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
         await setPersistence(auth, persistence);
-        const result = await signInWithPopup(auth, googleProvider);
-        const userEmail = result.user?.email || "";
-
-        if (!isEmailAllowed(userEmail)) {
-          await signOut(auth);
-          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
-        }
+        await signInWithRedirect(auth, googleProvider);
       } catch (err) {
-        if (err.code !== "auth/popup-closed-by-user") {
-          showLoginError("تعذر تسجيل الدخول عبر Google. تأكد من تفعيل Google في Firebase وإضافة النطاق.");
-        }
-      } finally {
+        console.error("Google Redirect Error:", err);
+        showLoginError("تعذر بدء تسجيل الدخول عبر Google. تأكد من تفعيل Google في Firebase وإضافة النطاق.");
         googleLoginBtn.disabled = false;
       }
     });
+
+    // استقبال نتيجة التحويل المباشر من Google عند العودة للموقع
+    getRedirectResult(auth)
+      .then(async (result) => {
+        if (result && result.user) {
+          const userEmail = result.user.email || "";
+          if (!isEmailAllowed(userEmail)) {
+            await signOut(auth);
+            showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+          }
+        }
+      })
+      .catch((err) => {
+        console.error("Google Redirect Result Error:", err);
+        showLoginError(`تعذر إتمام تسجيل الدخول عبر Google (${err.code || "خطأ غير معروف"}).`);
+      });
 
     // ==================== تسجيل الدخول بالبريد وكلمة المرور ====================
     loginForm.addEventListener("submit", async (e) => {
@@ -1555,4 +1564,420 @@
         return;
       }
       if (!qty || qty <= 0) {
-        showToast("يرجى
+        showToast("يرجى إدخال العدد");
+        return;
+      }
+
+      const payload = {
+        customerId,
+        customerName: customerObj.name,
+        qty,
+        price: isNaN(price) ? 0 : price,
+        simTypeId: simTypeId || "",
+        simTypeName: simTypeObj ? simTypeObj.name : "-",
+        codes,
+        durationId: durationId || "",
+        durationName: durationObj ? durationObj.name : "-",
+        dateTime,
+        month: dateTime.slice(0, 7)
+      };
+
+      try {
+        if (state.editingSarfId) {
+          await updateDoc(doc(db, "sarfRecords", state.editingSarfId), payload);
+          showToast("تم التحديث بنجاح");
+        } else {
+          payload.createdAt = Date.now();
+          await addDoc(collection(db, "sarfRecords"), payload);
+          showToast("تم الحفظ بنجاح");
+        }
+        sarfCustomerSelect.value = "";
+        resetSarfForm();
+      } catch (e) {
+        showToast("حدث خطأ أثناء الحفظ");
+      }
+    });
+
+    window.editSarfRecord = function (id) {
+      const rec = state.sarfRecords.find((r) => r.id === id);
+      if (!rec) return;
+
+      state.editingSarfId = id;
+      document.getElementById("sarfFormTitle").textContent = "تعديل أمر صرف";
+      document.getElementById("cancelSarfEditBtn").classList.remove("hidden");
+      document.getElementById("saveSarfBtn").textContent = "حفظ";
+
+      sarfCustomerSelect.value = rec.customerId || "";
+      toggleSarfFieldsVisibility();
+
+      document.getElementById("sarfQty").value = rec.qty ?? "";
+      document.getElementById("sarfPrice").value = rec.price ?? "";
+      document.getElementById("sarfSimTypeSelect").value = rec.simTypeId || "";
+      document.getElementById("sarfDurationSelect").value = rec.durationId || "";
+      document.getElementById("sarfDateTime").value = rec.dateTime || getLocalDateTimeString();
+      renderCodeRows(rec.codes && rec.codes.length ? rec.codes : [{ code: "", qty: "" }]);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteSarfRecord = async function (id) {
+      if (!confirm("هل تريد حذف هذا السجل؟")) return;
+      try {
+        await deleteDoc(doc(db, "sarfRecords", id));
+        showToast("تم حذف السجل");
+      } catch (e) {
+        showToast("تعذر حذف السجل");
+      }
+    };
+
+    // ==================== فلتر (صرف) + فلتر الرمز الديناميكي ====================
+    const filterSarfCustomer = document.getElementById("filterSarfCustomer");
+    const filterSarfCode = document.getElementById("filterSarfCode");
+    const filterSarfDuration = document.getElementById("filterSarfDuration");
+    const filterSarfMonth = document.getElementById("filterSarfMonth");
+
+    function updateCodeFilterOptions() {
+      const selectedCustomer = filterSarfCustomer.value;
+      const prevCode = filterSarfCode.value;
+      const codesSet = new Set();
+
+      state.sarfRecords.forEach((rec) => {
+        if (!selectedCustomer || rec.customerName === selectedCustomer) {
+          if (Array.isArray(rec.codes)) {
+            rec.codes.forEach((c) => {
+              if (c.code) codesSet.add(String(c.code).toUpperCase());
+            });
+          }
+        }
+      });
+
+      filterSarfCode.innerHTML = `<option value="">الكل</option>`;
+      [...codesSet].sort().forEach((code) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = code;
+        filterSarfCode.appendChild(opt);
+      });
+
+      if ([...filterSarfCode.options].some((o) => o.value === prevCode)) {
+        filterSarfCode.value = prevCode;
+      } else {
+        filterSarfCode.value = "";
+      }
+    }
+
+    filterSarfCustomer.addEventListener("change", () => {
+      updateCodeFilterOptions();
+      renderSarfTable();
+    });
+    filterSarfCode.addEventListener("change", renderSarfTable);
+    filterSarfDuration.addEventListener("change", renderSarfTable);
+    filterSarfMonth.addEventListener("change", renderSarfTable);
+
+    function renderSarfTable() {
+      const fCust = filterSarfCustomer.value;
+      const fCode = filterSarfCode.value;
+      const fDur = filterSarfDuration.value;
+      const fMonth = filterSarfMonth.value;
+
+      const filtered = state.sarfRecords.filter((rec) => {
+        if (fCust && rec.customerName !== fCust) return false;
+        if (fDur && rec.durationName !== fDur) return false;
+        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
+        if (fCode) {
+          const hasCode =
+            Array.isArray(rec.codes) &&
+            rec.codes.some((c) => String(c.code || "").toUpperCase() === fCode.toUpperCase());
+          if (!hasCode) return false;
+        }
+        return true;
+      });
+
+      let totalQty = 0;
+      let totalPrice = 0;
+      const tbody = document.getElementById("sarfTableBody");
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">لا توجد سجلات مطابقة</td></tr>`;
+        document.getElementById("sarfTotalQty").textContent = "0";
+        document.getElementById("sarfTotalPrice").textContent = "0";
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((rec) => {
+          const rowQty = Number(rec.qty) || 0;
+          const rowPrice = Number(rec.price) || 0;
+          totalQty += rowQty;
+          totalPrice += rowQty * rowPrice;
+
+          const codesHtml =
+            Array.isArray(rec.codes) && rec.codes.length
+              ? rec.codes
+                  .map(
+                    (c) =>
+                      `<span class="badge-tag">${(c.code || "-").toUpperCase()} <span class="qty-paren">(${c.qty || 0})</span></span>`
+                  )
+                  .join("")
+              : "-";
+
+          return `
+            <tr>
+              <td><strong>${rec.customerName || "-"}</strong></td>
+              <td>${rowQty}</td>
+              <td>${rowPrice.toLocaleString("en-US")}</td>
+              <td>${rec.simTypeName || "-"}</td>
+              <td>${codesHtml}</td>
+              <td>${rec.durationName || "-"}</td>
+              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editSarfRecord('${rec.id}')">✎</button>
+                  <button type="button" class="mini-btn del" title="حذف" onclick="deleteSarfRecord('${rec.id}')">🗑</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("sarfTotalQty").textContent = totalQty.toLocaleString("en-US");
+      document.getElementById("sarfTotalPrice").textContent = totalPrice.toLocaleString("en-US");
+    }
+
+    // ==================== قسم: إضافة تكلفة (حسابات) ====================
+    function resetCostForm() {
+      state.editingCostId = null;
+      document.getElementById("costFormTitle").textContent = "إضافة تكلفة";
+      document.getElementById("cancelCostEditBtn").classList.add("hidden");
+      document.getElementById("saveCostBtn").textContent = "حفظ";
+      document.getElementById("costIdNumber").value = "";
+      document.getElementById("costQty").value = "";
+      document.getElementById("costPrice").value = "";
+    }
+
+    document.getElementById("cancelCostEditBtn").addEventListener("click", resetCostForm);
+
+    document.getElementById("saveCostBtn").addEventListener("click", async () => {
+      const idNumber = document.getElementById("costIdNumber").value.trim();
+      const qty = Number(document.getElementById("costQty").value);
+      const price = Number(document.getElementById("costPrice").value);
+
+      if (!idNumber) {
+        showToast("يرجى إدخال رقم الهوية");
+        return;
+      }
+
+      const nowStr = getLocalDateTimeString();
+      const payload = {
+        idNumber,
+        qty: isNaN(qty) ? 0 : qty,
+        price: isNaN(price) ? 0 : price
+      };
+
+      try {
+        if (state.editingCostId) {
+          await updateDoc(doc(db, "costRecords", state.editingCostId), payload);
+          showToast("تم التحديث بنجاح");
+        } else {
+          payload.dateTime = nowStr;
+          payload.month = nowStr.slice(0, 7);
+          payload.createdAt = Date.now();
+          await addDoc(collection(db, "costRecords"), payload);
+          showToast("تم الحفظ بنجاح");
+        }
+        resetCostForm();
+      } catch (e) {
+        showToast("حدث خطأ أثناء الحفظ");
+      }
+    });
+
+    window.editCostRecord = function (id) {
+      const rec = state.costRecords.find((r) => r.id === id);
+      if (!rec) return;
+      state.editingCostId = id;
+      document.getElementById("costFormTitle").textContent = "تعديل تكلفة";
+      document.getElementById("cancelCostEditBtn").classList.remove("hidden");
+      document.getElementById("saveCostBtn").textContent = "حفظ";
+      document.getElementById("costIdNumber").value = rec.idNumber || "";
+      document.getElementById("costQty").value = rec.qty ?? "";
+      document.getElementById("costPrice").value = rec.price ?? "";
+    };
+
+    window.deleteCostRecord = async function (id) {
+      if (!confirm("هل تريد حذف سجل التكلفة؟")) return;
+      try {
+        await deleteDoc(doc(db, "costRecords", id));
+        showToast("تم الحذف");
+      } catch (e) {
+        showToast("تعذر الحذف");
+      }
+    };
+
+    document.getElementById("filterCostId").addEventListener("input", renderCostTable);
+    document.getElementById("filterCostMonth").addEventListener("change", renderCostTable);
+
+    function renderCostTable() {
+      const fId = document.getElementById("filterCostId").value.trim();
+      const fMonth = document.getElementById("filterCostMonth").value;
+
+      const filtered = state.costRecords.filter((rec) => {
+        if (fId && !(rec.idNumber || "").includes(fId)) return false;
+        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
+        return true;
+      });
+
+      let totalQty = 0;
+      let totalPrice = 0;
+      const tbody = document.getElementById("costTableBody");
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">لا توجد سجلات تكلفة</td></tr>`;
+        document.getElementById("costTotalQty").textContent = "0";
+        document.getElementById("costTotalPrice").textContent = "0";
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((rec) => {
+          const rowQty = Number(rec.qty) || 0;
+          const rowPrice = Number(rec.price) || 0;
+          totalQty += rowQty;
+          totalPrice += rowQty * rowPrice;
+
+          return `
+            <tr>
+              <td><strong>${rec.idNumber || "-"}</strong></td>
+              <td>${rowQty}</td>
+              <td>${rowPrice.toLocaleString("en-US")}</td>
+              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editCostRecord('${rec.id}')">✎</button>
+                  <button type="button" class="mini-btn del" title="حذف" onclick="deleteCostRecord('${rec.id}')">🗑</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("costTotalQty").textContent = totalQty.toLocaleString("en-US");
+      document.getElementById("costTotalPrice").textContent = totalPrice.toLocaleString("en-US");
+    }
+
+    // ==================== قسم: سداد دفعات عملاء (حسابات) ====================
+    function resetPaymentForm() {
+      state.editingPaymentId = null;
+      document.getElementById("paymentFormTitle").textContent = "سداد دفعات عملاء";
+      document.getElementById("cancelPaymentEditBtn").classList.add("hidden");
+      document.getElementById("savePaymentBtn").textContent = "حفظ";
+      document.getElementById("paymentCustomerSelect").value = "";
+      document.getElementById("paymentAmount").value = "";
+    }
+
+    document.getElementById("cancelPaymentEditBtn").addEventListener("click", resetPaymentForm);
+
+    document.getElementById("savePaymentBtn").addEventListener("click", async () => {
+      const customerName = document.getElementById("paymentCustomerSelect").value;
+      const amount = Number(document.getElementById("paymentAmount").value);
+
+      if (!customerName) {
+        showToast("يرجى اختيار اسم العميل");
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showToast("يرجى إدخال المبلغ");
+        return;
+      }
+
+      const nowStr = getLocalDateTimeString();
+      const payload = {
+        customerName,
+        amount
+      };
+
+      try {
+        if (state.editingPaymentId) {
+          await updateDoc(doc(db, "paymentRecords", state.editingPaymentId), payload);
+          showToast("تم التحديث بنجاح");
+        } else {
+          payload.dateTime = nowStr;
+          payload.month = nowStr.slice(0, 7);
+          payload.createdAt = Date.now();
+          await addDoc(collection(db, "paymentRecords"), payload);
+          showToast("تم الحفظ بنجاح");
+        }
+        resetPaymentForm();
+      } catch (e) {
+        showToast("حدث خطأ أثناء الحفظ");
+      }
+    });
+
+    window.editPaymentRecord = function (id) {
+      const rec = state.paymentRecords.find((r) => r.id === id);
+      if (!rec) return;
+      state.editingPaymentId = id;
+      document.getElementById("paymentFormTitle").textContent = "تعديل دفعة عميل";
+      document.getElementById("cancelPaymentEditBtn").classList.remove("hidden");
+      document.getElementById("savePaymentBtn").textContent = "حفظ";
+      document.getElementById("paymentCustomerSelect").value = rec.customerName || "";
+      document.getElementById("paymentAmount").value = rec.amount ?? "";
+    };
+
+    window.deletePaymentRecord = async function (id) {
+      if (!confirm("هل تريد حذف هذه الدفعة؟")) return;
+      try {
+        await deleteDoc(doc(db, "paymentRecords", id));
+        showToast("تم الحذف");
+      } catch (e) {
+        showToast("تعذر الحذف");
+      }
+    };
+
+    document.getElementById("filterPaymentCustomer").addEventListener("change", renderPaymentTable);
+    document.getElementById("filterPaymentMonth").addEventListener("change", renderPaymentTable);
+
+    function renderPaymentTable() {
+      const fCust = document.getElementById("filterPaymentCustomer").value;
+      const fMonth = document.getElementById("filterPaymentMonth").value;
+
+      const filtered = state.paymentRecords.filter((rec) => {
+        if (fCust && rec.customerName !== fCust) return false;
+        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
+        return true;
+      });
+
+      let totalAmount = 0;
+      const tbody = document.getElementById("paymentTableBody");
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">لا توجد دفعات مسجلة</td></tr>`;
+        document.getElementById("paymentTotalAmount").textContent = "0";
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((rec) => {
+          totalAmount += Number(rec.amount) || 0;
+          return `
+            <tr>
+              <td><strong>${rec.customerName || "-"}</strong></td>
+              <td>${Number(rec.amount || 0).toLocaleString("en-US")}</td>
+              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editPaymentRecord('${rec.id}')">✎</button>
+                  <button type="button" class="mini-btn del" title="حذف" onclick="deletePaymentRecord('${rec.id}')">🗑</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("paymentTotalAmount").textContent = totalAmount.toLocaleString("en-US");
+    }
+  </script>
+</body>
+</html>
