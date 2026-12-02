@@ -51,18 +51,6 @@
       display: none !important;
     }
 
-    /* ================= شاشة التحقق الأولي ================= */
-    .boot-loader {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
     /* ================= شاشة تسجيل الدخول ================= */
     .login-wrapper {
       min-height: 100vh;
@@ -779,11 +767,8 @@
 </head>
 <body>
 
-  <!-- ==================== شاشة التحقق من الجلسة ==================== -->
-  <div id="bootLoader" class="boot-loader">جاري التحقق من الجلسة...</div>
-
   <!-- ==================== 1. شاشة تسجيل الدخول ==================== -->
-  <div id="loginScreen" class="login-wrapper hidden">
+  <div id="loginScreen" class="login-wrapper">
     <div class="login-card">
       <div class="login-header">
         <div class="login-badge">SIM</div>
@@ -1314,13 +1299,14 @@
       other: "مصروفات أخرى"
     };
 
+    const AUTH_USER_STORAGE_KEY = "auth_session_email";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
-    const bootLoader = document.getElementById("bootLoader");
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const loginForm = document.getElementById("loginForm");
@@ -1336,17 +1322,16 @@
       return ALLOWED_EMAILS.includes(email.toLowerCase().trim());
     }
 
-    let appInitializedForUser = null;
+    let listenersActiveFor = null;
 
-    function openAppForUser(email) {
-      bootLoader.classList.add("hidden");
+    function showApp(email) {
       loginError.classList.add("hidden");
       loginScreen.classList.add("hidden");
       appScreen.classList.remove("hidden");
       currentUserEmail.textContent = email;
 
-      if (appInitializedForUser !== email) {
-        appInitializedForUser = email;
+      if (listenersActiveFor !== email) {
+        listenersActiveFor = email;
         setDefaultMonthInputs();
         initRealtimeData();
         resetSarfForm();
@@ -1354,10 +1339,9 @@
       }
     }
 
-    function openLoginForGuest() {
-      appInitializedForUser = null;
+    function showLogin() {
+      listenersActiveFor = null;
       clearListeners();
-      bootLoader.classList.add("hidden");
       appScreen.classList.add("hidden");
       loginScreen.classList.remove("hidden");
     }
@@ -1367,6 +1351,14 @@
       loginEmail.value = savedEmail;
       rememberMe.checked = true;
     }
+
+    // إظهار الجلسة المحفوظة فوراً عند التحميل لتجنب الرجوع لشاشة الدخول أثناء قراءة الجلسة
+    const storedAuthEmail = localStorage.getItem(AUTH_USER_STORAGE_KEY);
+    if (storedAuthEmail && isEmailAllowed(storedAuthEmail)) {
+      showApp(storedAuthEmail);
+    }
+
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const state = {
       customers: [],
@@ -1462,9 +1454,15 @@
         const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
         await setPersistence(auth, persistence);
         const result = await signInWithPopup(auth, googleProvider);
-        if (result && result.user && !isEmailAllowed(result.user.email)) {
-          await signOut(auth);
-          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+        if (result && result.user) {
+          if (!isEmailAllowed(result.user.email)) {
+            localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+            await signOut(auth);
+            showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+          } else {
+            localStorage.setItem(AUTH_USER_STORAGE_KEY, result.user.email);
+            showApp(result.user.email);
+          }
         }
       } catch (err) {
         if (
@@ -1489,7 +1487,14 @@
       }
     });
 
-    getRedirectResult(auth).catch(() => {});
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res && res.user && isEmailAllowed(res.user.email)) {
+          localStorage.setItem(AUTH_USER_STORAGE_KEY, res.user.email);
+          showApp(res.user.email);
+        }
+      })
+      .catch(() => {});
 
     // ==================== تسجيل الدخول بالبريد وكلمة المرور ====================
     loginForm.addEventListener("submit", async (e) => {
@@ -1508,12 +1513,16 @@
 
         const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
         await setPersistence(auth, persistence);
-        await signInWithEmailAndPassword(auth, emailVal, loginPassword.value);
+        const cred = await signInWithEmailAndPassword(auth, emailVal, loginPassword.value);
 
-        if (rememberMe.checked) {
-          localStorage.setItem("remembered_email", emailVal);
-        } else {
-          localStorage.removeItem("remembered_email");
+        if (cred && cred.user) {
+          localStorage.setItem(AUTH_USER_STORAGE_KEY, emailVal);
+          if (rememberMe.checked) {
+            localStorage.setItem("remembered_email", emailVal);
+          } else {
+            localStorage.removeItem("remembered_email");
+          }
+          showApp(emailVal);
         }
       } catch (err) {
         showLoginError("تعذر تسجيل الدخول: تأكد من صحة البريد الإلكتروني وكلمة المرور.");
@@ -1524,8 +1533,11 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-      openLoginForGuest();
+      localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+      try {
+        await signOut(auth);
+      } catch (_) {}
+      showLogin();
     });
 
     let unsubscribers = [];
@@ -1534,29 +1546,26 @@
       unsubscribers = [];
     }
 
-    (async () => {
-      try {
-        await setPersistence(auth, browserLocalPersistence);
-      } catch (_) {}
-
-      if (typeof auth.authStateReady === "function") {
-        await auth.authStateReady();
-      }
-
-      onAuthStateChanged(auth, async (user) => {
-        if (user) {
-          if (!isEmailAllowed(user.email)) {
-            await signOut(auth);
-            openLoginForGuest();
-            showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
-            return;
-          }
-          openAppForUser(user.email);
-        } else {
-          openLoginForGuest();
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        if (!isEmailAllowed(user.email)) {
+          localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+          await signOut(auth);
+          showLogin();
+          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+          return;
         }
-      });
-    })();
+        localStorage.setItem(AUTH_USER_STORAGE_KEY, user.email);
+        showApp(user.email);
+      } else {
+        const activeStored = localStorage.getItem(AUTH_USER_STORAGE_KEY);
+        if (activeStored && isEmailAllowed(activeStored)) {
+          showApp(activeStored);
+        } else {
+          showLogin();
+        }
+      }
+    });
 
     // ==================== التبديل بين التبويبات ====================
     document.querySelectorAll(".tab-btn").forEach((btn) => {
