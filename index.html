@@ -1287,6 +1287,9 @@
       rememberMe.checked = true;
     }
 
+    // تثبيت حفظ الجلسة الدائم عند التحميل الأول
+    setPersistence(auth, rememberMe.checked ? browserLocalPersistence : browserSessionPersistence).catch(() => {});
+
     function getCurrentMonthString(dateObj = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
       return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}`;
