@@ -846,23 +846,23 @@
     <main class="container">
       <!-- التبويبات الرئيسية -->
       <div class="main-tabs">
-        <button type="button" class="tab-btn active" data-tab="salesTab">الإيرادات</button>
+        <button type="button" class="tab-btn active" data-tab="revenueTab">الإيرادات</button>
         <button type="button" class="tab-btn" data-tab="expensesTab">مصروفات</button>
       </div>
 
       <!-- ==================== تبويب: الإيرادات ==================== -->
-      <section id="salesTab">
-        <!-- التبويبات الفرعية داخل الإيرادات -->
+      <section id="revenueTab">
+        <!-- التبويبات الفرعية تحت الإيرادات -->
         <div class="sub-tabs">
-          <button type="button" class="sub-tab-btn active" data-subtab="sarfSubTab">الإيرادات</button>
+          <button type="button" class="sub-tab-btn active" data-subtab="salesSubTab">مبيعات</button>
           <button type="button" class="sub-tab-btn" data-subtab="paymentsSubTab">سداد دفعات عملاء</button>
         </div>
 
-        <!-- 1. قسم: الإيرادات -->
-        <div id="sarfSubTab">
+        <!-- 1. قسم: مبيعات -->
+        <div id="salesSubTab">
           <div class="card">
             <div class="card-title">
-              <span id="sarfFormTitle">إضافة إيراد</span>
+              <span id="sarfFormTitle">إضافة مبيعات</span>
               <button type="button" id="cancelSarfEditBtn" class="btn btn-secondary hidden" style="height:32px;font-size:12px;">إلغاء التعديل</button>
             </div>
 
@@ -934,7 +934,7 @@
             </div>
           </div>
 
-          <!-- فلتر (الإيرادات) -->
+          <!-- فلتر (مبيعات) -->
           <div class="filter-section">
             <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
             <div class="grid-4">
@@ -968,7 +968,7 @@
             </div>
           </div>
 
-          <!-- سجل الإيرادات -->
+          <!-- سجل المبيعات -->
           <div class="table-wrap">
             <table>
               <thead>
@@ -1314,14 +1314,66 @@
       other: "مصروفات أخرى"
     };
 
+    const SESSION_STORAGE_KEY = "persisted_auth_user";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
-    // تثبيت حفظ الجلسة الدائم في localStorage / IndexedDB فور بدء التطبيق
+    const bootLoader = document.getElementById("bootLoader");
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+    const loginForm = document.getElementById("loginForm");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+    const rememberMe = document.getElementById("rememberMe");
+    const loginError = document.getElementById("loginError");
+    const currentUserEmail = document.getElementById("currentUserEmail");
+
+    function isEmailAllowed(email) {
+      if (!email) return false;
+      return ALLOWED_EMAILS.includes(email.toLowerCase().trim());
+    }
+
+    function openAppForUser(email) {
+      bootLoader.classList.add("hidden");
+      loginError.classList.add("hidden");
+      loginScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      currentUserEmail.textContent = email;
+      setDefaultMonthInputs();
+      initRealtimeData();
+      resetSarfForm();
+      switchCostCategory(document.getElementById("costCategorySelect").value || "invoice");
+    }
+
+    function openLoginForGuest() {
+      clearListeners();
+      bootLoader.classList.add("hidden");
+      appScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    }
+
+    // تثبيت حفظ الجلسة الدائم فور بدء التطبيق
     setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    const savedEmail = localStorage.getItem("remembered_email");
+    if (savedEmail) {
+      loginEmail.value = savedEmail;
+      rememberMe.checked = true;
+    }
+
+    // فحص مبدئي فوري قبل إظهار شاشة الدخول عند عمل رفرش
+    const cachedSessionEmail = localStorage.getItem(SESSION_STORAGE_KEY);
+    if (cachedSessionEmail && isEmailAllowed(cachedSessionEmail)) {
+      bootLoader.classList.add("hidden");
+      loginScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      currentUserEmail.textContent = cachedSessionEmail;
+    }
 
     const state = {
       customers: [],
@@ -1339,23 +1391,6 @@
       editingPaymentId: null,
       modalContext: { type: null, mode: null, id: null }
     };
-
-    const bootLoader = document.getElementById("bootLoader");
-    const loginScreen = document.getElementById("loginScreen");
-    const appScreen = document.getElementById("appScreen");
-    const loginForm = document.getElementById("loginForm");
-    const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const loginEmail = document.getElementById("loginEmail");
-    const loginPassword = document.getElementById("loginPassword");
-    const rememberMe = document.getElementById("rememberMe");
-    const loginError = document.getElementById("loginError");
-    const currentUserEmail = document.getElementById("currentUserEmail");
-
-    const savedEmail = localStorage.getItem("remembered_email");
-    if (savedEmail) {
-      loginEmail.value = savedEmail;
-      rememberMe.checked = true;
-    }
 
     function getCurrentMonthString(dateObj = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
@@ -1383,11 +1418,6 @@
     function showLoginError(msg) {
       loginError.textContent = msg;
       loginError.classList.remove("hidden");
-    }
-
-    function isEmailAllowed(email) {
-      if (!email) return false;
-      return ALLOWED_EMAILS.includes(email.toLowerCase().trim());
     }
 
     function getLocalDateTimeString(dateObj = new Date()) {
@@ -1440,11 +1470,15 @@
         await setPersistence(auth, persistence);
         const result = await signInWithPopup(auth, googleProvider);
         if (result && result.user && !isEmailAllowed(result.user.email)) {
-          localStorage.removeItem("session_active_flag");
+          localStorage.removeItem(SESSION_STORAGE_KEY);
           await signOut(auth);
           showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
         } else if (result && result.user) {
-          localStorage.setItem("session_active_flag", result.user.email);
+          if (rememberMe.checked) {
+            localStorage.setItem(SESSION_STORAGE_KEY, result.user.email);
+          } else {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+          }
         }
       } catch (err) {
         if (
@@ -1491,10 +1525,10 @@
         const cred = await signInWithEmailAndPassword(auth, emailVal, loginPassword.value);
 
         if (cred && cred.user && rememberMe.checked) {
-          localStorage.setItem("session_active_flag", emailVal);
+          localStorage.setItem(SESSION_STORAGE_KEY, emailVal);
           localStorage.setItem("remembered_email", emailVal);
         } else {
-          localStorage.removeItem("session_active_flag");
+          localStorage.removeItem(SESSION_STORAGE_KEY);
           localStorage.removeItem("remembered_email");
         }
       } catch (err) {
@@ -1506,8 +1540,9 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
-      localStorage.removeItem("session_active_flag");
+      localStorage.removeItem(SESSION_STORAGE_KEY);
       await signOut(auth);
+      openLoginForGuest();
     });
 
     let unsubscribers = [];
@@ -1516,29 +1551,34 @@
       unsubscribers = [];
     }
 
+    let authReadyHandled = false;
     onAuthStateChanged(auth, async (user) => {
-      bootLoader.classList.add("hidden");
-
       if (user) {
+        authReadyHandled = true;
         if (!isEmailAllowed(user.email)) {
-          localStorage.removeItem("session_active_flag");
+          localStorage.removeItem(SESSION_STORAGE_KEY);
           await signOut(auth);
+          openLoginForGuest();
           showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
           return;
         }
-        localStorage.setItem("session_active_flag", user.email);
-        loginError.classList.add("hidden");
-        loginScreen.classList.add("hidden");
-        appScreen.classList.remove("hidden");
-        currentUserEmail.textContent = user.email;
-        setDefaultMonthInputs();
-        initRealtimeData();
-        resetSarfForm();
-        switchCostCategory(document.getElementById("costCategorySelect").value || "invoice");
+        if (rememberMe.checked) {
+          localStorage.setItem(SESSION_STORAGE_KEY, user.email);
+        }
+        openAppForUser(user.email);
       } else {
-        clearListeners();
-        appScreen.classList.add("hidden");
-        loginScreen.classList.remove("hidden");
+        const storedEmail = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!authReadyHandled && storedEmail && isEmailAllowed(storedEmail)) {
+          // انتظار لحظي قصير لاستكمال Firebase قراءة IndexedDB بعد الرفرش
+          setTimeout(() => {
+            if (!auth.currentUser) {
+              openAppForUser(storedEmail);
+            }
+          }, 250);
+          return;
+        }
+        authReadyHandled = true;
+        openLoginForGuest();
       }
     });
 
@@ -1548,7 +1588,7 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.dataset.tab;
-        document.getElementById("salesTab").classList.toggle("hidden", target !== "salesTab");
+        document.getElementById("revenueTab").classList.toggle("hidden", target !== "revenueTab");
         document.getElementById("expensesTab").classList.toggle("hidden", target !== "expensesTab");
       });
     });
@@ -1558,7 +1598,7 @@
         document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.dataset.subtab;
-        document.getElementById("sarfSubTab").classList.toggle("hidden", target !== "sarfSubTab");
+        document.getElementById("salesSubTab").classList.toggle("hidden", target !== "salesSubTab");
         document.getElementById("paymentsSubTab").classList.toggle("hidden", target !== "paymentsSubTab");
       });
     });
@@ -1671,7 +1711,7 @@
       renderSimpleDropdown("filterCostEntity", items, "الكل", true);
     }
 
-    // ==================== إدارة القوائم المنسدلة (الإيرادات) ====================
+    // ==================== إدارة القوائم المنسدلة (مبيعات) ====================
     const collectionLabels = {
       customers: "العميل",
       simTypes: "نوع الشريحة",
@@ -1800,7 +1840,7 @@
       }
     };
 
-    // ==================== إظهار باقي حقول الإيرادات عند اختيار العميل ====================
+    // ==================== إظهار باقي حقول المبيعات عند اختيار العميل ====================
     const sarfCustomerSelect = document.getElementById("sarfCustomerSelect");
     const sarfRestFields = document.getElementById("sarfRestFields");
 
@@ -1867,10 +1907,10 @@
       return found;
     }
 
-    // ==================== حفظ وتعديل وحذف الإيرادات ====================
+    // ==================== حفظ وتعديل وحذف المبيعات ====================
     function resetSarfForm() {
       state.editingSarfId = null;
-      document.getElementById("sarfFormTitle").textContent = "إضافة إيراد";
+      document.getElementById("sarfFormTitle").textContent = "إضافة مبيعات";
       document.getElementById("cancelSarfEditBtn").classList.add("hidden");
       document.getElementById("saveSarfBtn").textContent = "حفظ";
 
@@ -1949,7 +1989,7 @@
       if (!rec) return;
 
       state.editingSarfId = id;
-      document.getElementById("sarfFormTitle").textContent = "تعديل إيراد";
+      document.getElementById("sarfFormTitle").textContent = "تعديل مبيعات";
       document.getElementById("cancelSarfEditBtn").classList.remove("hidden");
       document.getElementById("saveSarfBtn").textContent = "حفظ";
 
@@ -1976,7 +2016,7 @@
       }
     };
 
-    // ==================== فلتر (الإيرادات) + فلتر الرمز الديناميكي ====================
+    // ==================== فلتر (مبيعات) + فلتر الرمز الديناميكي ====================
     const filterSarfCustomer = document.getElementById("filterSarfCustomer");
     const filterSarfCode = document.getElementById("filterSarfCode");
     const filterSarfDuration = document.getElementById("filterSarfDuration");
