@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام إدارة الصرف والحسابات</title>
+  <title>نظام إدارة المبيعات والمصروفات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -354,7 +354,7 @@
       box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
     }
 
-    /* ================= التبويبات الفرعية (حسابات) ================= */
+    /* ================= التبويبات الفرعية ================= */
     .sub-tabs {
       display: flex;
       gap: 8px;
@@ -773,7 +773,7 @@
       <div class="login-header">
         <div class="login-badge">SIM</div>
         <h1>تسجيل الدخول</h1>
-        <p>إدارة عمليات الصرف والحسابات</p>
+        <p>إدارة المبيعات والمصروفات</p>
       </div>
 
       <div id="loginError" class="error-msg hidden"></div>
@@ -819,7 +819,7 @@
       <div class="topbar-inner">
         <div class="brand">
           <span class="brand-dot"></span>
-          <span>نظام الصرف والحسابات</span>
+          <span>نظام المبيعات والمصروفات</span>
         </div>
         <div class="user-actions">
           <span id="currentUserEmail" class="user-pill"></span>
@@ -831,297 +831,149 @@
     <main class="container">
       <!-- التبويبات الرئيسية -->
       <div class="main-tabs">
-        <button type="button" class="tab-btn active" data-tab="sarfTab">صرف</button>
-        <button type="button" class="tab-btn" data-tab="accountsTab">حسابات</button>
+        <button type="button" class="tab-btn active" data-tab="salesTab">مبيعات</button>
+        <button type="button" class="tab-btn" data-tab="expensesTab">مصروفات</button>
       </div>
 
-      <!-- ==================== تبويب: صرف ==================== -->
-      <section id="sarfTab">
-        <div class="card">
-          <div class="card-title">
-            <span id="sarfFormTitle">إضافة أمر صرف</span>
-            <button type="button" id="cancelSarfEditBtn" class="btn btn-secondary hidden" style="height:32px;font-size:12px;">إلغاء التعديل</button>
-          </div>
-
-          <!-- 1. اسم العميل -->
-          <div class="form-group">
-            <label class="form-label">اسم العميل</label>
-            <div class="select-action-row">
-              <select id="sarfCustomerSelect" class="select-control">
-                <option value="">-- اختر اسم العميل --</option>
-              </select>
-              <button type="button" class="icon-btn add" title="إضافة عميل" onclick="openMasterModal('customers', 'add')">+</button>
-              <button type="button" class="icon-btn edit" title="تعديل العميل" onclick="openMasterModal('customers', 'edit')">✎</button>
-              <button type="button" class="icon-btn del" title="حذف العميل" onclick="deleteMasterItem('customers')">🗑</button>
-            </div>
-          </div>
-
-          <!-- باقي محتويات الصفحة تظهر بعد اختيار العميل -->
-          <div id="sarfRestFields" class="hidden">
-            <!-- 2. العدد والسعر -->
-            <div class="grid-2" style="margin-bottom: 14px;">
-              <div>
-                <label class="form-label" for="sarfQty">العدد</label>
-                <input type="number" id="sarfQty" class="input-control" placeholder="0" min="1" />
-              </div>
-              <div>
-                <label class="form-label" for="sarfPrice">السعر</label>
-                <input type="number" id="sarfPrice" class="input-control" placeholder="0.00" step="0.01" min="0" />
-              </div>
-            </div>
-
-            <!-- 3. نوع الشريحة -->
-            <div class="form-group">
-              <label class="form-label">نوع الشريحة</label>
-              <div class="select-action-row">
-                <select id="sarfSimTypeSelect" class="select-control">
-                  <option value="">-- اختر نوع الشريحة --</option>
-                </select>
-                <button type="button" class="icon-btn add" title="إضافة نوع شريحة" onclick="openMasterModal('simTypes', 'add')">+</button>
-                <button type="button" class="icon-btn edit" title="تعديل نوع الشريحة" onclick="openMasterModal('simTypes', 'edit')">✎</button>
-                <button type="button" class="icon-btn del" title="حذف نوع الشريحة" onclick="deleteMasterItem('simTypes')">🗑</button>
-              </div>
-
-              <!-- مستطيل الرمز ومستطيل العدد + زرار + للتكرار -->
-              <div class="codes-box">
-                <div id="codesContainer"></div>
-              </div>
-            </div>
-
-            <!-- 4. المدة -->
-            <div class="form-group">
-              <label class="form-label">المدة</label>
-              <div class="select-action-row">
-                <select id="sarfDurationSelect" class="select-control">
-                  <option value="">-- اختر المدة --</option>
-                </select>
-                <button type="button" class="icon-btn add" title="إضافة مدة" onclick="openMasterModal('durations', 'add')">+</button>
-                <button type="button" class="icon-btn edit" title="تعديل المدة" onclick="openMasterModal('durations', 'edit')">✎</button>
-                <button type="button" class="icon-btn del" title="حذف المدة" onclick="deleteMasterItem('durations')">🗑</button>
-              </div>
-            </div>
-
-            <!-- 5. التوقيت -->
-            <div class="form-group">
-              <label class="form-label" for="sarfDateTime">التوقيت</label>
-              <input type="datetime-local" id="sarfDateTime" class="input-control" />
-            </div>
-
-            <button type="button" id="saveSarfBtn" class="btn btn-primary btn-full">حفظ</button>
-          </div>
-        </div>
-
-        <!-- فلتر (صرف) -->
-        <div class="filter-section">
-          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
-          <div class="grid-4">
-            <div>
-              <label class="form-label" for="filterSarfCustomer">اسم العميل</label>
-              <select id="filterSarfCustomer" class="select-control">
-                <option value="">الكل</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label" for="filterSarfCode">الرمز</label>
-              <select id="filterSarfCode" class="select-control">
-                <option value="">الكل</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label" for="filterSarfDuration">المدة</label>
-              <select id="filterSarfDuration" class="select-control">
-                <option value="">الكل</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label" for="filterSarfMonth">التاريخ</label>
-              <input type="month" id="filterSarfMonth" class="input-control month-auto" />
-            </div>
-          </div>
-
-          <div class="totals-bar">
-            <div class="total-chip">إجمالي العدد: <span id="sarfTotalQty">0</span></div>
-            <div class="total-chip price">إجمالي السعر: <span id="sarfTotalPrice">0</span></div>
-          </div>
-        </div>
-
-        <!-- سجل الصرف -->
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>العميل</th>
-                <th>العدد</th>
-                <th>السعر</th>
-                <th>نوع الشريحة</th>
-                <th>الرموز والأعداد</th>
-                <th>المدة</th>
-                <th>التوقيت</th>
-                <th style="text-align:left;">إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="sarfTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ==================== تبويب: حسابات ==================== -->
-      <section id="accountsTab" class="hidden">
-        <!-- التبويبات الفرعية داخل حسابات -->
+      <!-- ==================== تبويب: مبيعات ==================== -->
+      <section id="salesTab">
+        <!-- التبويبات الفرعية داخل مبيعات -->
         <div class="sub-tabs">
-          <button type="button" class="sub-tab-btn active" data-subtab="costSubTab">إضافة تكلفة</button>
+          <button type="button" class="sub-tab-btn active" data-subtab="sarfSubTab">مبيعات</button>
           <button type="button" class="sub-tab-btn" data-subtab="paymentsSubTab">سداد دفعات عملاء</button>
         </div>
 
-        <!-- 1. قسم: إضافة تكلفة -->
-        <div id="costSubTab">
+        <!-- 1. قسم: مبيعات -->
+        <div id="sarfSubTab">
           <div class="card">
             <div class="card-title">
-              <span id="costSectionHeaderTitle">إضافة تكلفة</span>
-              <button type="button" id="cancelCostEditBtn" class="btn btn-secondary hidden" style="height:32px;font-size:12px;">إلغاء التعديل</button>
+              <span id="sarfFormTitle">إضافة مبيعات</span>
+              <button type="button" id="cancelSarfEditBtn" class="btn btn-secondary hidden" style="height:32px;font-size:12px;">إلغاء التعديل</button>
             </div>
 
-            <!-- قائمة منسدلة علوية لاختيار نوع البند -->
+            <!-- 1. اسم العميل -->
             <div class="form-group">
-              <label class="form-label" for="costCategorySelect">نوع البند</label>
-              <select id="costCategorySelect" class="select-control">
-                <option value="invoice">فاتورة</option>
-                <option value="individuals">أفراد</option>
-                <option value="employees">موظفين</option>
-                <option value="rents">إيجارات</option>
-                <option value="other">مصروفات أخرى</option>
-              </select>
+              <label class="form-label">اسم العميل</label>
+              <div class="select-action-row">
+                <select id="sarfCustomerSelect" class="select-control">
+                  <option value="">-- اختر اسم العميل --</option>
+                </select>
+                <button type="button" class="icon-btn add" title="إضافة عميل" onclick="openMasterModal('customers', 'add')">+</button>
+                <button type="button" class="icon-btn edit" title="تعديل العميل" onclick="openMasterModal('customers', 'edit')">✎</button>
+                <button type="button" class="icon-btn del" title="حذف العميل" onclick="deleteMasterItem('customers')">🗑</button>
+              </div>
             </div>
 
-            <!-- أ) نموذج فاتورة -->
-            <div id="invoiceCostForm">
-              <div class="grid-3" style="margin-bottom:14px;">
+            <!-- باقي محتويات الصفحة تظهر بعد اختيار العميل -->
+            <div id="sarfRestFields" class="hidden">
+              <!-- 2. العدد والسعر -->
+              <div class="grid-2" style="margin-bottom: 14px;">
                 <div>
-                  <label class="form-label" for="costIdNumber">رقم الهوية</label>
-                  <input type="text" id="costIdNumber" class="input-control" placeholder="أدخل رقم الهوية" />
+                  <label class="form-label" for="sarfQty">العدد</label>
+                  <input type="number" id="sarfQty" class="input-control" placeholder="0" min="1" />
                 </div>
                 <div>
-                  <label class="form-label" for="costQty">العدد</label>
-                  <input type="number" id="costQty" class="input-control" placeholder="0" min="1" />
-                </div>
-                <div>
-                  <label class="form-label" for="costPrice">السعر</label>
-                  <input type="number" id="costPrice" class="input-control" placeholder="0.00" step="0.01" min="0" />
+                  <label class="form-label" for="sarfPrice">السعر</label>
+                  <input type="number" id="sarfPrice" class="input-control" placeholder="0.00" step="0.01" min="0" />
                 </div>
               </div>
+
+              <!-- 3. نوع الشريحة -->
               <div class="form-group">
-                <label class="form-label" for="invoiceNoteInput">ملاحظة (اختياري)</label>
-                <input type="text" id="invoiceNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
-              </div>
-            </div>
+                <label class="form-label">نوع الشريحة</label>
+                <div class="select-action-row">
+                  <select id="sarfSimTypeSelect" class="select-control">
+                    <option value="">اختر</option>
+                  </select>
+                  <button type="button" class="icon-btn add" title="إضافة نوع شريحة" onclick="openMasterModal('simTypes', 'add')">+</button>
+                  <button type="button" class="icon-btn edit" title="تعديل نوع الشريحة" onclick="openMasterModal('simTypes', 'edit')">✎</button>
+                  <button type="button" class="icon-btn del" title="حذف نوع الشريحة" onclick="deleteMasterItem('simTypes')">🗑</button>
+                </div>
 
-            <!-- ب) نموذج (أفراد / موظفين / إيجارات / مصروفات أخرى) -->
-            <div id="itemCostForm" class="hidden">
-              <div class="grid-2" style="margin-bottom:14px;">
-                <div>
-                  <label class="form-label" for="costEntitySelect">الاسم</label>
-                  <div class="select-action-row">
-                    <select id="costEntitySelect" class="select-control">
-                      <option value="">-- اختر الاسم --</option>
-                    </select>
-                    <button type="button" class="icon-btn add" title="إضافة اسم" onclick="openCostEntityModal()">+</button>
-                    <button type="button" class="icon-btn del" title="حذف الاسم" onclick="deleteCostEntity()">🗑</button>
-                  </div>
-                </div>
-                <div>
-                  <label class="form-label" for="costEntityAmount">المبلغ</label>
-                  <input type="number" id="costEntityAmount" class="input-control" placeholder="0.00" step="0.01" min="0" />
+                <!-- مستطيل الرمز ومستطيل العدد + زرار + للتكرار -->
+                <div class="codes-box">
+                  <div id="codesContainer"></div>
                 </div>
               </div>
+
+              <!-- 4. المدة -->
               <div class="form-group">
-                <label class="form-label" for="entityNoteInput">ملاحظة (اختياري)</label>
-                <input type="text" id="entityNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
+                <label class="form-label">المدة</label>
+                <div class="select-action-row">
+                  <select id="sarfDurationSelect" class="select-control">
+                    <option value="">-- اختر المدة --</option>
+                  </select>
+                  <button type="button" class="icon-btn add" title="إضافة مدة" onclick="openMasterModal('durations', 'add')">+</button>
+                  <button type="button" class="icon-btn edit" title="تعديل المدة" onclick="openMasterModal('durations', 'edit')">✎</button>
+                  <button type="button" class="icon-btn del" title="حذف المدة" onclick="deleteMasterItem('durations')">🗑</button>
+                </div>
               </div>
-            </div>
 
-            <button type="button" id="saveCostBtn" class="btn btn-primary btn-full">حفظ</button>
-          </div>
+              <!-- 5. التاريخ -->
+              <div class="form-group">
+                <label class="form-label" for="sarfDateTime">التاريخ</label>
+                <input type="datetime-local" id="sarfDateTime" class="input-control" />
+              </div>
 
-          <!-- فلتر إضافة تكلفة (لفاتورة) -->
-          <div id="invoiceFilterSection" class="filter-section">
-            <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر الفواتير</div>
-            <div class="grid-2">
-              <div>
-                <label class="form-label" for="filterCostId">بحث برقم الهوية</label>
-                <input type="text" id="filterCostId" class="input-control" placeholder="اكتب رقم الهوية للفلترة..." />
-              </div>
-              <div>
-                <label class="form-label" for="filterCostMonth">التاريخ</label>
-                <input type="month" id="filterCostMonth" class="input-control month-auto" />
-              </div>
-            </div>
-            <div class="totals-bar">
-              <div class="total-chip">إجمالي العدد: <span id="costTotalQty">0</span></div>
-              <div class="total-chip price">إجمالي السعر: <span id="costTotalPrice">0</span></div>
+              <button type="button" id="saveSarfBtn" class="btn btn-primary btn-full">حفظ</button>
             </div>
           </div>
 
-          <!-- فلتر إضافة تكلفة (لأفراد / موظفين / إيجارات / مصروفات أخرى) -->
-          <div id="entityFilterSection" class="filter-section hidden">
-            <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">
-              <span id="entityFilterTitle">فلتر</span>
-            </div>
-            <div class="grid-2">
+          <!-- فلتر (مبيعات) -->
+          <div class="filter-section">
+            <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر</div>
+            <div class="grid-4">
               <div>
-                <label class="form-label" for="filterCostEntity">الاسم</label>
-                <select id="filterCostEntity" class="select-control">
+                <label class="form-label" for="filterSarfCustomer">اسم العميل</label>
+                <select id="filterSarfCustomer" class="select-control">
                   <option value="">الكل</option>
                 </select>
               </div>
               <div>
-                <label class="form-label" for="filterCostEntityMonth">التاريخ</label>
-                <input type="month" id="filterCostEntityMonth" class="input-control month-auto" />
+                <label class="form-label" for="filterSarfCode">الرمز</label>
+                <select id="filterSarfCode" class="select-control">
+                  <option value="">الكل</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="filterSarfDuration">المدة</label>
+                <select id="filterSarfDuration" class="select-control">
+                  <option value="">الكل</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="filterSarfMonth">التاريخ</label>
+                <input type="month" id="filterSarfMonth" class="input-control month-auto" />
               </div>
             </div>
+
             <div class="totals-bar">
-              <div class="total-chip price">إجمالي المبلغ: <span id="entityTotalAmount">0</span></div>
+              <div class="total-chip">إجمالي العدد: <span id="sarfTotalQty">0</span></div>
+              <div class="total-chip price">إجمالي السعر: <span id="sarfTotalPrice">0</span></div>
             </div>
           </div>
 
-          <!-- منطقة عرض نص الملاحظة المدمجة (غير منبثقة) -->
-          <div id="costNoteDisplay" class="inline-note-panel hidden">
-            <div id="costNoteText" class="inline-note-text"></div>
-            <button type="button" class="inline-note-close" onclick="hideCostNote()">إخفاء</button>
-          </div>
-
-          <!-- سجل التكلفة (لفاتورة) -->
-          <div id="invoiceTableWrap" class="table-wrap">
+          <!-- سجل المبيعات -->
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>رقم الهوية</th>
+                  <th>العميل</th>
                   <th>العدد</th>
                   <th>السعر</th>
-                  <th>التوقيت</th>
+                  <th>نوع الشريحة</th>
+                  <th>الرموز والأعداد</th>
+                  <th>المدة</th>
+                  <th>التاريخ</th>
                   <th style="text-align:left;">إجراءات</th>
                 </tr>
               </thead>
-              <tbody id="costTableBody"></tbody>
-            </table>
-          </div>
-
-          <!-- سجل التكلفة (لأفراد / موظفين / إيجارات / مصروفات أخرى) -->
-          <div id="entityTableWrap" class="table-wrap hidden">
-            <table>
-              <thead>
-                <tr>
-                  <th>الاسم</th>
-                  <th>المبلغ</th>
-                  <th>التوقيت</th>
-                  <th style="text-align:left;">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="entityCostTableBody"></tbody>
+              <tbody id="sarfTableBody"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 2. قسم: سداد دفعات عملاء -->
+        <!-- 2. قسم: سداد دفعات عملاء (تحت مبيعات) -->
         <div id="paymentsSubTab" class="hidden">
           <div class="card">
             <div class="card-title">
@@ -1172,13 +1024,212 @@
                 <tr>
                   <th>اسم العميل</th>
                   <th>المبلغ</th>
-                  <th>التوقيت</th>
+                  <th>التاريخ</th>
                   <th style="text-align:left;">إجراءات</th>
                 </tr>
               </thead>
               <tbody id="paymentTableBody"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== تبويب: مصروفات ==================== -->
+      <section id="expensesTab" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span id="costSectionHeaderTitle">إضافة مصروفات</span>
+            <button type="button" id="cancelCostEditBtn" class="btn btn-secondary hidden" style="height:32px;font-size:12px;">إلغاء التعديل</button>
+          </div>
+
+          <!-- قائمة منسدلة علوية لاختيار نوع البند -->
+          <div class="form-group">
+            <label class="form-label" for="costCategorySelect">نوع البند</label>
+            <select id="costCategorySelect" class="select-control">
+              <option value="invoice">فاتورة</option>
+              <option value="individuals">أفراد</option>
+              <option value="employees">موظفين</option>
+              <option value="rents">إيجارات</option>
+              <option value="other">مصروفات أخرى</option>
+            </select>
+          </div>
+
+          <!-- أ) نموذج فاتورة -->
+          <div id="invoiceCostForm">
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div>
+                <label class="form-label" for="costIdNumber">رقم الهوية</label>
+                <input type="text" id="costIdNumber" class="input-control" placeholder="أدخل رقم الهوية" />
+              </div>
+              <div>
+                <label class="form-label" for="costQty">العدد</label>
+                <input type="number" id="costQty" class="input-control" placeholder="0" min="1" />
+              </div>
+              <div>
+                <label class="form-label" for="costPrice">السعر</label>
+                <input type="number" id="costPrice" class="input-control" placeholder="0.00" step="0.01" min="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="invoiceNoteInput">ملاحظة (اختياري)</label>
+              <input type="text" id="invoiceNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
+            </div>
+          </div>
+
+          <!-- ب) نموذج (أفراد / موظفين / إيجارات) -->
+          <div id="itemCostForm" class="hidden">
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <label class="form-label" for="costEntitySelect">الاسم</label>
+                <div class="select-action-row">
+                  <select id="costEntitySelect" class="select-control">
+                    <option value="">-- اختر الاسم --</option>
+                  </select>
+                  <button type="button" class="icon-btn add" title="إضافة اسم" onclick="openCostEntityModal()">+</button>
+                  <button type="button" class="icon-btn del" title="حذف الاسم" onclick="deleteCostEntity()">🗑</button>
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="costEntityAmount">المبلغ</label>
+                <input type="number" id="costEntityAmount" class="input-control" placeholder="0.00" step="0.01" min="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="entityNoteInput">ملاحظة (اختياري)</label>
+              <input type="text" id="entityNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
+            </div>
+          </div>
+
+          <!-- ج) نموذج (مصروفات أخرى - إدخال يدوي مباشر بدون قائمة أو أزرار) -->
+          <div id="otherCostForm" class="hidden">
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <label class="form-label" for="otherExpenseNameInput">البيان / البند</label>
+                <input type="text" id="otherExpenseNameInput" class="input-control" placeholder="اكتب المصروف يدوياً..." />
+              </div>
+              <div>
+                <label class="form-label" for="otherExpenseAmountInput">المبلغ</label>
+                <input type="number" id="otherExpenseAmountInput" class="input-control" placeholder="0.00" step="0.01" min="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="otherExpenseNoteInput">ملاحظة (اختياري)</label>
+              <input type="text" id="otherExpenseNoteInput" class="input-control" placeholder="اكتب ملاحظة إن وجدت..." />
+            </div>
+          </div>
+
+          <button type="button" id="saveCostBtn" class="btn btn-primary btn-full">حفظ</button>
+        </div>
+
+        <!-- فلتر مصروفات (لفاتورة) -->
+        <div id="invoiceFilterSection" class="filter-section">
+          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر الفواتير</div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="filterCostId">بحث برقم الهوية</label>
+              <input type="text" id="filterCostId" class="input-control" placeholder="اكتب رقم الهوية للفلترة..." />
+            </div>
+            <div>
+              <label class="form-label" for="filterCostMonth">التاريخ</label>
+              <input type="month" id="filterCostMonth" class="input-control month-auto" />
+            </div>
+          </div>
+          <div class="totals-bar">
+            <div class="total-chip">إجمالي العدد: <span id="costTotalQty">0</span></div>
+            <div class="total-chip price">إجمالي السعر: <span id="costTotalPrice">0</span></div>
+          </div>
+        </div>
+
+        <!-- فلتر مصروفات (لأفراد / موظفين / إيجارات) -->
+        <div id="entityFilterSection" class="filter-section hidden">
+          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">
+            <span id="entityFilterTitle">فلتر</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="filterCostEntity">الاسم</label>
+              <select id="filterCostEntity" class="select-control">
+                <option value="">الكل</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="filterCostEntityMonth">التاريخ</label>
+              <input type="month" id="filterCostEntityMonth" class="input-control month-auto" />
+            </div>
+          </div>
+          <div class="totals-bar">
+            <div class="total-chip price">إجمالي المبلغ: <span id="entityTotalAmount">0</span></div>
+          </div>
+        </div>
+
+        <!-- فلتر مصروفات (لمصروفات أخرى) -->
+        <div id="otherFilterSection" class="filter-section hidden">
+          <div class="card-title" style="margin-bottom:10px;padding-bottom:8px;">فلتر المصروفات الأخرى</div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="filterOtherName">بحث بالاسم</label>
+              <input type="text" id="filterOtherName" class="input-control" placeholder="اكتب للبحث..." />
+            </div>
+            <div>
+              <label class="form-label" for="filterOtherMonth">التاريخ</label>
+              <input type="month" id="filterOtherMonth" class="input-control month-auto" />
+            </div>
+          </div>
+          <div class="totals-bar">
+            <div class="total-chip price">إجمالي المبلغ: <span id="otherTotalAmount">0</span></div>
+          </div>
+        </div>
+
+        <!-- منطقة عرض نص الملاحظة المدمجة (غير منبثقة) -->
+        <div id="costNoteDisplay" class="inline-note-panel hidden">
+          <div id="costNoteText" class="inline-note-text"></div>
+          <button type="button" class="inline-note-close" onclick="hideCostNote()">إخفاء</button>
+        </div>
+
+        <!-- سجل المصروفات (لفاتورة) -->
+        <div id="invoiceTableWrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الهوية</th>
+                <th>العدد</th>
+                <th>السعر</th>
+                <th>التاريخ</th>
+                <th style="text-align:left;">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- سجل المصروفات (لأفراد / موظفين / إيجارات) -->
+        <div id="entityTableWrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th style="text-align:left;">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="entityCostTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- سجل المصروفات (لمصروفات أخرى) -->
+        <div id="otherTableWrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th style="text-align:left;">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="otherCostTableBody"></tbody>
+          </table>
         </div>
       </section>
     </main>
@@ -1287,7 +1338,6 @@
       rememberMe.checked = true;
     }
 
-    // تثبيت حفظ الجلسة الدائم عند التحميل الأول
     setPersistence(auth, rememberMe.checked ? browserLocalPersistence : browserSessionPersistence).catch(() => {});
 
     function getCurrentMonthString(dateObj = new Date()) {
@@ -1470,8 +1520,8 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.dataset.tab;
-        document.getElementById("sarfTab").classList.toggle("hidden", target !== "sarfTab");
-        document.getElementById("accountsTab").classList.toggle("hidden", target !== "accountsTab");
+        document.getElementById("salesTab").classList.toggle("hidden", target !== "salesTab");
+        document.getElementById("expensesTab").classList.toggle("hidden", target !== "expensesTab");
       });
     });
 
@@ -1480,7 +1530,7 @@
         document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.dataset.subtab;
-        document.getElementById("costSubTab").classList.toggle("hidden", target !== "costSubTab");
+        document.getElementById("sarfSubTab").classList.toggle("hidden", target !== "sarfSubTab");
         document.getElementById("paymentsSubTab").classList.toggle("hidden", target !== "paymentsSubTab");
       });
     });
@@ -1505,7 +1555,7 @@
           state.simTypes = snap.docs
             .map((d) => ({ id: d.id, ...d.data() }))
             .sort(sortArabicAlpha);
-          renderSimpleDropdown("sarfSimTypeSelect", state.simTypes, "-- اختر نوع الشريحة --");
+          renderSimpleDropdown("sarfSimTypeSelect", state.simTypes, "اختر");
         })
       );
 
@@ -1547,6 +1597,7 @@
         onSnapshot(query(collection(db, "costEntityRecords"), orderBy("createdAt", "desc")), (snap) => {
           state.entityCostRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           renderEntityCostTable();
+          renderOtherCostTable();
         })
       );
 
@@ -1586,13 +1637,13 @@
 
     function renderCostEntityDropdowns() {
       const cat = state.activeCostCategory;
-      if (cat === "invoice") return;
+      if (cat === "invoice" || cat === "other") return;
       const items = getFilteredEntitiesForCategory(cat);
       renderSimpleDropdown("costEntitySelect", items, "-- اختر الاسم --", true);
       renderSimpleDropdown("filterCostEntity", items, "الكل", true);
     }
 
-    // ==================== إدارة القوائم المنسدلة (صرف) ====================
+    // ==================== إدارة القوائم المنسدلة (مبيعات) ====================
     const collectionLabels = {
       customers: "العميل",
       simTypes: "نوع الشريحة",
@@ -1633,7 +1684,7 @@
 
     window.openCostEntityModal = function () {
       const cat = state.activeCostCategory;
-      if (cat === "invoice") return;
+      if (cat === "invoice" || cat === "other") return;
       state.modalContext = { type: "costEntities", mode: "add", id: null, category: cat };
       document.getElementById("modalTitle").textContent = `إضافة اسم (${COST_CATEGORY_LABELS[cat]})`;
       document.getElementById("modalInput").value = "";
@@ -1721,7 +1772,7 @@
       }
     };
 
-    // ==================== إظهار باقي حقول الصرف عند اختيار العميل ====================
+    // ==================== إظهار باقي حقول المبيعات عند اختيار العميل ====================
     const sarfCustomerSelect = document.getElementById("sarfCustomerSelect");
     const sarfRestFields = document.getElementById("sarfRestFields");
 
@@ -1780,10 +1831,18 @@
       return rows;
     }
 
-    // ==================== حفظ وتعديل وحذف أوامر الصرف ====================
+    function hasAnyCodeEntered() {
+      let found = false;
+      codesContainer.querySelectorAll(".code-input").forEach((inp) => {
+        if (inp.value.trim()) found = true;
+      });
+      return found;
+    }
+
+    // ==================== حفظ وتعديل وحذف المبيعات ====================
     function resetSarfForm() {
       state.editingSarfId = null;
-      document.getElementById("sarfFormTitle").textContent = "إضافة أمر صرف";
+      document.getElementById("sarfFormTitle").textContent = "إضافة مبيعات";
       document.getElementById("cancelSarfEditBtn").classList.add("hidden");
       document.getElementById("saveSarfBtn").textContent = "حفظ";
 
@@ -1822,6 +1881,11 @@
         return;
       }
 
+      if (!hasAnyCodeEntered()) {
+        const proceed = confirm("لم يتم كتابة الرمز، هل أنت موافق على الحفظ؟");
+        if (!proceed) return;
+      }
+
       const payload = {
         customerId,
         customerName: customerObj.name,
@@ -1857,7 +1921,7 @@
       if (!rec) return;
 
       state.editingSarfId = id;
-      document.getElementById("sarfFormTitle").textContent = "تعديل أمر صرف";
+      document.getElementById("sarfFormTitle").textContent = "تعديل مبيعات";
       document.getElementById("cancelSarfEditBtn").classList.remove("hidden");
       document.getElementById("saveSarfBtn").textContent = "حفظ";
 
@@ -1884,7 +1948,7 @@
       }
     };
 
-    // ==================== فلتر (صرف) + فلتر الرمز الديناميكي ====================
+    // ==================== فلتر (مبيعات) + فلتر الرمز الديناميكي ====================
     const filterSarfCustomer = document.getElementById("filterSarfCustomer");
     const filterSarfCode = document.getElementById("filterSarfCode");
     const filterSarfDuration = document.getElementById("filterSarfDuration");
@@ -1999,7 +2063,7 @@
       document.getElementById("sarfTotalPrice").textContent = totalPrice.toLocaleString("en-US");
     }
 
-    // ==================== التبديل بين بنود إضافة تكلفة ====================
+    // ==================== التبديل بين بنود المصروفات ====================
     const costCategorySelect = document.getElementById("costCategorySelect");
 
     function switchCostCategory(category) {
@@ -2007,20 +2071,28 @@
       hideCostNote();
 
       const isInvoice = category === "invoice";
-      const label = COST_CATEGORY_LABELS[category] || "تكلفة";
+      const isOther = category === "other";
+      const isEntity = !isInvoice && !isOther;
+      const label = COST_CATEGORY_LABELS[category] || "مصروفات";
 
       document.getElementById("invoiceCostForm").classList.toggle("hidden", !isInvoice);
-      document.getElementById("itemCostForm").classList.toggle("hidden", isInvoice);
+      document.getElementById("itemCostForm").classList.toggle("hidden", !isEntity);
+      document.getElementById("otherCostForm").classList.toggle("hidden", !isOther);
 
       document.getElementById("invoiceFilterSection").classList.toggle("hidden", !isInvoice);
-      document.getElementById("entityFilterSection").classList.toggle("hidden", isInvoice);
+      document.getElementById("entityFilterSection").classList.toggle("hidden", !isEntity);
+      document.getElementById("otherFilterSection").classList.toggle("hidden", !isOther);
 
       document.getElementById("invoiceTableWrap").classList.toggle("hidden", !isInvoice);
-      document.getElementById("entityTableWrap").classList.toggle("hidden", isInvoice);
+      document.getElementById("entityTableWrap").classList.toggle("hidden", !isEntity);
+      document.getElementById("otherTableWrap").classList.toggle("hidden", !isOther);
 
       if (isInvoice) {
         resetCostForm();
         renderCostTable();
+      } else if (isOther) {
+        resetOtherCostForm();
+        renderOtherCostTable();
       } else {
         resetEntityCostForm();
         document.getElementById("entityFilterTitle").textContent = `فلتر (${label})`;
@@ -2033,10 +2105,10 @@
       switchCostCategory(e.target.value);
     });
 
-    // ==================== 1. بند فاتورة (إضافة تكلفة) ====================
+    // ==================== 1. بند فاتورة (مصروفات) ====================
     function resetCostForm() {
       state.editingCostId = null;
-      document.getElementById("costSectionHeaderTitle").textContent = "إضافة تكلفة - فاتورة";
+      document.getElementById("costSectionHeaderTitle").textContent = "إضافة مصروفات - فاتورة";
       document.getElementById("cancelCostEditBtn").classList.add("hidden");
       document.getElementById("saveCostBtn").textContent = "حفظ";
       document.getElementById("costIdNumber").value = "";
@@ -2048,6 +2120,8 @@
     document.getElementById("cancelCostEditBtn").addEventListener("click", () => {
       if (state.activeCostCategory === "invoice") {
         resetCostForm();
+      } else if (state.activeCostCategory === "other") {
+        resetOtherCostForm();
       } else {
         resetEntityCostForm();
       }
@@ -2168,12 +2242,12 @@
       document.getElementById("costTotalPrice").textContent = totalPrice.toLocaleString("en-US");
     }
 
-    // ==================== 2. بنود (أفراد / موظفين / إيجارات / مصروفات أخرى) ====================
+    // ==================== 2. بنود (أفراد / موظفين / إيجارات) ====================
     function resetEntityCostForm() {
       const cat = state.activeCostCategory;
-      const label = COST_CATEGORY_LABELS[cat] || "تكلفة";
+      const label = COST_CATEGORY_LABELS[cat] || "مصروفات";
       state.editingEntityCostId = null;
-      document.getElementById("costSectionHeaderTitle").textContent = `إضافة تكلفة - ${label}`;
+      document.getElementById("costSectionHeaderTitle").textContent = `إضافة مصروفات - ${label}`;
       document.getElementById("cancelCostEditBtn").classList.add("hidden");
       document.getElementById("saveCostBtn").textContent = "حفظ";
       document.getElementById("costEntitySelect").value = "";
@@ -2217,10 +2291,58 @@
       resetEntityCostForm();
     }
 
+    // ==================== 3. بند (مصروفات أخرى - إدخال يدوي مباشر) ====================
+    function resetOtherCostForm() {
+      state.editingEntityCostId = null;
+      document.getElementById("costSectionHeaderTitle").textContent = "إضافة مصروفات - مصروفات أخرى";
+      document.getElementById("cancelCostEditBtn").classList.add("hidden");
+      document.getElementById("saveCostBtn").textContent = "حفظ";
+      document.getElementById("otherExpenseNameInput").value = "";
+      document.getElementById("otherExpenseAmountInput").value = "";
+      document.getElementById("otherExpenseNoteInput").value = "";
+    }
+
+    async function saveOtherCost() {
+      const name = document.getElementById("otherExpenseNameInput").value.trim();
+      const amount = Number(document.getElementById("otherExpenseAmountInput").value);
+      const note = document.getElementById("otherExpenseNoteInput").value.trim();
+
+      if (!name) {
+        showToast("يرجى كتابة اسم المصروف");
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showToast("يرجى إدخال المبلغ");
+        return;
+      }
+
+      const nowStr = getLocalDateTimeString();
+      const payload = {
+        category: "other",
+        entityName: name,
+        amount,
+        note
+      };
+
+      if (state.editingEntityCostId) {
+        await updateDoc(doc(db, "costEntityRecords", state.editingEntityCostId), payload);
+        showToast("تم التحديث بنجاح");
+      } else {
+        payload.dateTime = nowStr;
+        payload.month = nowStr.slice(0, 7);
+        payload.createdAt = Date.now();
+        await addDoc(collection(db, "costEntityRecords"), payload);
+        showToast("تم الحفظ بنجاح");
+      }
+      resetOtherCostForm();
+    }
+
     document.getElementById("saveCostBtn").addEventListener("click", async () => {
       try {
         if (state.activeCostCategory === "invoice") {
           await saveInvoiceCost();
+        } else if (state.activeCostCategory === "other") {
+          await saveOtherCost();
         } else {
           await saveEntityCost();
         }
@@ -2236,11 +2358,18 @@
       costCategorySelect.value = cat;
       switchCostCategory(cat);
       state.editingEntityCostId = id;
-      document.getElementById("costSectionHeaderTitle").textContent = `تعديل (${COST_CATEGORY_LABELS[cat] || "تكلفة"})`;
+      document.getElementById("costSectionHeaderTitle").textContent = `تعديل (${COST_CATEGORY_LABELS[cat] || "مصروفات"})`;
       document.getElementById("cancelCostEditBtn").classList.remove("hidden");
-      document.getElementById("costEntitySelect").value = rec.entityName || "";
-      document.getElementById("costEntityAmount").value = rec.amount ?? "";
-      document.getElementById("entityNoteInput").value = rec.note || "";
+
+      if (cat === "other") {
+        document.getElementById("otherExpenseNameInput").value = rec.entityName || "";
+        document.getElementById("otherExpenseAmountInput").value = rec.amount ?? "";
+        document.getElementById("otherExpenseNoteInput").value = rec.note || "";
+      } else {
+        document.getElementById("costEntitySelect").value = rec.entityName || "";
+        document.getElementById("costEntityAmount").value = rec.amount ?? "";
+        document.getElementById("entityNoteInput").value = rec.note || "";
+      }
     };
 
     window.deleteEntityCostRecord = async function (id) {
@@ -2256,10 +2385,12 @@
 
     document.getElementById("filterCostEntity").addEventListener("change", renderEntityCostTable);
     document.getElementById("filterCostEntityMonth").addEventListener("change", renderEntityCostTable);
+    document.getElementById("filterOtherName").addEventListener("input", renderOtherCostTable);
+    document.getElementById("filterOtherMonth").addEventListener("change", renderOtherCostTable);
 
     function renderEntityCostTable() {
       const cat = state.activeCostCategory;
-      if (cat === "invoice") return;
+      if (cat === "invoice" || cat === "other") return;
 
       const fEntity = document.getElementById("filterCostEntity").value;
       const fMonth = document.getElementById("filterCostEntityMonth").value;
@@ -2310,7 +2441,57 @@
       document.getElementById("entityTotalAmount").textContent = totalAmount.toLocaleString("en-US");
     }
 
-    // ==================== قسم: سداد دفعات عملاء (حسابات) ====================
+    function renderOtherCostTable() {
+      const fName = document.getElementById("filterOtherName").value.trim().toLowerCase();
+      const fMonth = document.getElementById("filterOtherMonth").value;
+
+      const filtered = state.entityCostRecords.filter((rec) => {
+        if (rec.category !== "other") return false;
+        if (fName && !(rec.entityName || "").toLowerCase().includes(fName)) return false;
+        if (fMonth && (rec.month || (rec.dateTime || "").slice(0, 7)) !== fMonth) return false;
+        return true;
+      });
+
+      let totalAmount = 0;
+      const tbody = document.getElementById("otherCostTableBody");
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">لا توجد سجلات مطابقة</td></tr>`;
+        document.getElementById("otherTotalAmount").textContent = "0";
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((rec) => {
+          const amt = Number(rec.amount) || 0;
+          totalAmount += amt;
+
+          const hasNote = Boolean(rec.note && String(rec.note).trim());
+          const noteBtn = hasNote
+            ? `<button type="button" class="mini-btn note" title="عرض الملاحظة" data-label="${escapeAttrText(rec.entityName || "")}" data-note="${escapeAttrText(rec.note)}" onclick="showInlineNote(this.dataset.label, this.dataset.note)">📝</button>`
+            : "";
+
+          return `
+            <tr>
+              <td><strong>${rec.entityName || "-"}</strong></td>
+              <td>${amt.toLocaleString("en-US")}</td>
+              <td dir="ltr" style="text-align:right;">${formatDisplayDateTime(rec.dateTime)}</td>
+              <td>
+                <div class="row-actions">
+                  ${noteBtn}
+                  <button type="button" class="mini-btn edit" title="تعديل" onclick="editEntityCostRecord('${rec.id}')">✎</button>
+                  <button type="button" class="mini-btn del" title="حذف" onclick="deleteEntityCostRecord('${rec.id}')">🗑</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("otherTotalAmount").textContent = totalAmount.toLocaleString("en-US");
+    }
+
+    // ==================== قسم: سداد دفعات عملاء (تحت مبيعات) ====================
     function resetPaymentForm() {
       state.editingPaymentId = null;
       document.getElementById("paymentFormTitle").textContent = "سداد دفعات عملاء";
