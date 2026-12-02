@@ -1071,6 +1071,7 @@
       getAuth,
       signInWithEmailAndPassword,
       GoogleAuthProvider,
+      signInWithPopup,
       signInWithRedirect,
       getRedirectResult,
       onAuthStateChanged,
@@ -1100,7 +1101,6 @@
       appId: "1:667636099028:web:5e8ecac5292775f14b9841"
     };
 
-    // الإيميلات المسموح لها بالوصول فقط
     const ALLOWED_EMAILS = [
       "mahmoud.sebaey2000@gmail.com",
       "indexelkalioby@gmail.com"
@@ -1112,7 +1112,6 @@
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
-    // حالة البيانات المحلية المتزامنة لحظياً مع Firestore
     const state = {
       customers: [],
       simTypes: [],
@@ -1126,7 +1125,6 @@
       modalContext: { type: null, mode: null, id: null }
     };
 
-    // عناصر الواجهة
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const loginForm = document.getElementById("loginForm");
@@ -1170,7 +1168,6 @@
       return dtStr.replace("T", " | ");
     }
 
-    // دوال الفرز: أبجدي للعملاء، وتسلسلي رقمي للمدة
     function sortArabicAlpha(a, b) {
       return (a.name || "").localeCompare(b.name || "", "ar", { sensitivity: "base" });
     }
@@ -1179,7 +1176,7 @@
       return (a.name || "").localeCompare(b.name || "", "ar", { numeric: true, sensitivity: "base" });
     }
 
-    // ==================== تسجيل الدخول عبر Google (تحويل مباشر) ====================
+    // ==================== تسجيل الدخول عبر Google ====================
     googleLoginBtn.addEventListener("click", async () => {
       loginError.classList.add("hidden");
       googleLoginBtn.disabled = true;
@@ -1187,29 +1184,34 @@
       try {
         const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
         await setPersistence(auth, persistence);
-        await signInWithRedirect(auth, googleProvider);
+        const result = await signInWithPopup(auth, googleProvider);
+        if (result && result.user && !isEmailAllowed(result.user.email)) {
+          await signOut(auth);
+          showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
+        }
       } catch (err) {
-        console.error("Google Redirect Error:", err);
-        showLoginError("تعذر بدء تسجيل الدخول عبر Google. تأكد من تفعيل Google في Firebase وإضافة النطاق.");
+        if (
+          err.code === "auth/popup-blocked" ||
+          err.code === "auth/cancelled-popup-request" ||
+          err.code === "auth/operation-not-supported-in-this-environment"
+        ) {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirErr) {
+            showLoginError("تعذر فتح تسجيل الدخول عبر Google.");
+          }
+        } else if (err.code === "auth/popup-closed-by-user") {
+          showLoginError("تم إغلاق نافذة تسجيل الدخول قبل الإتمام.");
+        } else {
+          showLoginError(`تعذر تسجيل الدخول عبر Google (${err.code || "خطأ"}).`);
+        }
+      } finally {
         googleLoginBtn.disabled = false;
       }
     });
 
-    // استقبال نتيجة التحويل المباشر من Google عند العودة للموقع
-    getRedirectResult(auth)
-      .then(async (result) => {
-        if (result && result.user) {
-          const userEmail = result.user.email || "";
-          if (!isEmailAllowed(userEmail)) {
-            await signOut(auth);
-            showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
-          }
-        }
-      })
-      .catch((err) => {
-        console.error("Google Redirect Result Error:", err);
-        showLoginError(`تعذر إتمام تسجيل الدخول عبر Google (${err.code || "خطأ غير معروف"}).`);
-      });
+    getRedirectResult(auth).catch(() => {});
 
     // ==================== تسجيل الدخول بالبريد وكلمة المرور ====================
     loginForm.addEventListener("submit", async (e) => {
@@ -1260,6 +1262,7 @@
           showLoginError("هذا الحساب غير مصرح له بالدخول إلى النظام.");
           return;
         }
+        loginError.classList.add("hidden");
         loginScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
         currentUserEmail.textContent = user.email;
@@ -1297,7 +1300,6 @@
     function initRealtimeData() {
       clearListeners();
 
-      // 1. العملاء (مرتبون أبجدياً)
       unsubscribers.push(
         onSnapshot(collection(db, "customers"), (snap) => {
           state.customers = snap.docs
@@ -1309,7 +1311,6 @@
         })
       );
 
-      // 2. أنواع الشرائح
       unsubscribers.push(
         onSnapshot(collection(db, "simTypes"), (snap) => {
           state.simTypes = snap.docs
@@ -1319,7 +1320,6 @@
         })
       );
 
-      // 3. المدد (مرتبة تسلسلياً حسب الأرقام)
       unsubscribers.push(
         onSnapshot(collection(db, "durations"), (snap) => {
           state.durations = snap.docs
@@ -1330,7 +1330,6 @@
         })
       );
 
-      // 4. سجلات الصرف
       unsubscribers.push(
         onSnapshot(query(collection(db, "sarfRecords"), orderBy("createdAt", "desc")), (snap) => {
           state.sarfRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1339,7 +1338,6 @@
         })
       );
 
-      // 5. سجلات التكلفة
       unsubscribers.push(
         onSnapshot(query(collection(db, "costRecords"), orderBy("createdAt", "desc")), (snap) => {
           state.costRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1347,7 +1345,6 @@
         })
       );
 
-      // 6. سجلات دفعات العملاء
       unsubscribers.push(
         onSnapshot(query(collection(db, "paymentRecords"), orderBy("createdAt", "desc")), (snap) => {
           state.paymentRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1481,7 +1478,7 @@
 
     sarfCustomerSelect.addEventListener("change", toggleSarfFieldsVisibility);
 
-    // ==================== صفوف الرمز والعدد القابلة للتكرار (كابتل تلقائياً) ====================
+    // ==================== صفوف الرمز والعدد القابلة للتكرار ====================
     const codesContainer = document.getElementById("codesContainer");
 
     function renderCodeRows(rows = [{ code: "", qty: "" }]) {
