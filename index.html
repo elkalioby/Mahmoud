@@ -540,51 +540,91 @@
     }
 
     /* صف المبيعات */
-    .sales-form-grid {
+    .sales-header-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: flex-end;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .sales-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sales-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-end;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px;
     }
 
     .sales-customer-group {
-      flex: 1.75 1 175px;
-      min-width: 160px;
+      flex: 1.6 1 180px;
+      min-width: 165px;
     }
 
     .sales-code-group {
-      flex: 0 0 64px;
-      width: 64px;
+      flex: 0 0 68px;
+      width: 68px;
     }
 
     .sales-qty-group {
-      flex: 0 0 64px;
-      width: 64px;
+      flex: 0 0 68px;
+      width: 68px;
     }
 
     .sales-duration-group {
-      flex: 0 0 124px;
-      width: 124px;
+      flex: 0 0 128px;
+      width: 128px;
     }
 
     .sales-simtype-group {
-      flex: 1.1 1 130px;
-      min-width: 120px;
+      flex: 1.1 1 135px;
+      min-width: 125px;
     }
 
     .sales-date-group {
-      flex: 0.95 1 124px;
-      min-width: 118px;
+      flex: 0.95 1 128px;
+      min-width: 120px;
     }
 
     .sales-price-group {
-      flex: 0.8 1 88px;
-      min-width: 82px;
+      flex: 0.85 1 92px;
+      min-width: 84px;
     }
 
-    .sales-total-group {
-      flex: 0.85 1 92px;
-      min-width: 86px;
+    .sales-row-total-group {
+      flex: 0.9 1 96px;
+      min-width: 88px;
+    }
+
+    .sales-row-actions {
+      display: flex;
+      align-items: center;
+      height: 38px;
+    }
+
+    .btn-remove-item-row {
+      width: 34px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .form-group {
@@ -654,6 +694,54 @@
       min-width: 0;
     }
 
+    .sales-footer-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sales-total-and-plus {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .invoice-grand-total-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #99f6e4;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .btn-add-invoice-line {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .btn-add-invoice-line:hover {
+      background: var(--secondary-hover);
+    }
+
     .form-actions-full {
       margin-top: 14px;
       display: flex;
@@ -661,7 +749,8 @@
       flex-wrap: wrap;
     }
 
-    .form-actions-full .btn-primary {
+    .form-actions-full .btn-primary,
+    .sales-footer-bar .btn-primary {
       width: auto;
       min-width: 150px;
     }
@@ -874,7 +963,7 @@
         font-size: 0.82rem;
       }
       .record-tab-btn {
-        flex: 1 1 46%;
+        flex: 1 1 30%;
         text-align: center;
         font-size: 0.79rem;
         padding: 7px 8px;
@@ -882,14 +971,15 @@
       .card {
         padding: 14px 12px;
       }
-      .sales-customer-group {
+      .sales-customer-group,
+      .sales-date-group {
         flex: 1 1 100%;
         min-width: 100%;
       }
       .sales-code-group,
       .sales-qty-group {
-        flex: 0 0 62px;
-        width: 62px;
+        flex: 0 0 64px;
+        width: 64px;
       }
       .sales-duration-group {
         flex: 1 1 118px;
@@ -899,16 +989,13 @@
         flex: 1 1 125px;
         min-width: 115px;
       }
-      .sales-date-group {
-        flex: 1 1 122px;
-        min-width: 115px;
-      }
       .sales-price-group,
-      .sales-total-group {
+      .sales-row-total-group {
         flex: 1 1 84px;
         min-width: 78px;
       }
-      .form-actions-full .btn-primary {
+      .form-actions-full .btn-primary,
+      .sales-footer-bar .btn-primary {
         width: 100%;
       }
     }
@@ -994,7 +1081,8 @@
             </h2>
             <form id="sales-form">
               <input type="hidden" id="sales-edit-id" />
-              <div class="sales-form-grid">
+
+              <div class="sales-header-grid">
                 <div class="form-group sales-customer-group">
                   <label for="sales-customer">اسم العميل</label>
                   <div class="select-with-actions">
@@ -1005,55 +1093,27 @@
                   </div>
                 </div>
 
-                <div class="form-group sales-code-group">
-                  <label for="sales-code">الرمز</label>
-                  <input type="text" id="sales-code" class="form-control sales-compact-input draft-field" maxlength="4" placeholder="" />
-                </div>
-
-                <div class="form-group sales-qty-group">
-                  <label for="sales-qty">العدد</label>
-                  <input type="text" inputmode="decimal" id="sales-qty" class="form-control sales-compact-input no-spinners calc-sales draft-field" maxlength="4" placeholder="" required />
-                </div>
-
-                <div class="form-group sales-duration-group">
-                  <label for="sales-duration">المدة</label>
-                  <div class="select-with-actions">
-                    <select id="sales-duration" class="form-control sales-compact-input draft-field">
-                      <option value="">المدة</option>
-                    </select>
-                    <button type="button" class="icon-btn add" data-entity="durations" data-action="add" title="إضافة مدة">+</button>
-                  </div>
-                </div>
-
-                <div class="form-group sales-simtype-group">
-                  <label for="sales-sim-type">نوع الشريحة</label>
-                  <div class="select-with-actions">
-                    <select id="sales-sim-type" class="form-control draft-field">
-                      <option value="">-- نوع الشريحة --</option>
-                    </select>
-                    <button type="button" class="icon-btn add" data-entity="simTypes" data-action="add" title="إضافة نوع شريحة">+</button>
-                  </div>
-                </div>
-
                 <div class="form-group sales-date-group">
                   <label for="sales-date">التاريخ</label>
                   <input type="date" id="sales-date" class="form-control sales-compact-input draft-field" required />
                 </div>
-
-                <div class="form-group sales-price-group">
-                  <label for="sales-price">السعر</label>
-                  <input type="number" id="sales-price" class="form-control sales-compact-input calc-sales draft-field" min="0" step="any" placeholder="0.00" required />
-                </div>
-
-                <div class="form-group sales-total-group">
-                  <label for="sales-total">الإجمالي</label>
-                  <input type="text" id="sales-total" class="form-control sales-compact-input" readonly value="0.00" />
-                </div>
               </div>
 
-              <div class="form-actions-full">
-                <button type="submit" id="sales-submit-btn" class="btn btn-primary">حفظ الفاتورة</button>
-                <button type="button" id="sales-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
+              <div id="sales-items-container" class="sales-items-stack"></div>
+
+              <div class="sales-footer-bar">
+                <div class="sales-total-and-plus">
+                  <div class="invoice-grand-total-box">
+                    <span>الإجمالي:</span>
+                    <span id="sales-grand-total">0.00</span>
+                  </div>
+                  <button type="button" id="btn-add-sales-row" class="btn-add-invoice-line" title="إضافة سطر بند آخر">+</button>
+                </div>
+
+                <div class="form-actions-full" style="margin-top:0;">
+                  <button type="submit" id="sales-submit-btn" class="btn btn-primary">حفظ الفاتورة</button>
+                  <button type="button" id="sales-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
+                </div>
               </div>
             </form>
           </div>
@@ -1162,7 +1222,6 @@
             <div class="records-tabs-bar" role="tablist">
               <button type="button" id="rec-tab-paid-list" class="record-tab-btn active">سجل الدفعات المسددة</button>
               <button type="button" id="rec-tab-current-debt" class="record-tab-btn">إجمالي المديونية</button>
-              <button type="button" id="rec-tab-total-paid" class="record-tab-btn">إجمالي السداد</button>
               <button type="button" id="rec-tab-prev-debt" class="record-tab-btn">مديونية سابقة</button>
             </div>
 
@@ -1215,30 +1274,7 @@
               </table>
             </div>
 
-            <!-- 3. إجمالي السداد -->
-            <div id="rec-view-total-paid" class="table-responsive hidden">
-              <table>
-                <thead>
-                  <tr>
-                    <th>العميل</th>
-                    <th>عدد الدفعات</th>
-                    <th>إجمالي السداد</th>
-                  </tr>
-                </thead>
-                <tbody id="total-paid-tbody">
-                  <tr><td colspan="3" class="empty-row">لا توجد بيانات</td></tr>
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td>الإجمالي</td>
-                    <td id="tpaid-foot-count">0</td>
-                    <td id="tpaid-foot-amount">0.00</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-
-            <!-- 4. مديونية سابقة -->
+            <!-- 3. مديونية سابقة -->
             <div id="rec-view-prev-debt" class="table-responsive hidden">
               <table>
                 <thead>
@@ -1345,7 +1381,6 @@
           <button id="subtab-individuals" class="sub-tab-btn" type="button">أفراد</button>
           <button id="subtab-employees" class="sub-tab-btn" type="button">موظفين</button>
           <button id="subtab-rents" class="sub-tab-btn" type="button">إيجارات</button>
-          <button id="subtab-goods" class="sub-tab-btn" type="button">بضاعة المحل</button>
           <button id="subtab-other" class="sub-tab-btn" type="button">مصروفات أخرى</button>
         </div>
 
@@ -1675,87 +1710,7 @@
           </div>
         </div>
 
-        <!-- 5. بضاعة المحل -->
-        <div id="panel-goods" class="hidden">
-          <div class="card">
-            <h2 class="card-title"><span id="goods-form-title">إضافة بضاعة المحل</span></h2>
-            <form id="goods-form">
-              <input type="hidden" id="goods-edit-id" />
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="goods-name">اسم البند</label>
-                  <input type="text" id="goods-name" class="form-control draft-field" placeholder="أدخل اسم البند" required />
-                </div>
-                <div class="form-group">
-                  <label for="goods-qty">العدد</label>
-                  <input type="number" id="goods-qty" class="form-control calc-goods draft-field" min="0.01" step="any" placeholder="0" required />
-                </div>
-                <div class="form-group">
-                  <label for="goods-price">السعر</label>
-                  <input type="number" id="goods-price" class="form-control calc-goods draft-field" min="0" step="any" placeholder="0.00" required />
-                </div>
-                <div class="form-group">
-                  <label for="goods-date">التاريخ</label>
-                  <input type="date" id="goods-date" class="form-control draft-field" required />
-                </div>
-                <div class="form-group">
-                  <label for="goods-total">الإجمالي</label>
-                  <input type="text" id="goods-total" class="form-control" readonly value="0.00" />
-                </div>
-              </div>
-              <div class="form-actions-full">
-                <button type="submit" id="goods-submit-btn" class="btn btn-primary">حفظ</button>
-                <button type="button" id="goods-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h2 class="card-title">فلتر بضاعة المحل</h2>
-            <div class="filter-grid">
-              <div class="form-group">
-                <label for="goods-filter-name">اسم البند</label>
-                <input type="text" id="goods-filter-name" class="form-control" placeholder="بحث باسم البند..." />
-              </div>
-              <div class="form-group">
-                <label for="goods-filter-month">الشهر</label>
-                <input type="month" id="goods-filter-month" class="form-control" />
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h2 class="card-title">سجل بضاعة المحل</h2>
-            <div class="table-responsive">
-              <table>
-                <thead>
-                  <tr>
-                    <th>اسم البند</th>
-                    <th>التاريخ</th>
-                    <th>العدد</th>
-                    <th>السعر</th>
-                    <th>الإجمالي</th>
-                    <th>إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="goods-tbody">
-                  <tr><td colspan="6" class="empty-row">جاري التحميل...</td></tr>
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td colspan="2">الإجمالي</td>
-                    <td id="goods-foot-qty">0</td>
-                    <td id="goods-foot-price">0.00</td>
-                    <td id="goods-foot-total">0.00</td>
-                    <td></td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. مصروفات أخرى (آخر تاب) -->
+        <!-- 5. مصروفات أخرى (آخر تاب) -->
         <div id="panel-other" class="hidden">
           <div class="card">
             <h2 class="card-title"><span id="other-form-title">إضافة مصروف آخر</span></h2>
@@ -1877,8 +1832,8 @@
       "indexelkalioby@gmail.com"
     ];
 
-    const NAV_STORAGE_KEY = "rev_exp_last_nav_v4";
-    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v4";
+    const NAV_STORAGE_KEY = "rev_exp_last_nav_v5";
+    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v5";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1901,12 +1856,11 @@
       individualsExpenses: [],
       employeesExpenses: [],
       rentsExpenses: [],
-      goodsExpenses: [],
       otherExpenses: []
     };
 
     let unsubscribers = [];
-    let modalContext = { entity: null, action: null, targetId: null };
+    let modalContext = { entity: null, action: null, targetId: null, rowEl: null };
     let isRestoringDrafts = false;
 
     function getTodayDateString() {
@@ -1956,6 +1910,35 @@
       }, 3200);
     }
 
+    function sortCustomersAlpha(list) {
+      return [...list].sort((a, b) =>
+        String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
+      );
+    }
+
+    function sortDurationsSequential(list) {
+      return [...list].sort((a, b) => {
+        const na = parseFloat(String(a.name ?? "").trim());
+        const nb = parseFloat(String(b.name ?? "").trim());
+        if (!Number.isNaN(na) && !Number.isNaN(nb)) {
+          return na - nb;
+        }
+        return String(a.name ?? "").localeCompare(String(b.name ?? ""), "ar", { numeric: true });
+      });
+    }
+
+    function findDefaultDurationId() {
+      const match60 = state.durations.find((d) => String(d.name ?? "").trim() === "60");
+      return match60 ? match60.id : "";
+    }
+
+    function findDefaultSimTypeId() {
+      const matchMobily = state.simTypes.find(
+        (s) => String(s.name ?? "").trim().toUpperCase() === "MOBILY"
+      );
+      return matchMobily ? matchMobily.id : "";
+    }
+
     function setDefaultDatesAndMonths() {
       const today = getTodayDateString();
       const currentMonth = getCurrentMonthString();
@@ -1968,7 +1951,6 @@
         "individuals-date",
         "employees-date",
         "rents-date",
-        "goods-date",
         "other-date"
       ].forEach((id) => {
         const el = document.getElementById(id);
@@ -1984,7 +1966,6 @@
         "individuals-filter-month",
         "employees-filter-month",
         "rents-filter-month",
-        "goods-filter-month",
         "other-filter-month"
       ].forEach((id) => {
         const el = document.getElementById(id);
@@ -2017,12 +1998,7 @@
     // حفظ واستعادة المسودات أثناء الكتابة
     const draftFieldIds = [
       "sales-customer",
-      "sales-code",
-      "sales-qty",
-      "sales-duration",
-      "sales-sim-type",
       "sales-date",
-      "sales-price",
       "payments-customer",
       "payments-amount",
       "payments-date",
@@ -2045,14 +2021,24 @@
       "rents-amount",
       "rents-date",
       "rents-notes",
-      "goods-name",
-      "goods-qty",
-      "goods-price",
-      "goods-date",
       "other-name",
       "other-amount",
       "other-date"
     ];
+
+    function collectSalesRowsDraft() {
+      const rows = [];
+      document.querySelectorAll("#sales-items-container .sales-item-row").forEach((row) => {
+        rows.push({
+          code: row.querySelector(".item-code")?.value || "",
+          qty: row.querySelector(".item-qty")?.value || "",
+          durationId: row.querySelector(".item-duration")?.value || "",
+          simTypeId: row.querySelector(".item-simtype")?.value || "",
+          price: row.querySelector(".item-price")?.value || ""
+        });
+      });
+      return rows;
+    }
 
     function saveDrafts() {
       if (isRestoringDrafts) return;
@@ -2062,6 +2048,7 @@
           const el = document.getElementById(id);
           if (el) drafts[id] = el.value;
         });
+        drafts.__salesRows = collectSalesRowsDraft();
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(drafts));
       } catch (_) {}
     }
@@ -2076,11 +2063,22 @@
             el.value = drafts[id];
           }
         });
+
+        const container = document.getElementById("sales-items-container");
+        if (Array.isArray(drafts.__salesRows) && drafts.__salesRows.length > 0) {
+          container.innerHTML = "";
+          drafts.__salesRows.forEach((r) => addSalesItemRow(r, true));
+        } else if (container.children.length === 0) {
+          addSalesItemRow({}, true);
+        } else {
+          document.querySelectorAll("#sales-items-container .sales-item-row").forEach((row) => {
+            refreshRowSelects(row);
+          });
+        }
       } catch (_) {}
       isRestoringDrafts = false;
-      updateSalesTotal();
+      recalculateSalesInvoiceTotal();
       updateIdTotal();
-      updateGoodsTotal();
     }
 
     function clearFormDrafts(ids) {
@@ -2163,6 +2161,9 @@
 
       setDefaultDatesAndMonths();
       restoreSavedNavigation();
+      if (document.getElementById("sales-items-container").children.length === 0) {
+        addSalesItemRow({}, true);
+      }
       restoreDrafts();
       startRealtimeListeners();
     });
@@ -2188,8 +2189,7 @@
       return str.includes("T") ? str.split("T")[0] : str.slice(0, 10);
     }
 
-    // قراءة مباشرة من Firestore بدون orderBy حتى لا تُستبعد المستندات التي لا تحتوي على createdAt
-    function subscribeCollection(colName, onData, labelCandidates) {
+    function subscribeCollection(colName, onData, labelCandidates, sorterFn = null) {
       const ref = collection(db, colName);
       const unsub = onSnapshot(
         ref,
@@ -2199,7 +2199,11 @@
             const resolvedName = labelCandidates ? extractLabelFromDoc(data, labelCandidates) : (data.name || "");
             return { id: d.id, ...data, name: resolvedName };
           });
-          rows.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+          if (sorterFn) {
+            rows.sort(sorterFn);
+          } else {
+            rows.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+          }
           onData(rows);
           recomputeAll();
         },
@@ -2212,41 +2216,75 @@
     }
 
     function startRealtimeListeners() {
-      subscribeCollection("customers", (rows) => {
-        state.customers = rows;
-        populateCustomerSelects();
-        restoreDrafts();
-      }, ["name", "customerName", "title"]);
+      subscribeCollection(
+        "customers",
+        (rows) => {
+          state.customers = rows;
+          populateCustomerSelects();
+          restoreDrafts();
+        },
+        ["name", "customerName", "title"],
+        (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
+      );
 
-      subscribeCollection("durations", (rows) => {
-        state.durations = rows;
-        populateSingleSelect("sales-duration", rows, "المدة");
-        restoreDrafts();
-      }, ["name", "duration", "value", "label"]);
+      subscribeCollection(
+        "durations",
+        (rows) => {
+          state.durations = rows;
+          refreshAllSalesRowSelects();
+          restoreDrafts();
+        },
+        ["name", "duration", "value", "label"],
+        (a, b) => {
+          const na = parseFloat(String(a.name ?? "").trim());
+          const nb = parseFloat(String(b.name ?? "").trim());
+          if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+          return String(a.name ?? "").localeCompare(String(b.name ?? ""), "ar", { numeric: true });
+        }
+      );
 
-      subscribeCollection("simTypes", (rows) => {
-        state.simTypes = rows;
-        populateSingleSelect("sales-sim-type", rows, "-- نوع الشريحة --");
-        restoreDrafts();
-      }, ["name", "type", "simType", "title"]);
+      subscribeCollection(
+        "simTypes",
+        (rows) => {
+          state.simTypes = rows;
+          refreshAllSalesRowSelects();
+          restoreDrafts();
+        },
+        ["name", "type", "simType", "title"]
+      );
 
-      subscribeCollection("individuals_list", (rows) => {
-        state.individuals_list = rows;
-        populateEntitySelect("individuals-name", "individuals-filter-name", rows, "-- اختر الاسم --");
-        restoreDrafts();
-      });
+      subscribeCollection(
+        "individuals_list",
+        (rows) => {
+          state.individuals_list = rows;
+          populateEntitySelect("individuals-name", "individuals-filter-name", rows, "-- اختر الاسم --");
+          restoreDrafts();
+        },
+        null,
+        (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
+      );
 
-      subscribeCollection("employees_list", (rows) => {
-        state.employees_list = rows;
-        populateEntitySelect("employees-name", "employees-filter-name", rows, "-- اختر الموظف --");
-        restoreDrafts();
-      });
+      subscribeCollection(
+        "employees_list",
+        (rows) => {
+          state.employees_list = rows;
+          populateEntitySelect("employees-name", "employees-filter-name", rows, "-- اختر الموظف --");
+          restoreDrafts();
+        },
+        null,
+        (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
+      );
 
-      subscribeCollection("rents_list", (rows) => {
-        state.rents_list = rows;
-        populateEntitySelect("rents-name", "rents-filter-name", rows, "اختر");
-        restoreDrafts();
-      });
+      subscribeCollection(
+        "rents_list",
+        (rows) => {
+          state.rents_list = rows;
+          populateEntitySelect("rents-name", "rents-filter-name", rows, "اختر");
+          restoreDrafts();
+        },
+        null,
+        (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
+      );
 
       subscribeCollection("sarfRecords", (rows) => {
         state.sales = rows.map((r) => {
@@ -2261,7 +2299,7 @@
             qty: resolvedQty,
             price: resolvedPrice,
             date: resolvedDate,
-            total: resolvedQty * resolvedPrice
+            total: r.total !== undefined ? (Number(r.total) || 0) : (resolvedQty * resolvedPrice)
           };
         });
       });
@@ -2298,17 +2336,14 @@
         state.rentsExpenses = rows;
       });
 
-      subscribeCollection("goods_expenses", (rows) => {
-        state.goodsExpenses = rows;
-      });
-
       subscribeCollection("other_expenses", (rows) => {
         state.otherExpenses = rows;
       });
     }
 
-    // تعبئة القوائم المنسدلة
+    // تعبئة القوائم المنسدلة (العملاء مرتبون أبجدياً في كل مكان)
     function populateCustomerSelects() {
+      const sortedCust = sortCustomersAlpha(state.customers);
       const formSel = document.getElementById("sales-customer");
       const paySel = document.getElementById("payments-customer");
       const compSel = document.getElementById("comp-customer");
@@ -2331,7 +2366,7 @@
         sel.innerHTML = `<option value="">الكل</option>`;
       });
 
-      state.customers.forEach((c) => {
+      sortedCust.forEach((c) => {
         if (!c.name) return;
         [formSel, paySel, compSel, filterSalesSel, filterPaySel, filterCompSel].forEach((sel) => {
           const opt = document.createElement("option");
@@ -2349,22 +2384,8 @@
       if (prevFilterCompVal) filterCompSel.value = prevFilterCompVal;
     }
 
-    function populateSingleSelect(selectId, rows, placeholderText) {
-      const sel = document.getElementById(selectId);
-      if (!sel) return;
-      const prevVal = sel.value;
-      sel.innerHTML = `<option value="">${placeholderText}</option>`;
-      rows.forEach((item) => {
-        if (!item.name) return;
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.textContent = item.name;
-        sel.appendChild(opt);
-      });
-      if (prevVal) sel.value = prevVal;
-    }
-
     function populateEntitySelect(formSelectId, filterSelectId, rows, placeholderText) {
+      const sortedRows = sortCustomersAlpha(rows);
       const formSel = document.getElementById(formSelectId);
       const filterSel = document.getElementById(filterSelectId);
       const prevFormVal = formSel.value;
@@ -2373,7 +2394,7 @@
       formSel.innerHTML = `<option value="">${placeholderText}</option>`;
       filterSel.innerHTML = `<option value="">الكل</option>`;
 
-      rows.forEach((item) => {
+      sortedRows.forEach((item) => {
         if (!item.name) return;
         const opt1 = document.createElement("option");
         opt1.value = item.id;
@@ -2388,6 +2409,181 @@
 
       if (prevFormVal) formSel.value = prevFormVal;
       if (prevFilterVal) filterSel.value = prevFilterVal;
+    }
+
+    function refreshRowSelects(rowEl, preferredDurId = undefined, preferredSimId = undefined) {
+      const durSel = rowEl.querySelector(".item-duration");
+      const simSel = rowEl.querySelector(".item-simtype");
+      if (!durSel || !simSel) return;
+
+      const sortedDurs = sortDurationsSequential(state.durations);
+      const defaultDurId = findDefaultDurationId();
+      const defaultSimId = findDefaultSimTypeId();
+
+      const currentDur = preferredDurId !== undefined
+        ? preferredDurId
+        : (durSel.dataset.userSelected === "true" ? durSel.value : (durSel.value || defaultDurId));
+
+      const currentSim = preferredSimId !== undefined
+        ? preferredSimId
+        : (simSel.dataset.userSelected === "true" ? simSel.value : (simSel.value || defaultSimId));
+
+      durSel.innerHTML = `<option value="">المدة</option>`;
+      sortedDurs.forEach((d) => {
+        if (!d.name) return;
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.name;
+        durSel.appendChild(opt);
+      });
+
+      if (currentDur && sortedDurs.some((d) => d.id === currentDur)) {
+        durSel.value = currentDur;
+      } else if (defaultDurId) {
+        durSel.value = defaultDurId;
+      }
+
+      simSel.innerHTML = `<option value="">-- نوع الشريحة --</option>`;
+      state.simTypes.forEach((s) => {
+        if (!s.name) return;
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = s.name;
+        simSel.appendChild(opt);
+      });
+
+      if (currentSim && state.simTypes.some((s) => s.id === currentSim)) {
+        simSel.value = currentSim;
+      } else if (defaultSimId) {
+        simSel.value = defaultSimId;
+      }
+    }
+
+    function refreshAllSalesRowSelects() {
+      document.querySelectorAll("#sales-items-container .sales-item-row").forEach((row) => {
+        refreshRowSelects(row);
+      });
+    }
+
+    function addSalesItemRow(initial = {}, skipDraftSave = false) {
+      const container = document.getElementById("sales-items-container");
+      const row = document.createElement("div");
+      row.className = "sales-item-row";
+
+      const isFirst = container.children.length === 0;
+      const defDur = initial.durationId !== undefined ? initial.durationId : findDefaultDurationId();
+      const defSim = initial.simTypeId !== undefined ? initial.simTypeId : findDefaultSimTypeId();
+
+      row.innerHTML = `
+        <div class="form-group sales-code-group">
+          <label>الرمز</label>
+          <input type="text" class="form-control sales-compact-input item-code" maxlength="4" value="${escapeHtml(initial.code || "")}" />
+        </div>
+
+        <div class="form-group sales-qty-group">
+          <label>العدد</label>
+          <input type="text" inputmode="decimal" class="form-control sales-compact-input no-spinners item-qty" maxlength="4" value="${escapeHtml(initial.qty || "")}" required />
+        </div>
+
+        <div class="form-group sales-duration-group">
+          <label>المدة</label>
+          <div class="select-with-actions">
+            <select class="form-control sales-compact-input item-duration"></select>
+            <button type="button" class="icon-btn add row-add-dur" title="إضافة مدة">+</button>
+          </div>
+        </div>
+
+        <div class="form-group sales-simtype-group">
+          <label>نوع الشريحة</label>
+          <div class="select-with-actions">
+            <select class="form-control item-simtype"></select>
+            <button type="button" class="icon-btn add row-add-sim" title="إضافة نوع شريحة">+</button>
+          </div>
+        </div>
+
+        <div class="form-group sales-price-group">
+          <label>السعر</label>
+          <input type="number" class="form-control sales-compact-input item-price" min="0" step="any" placeholder="0.00" value="${escapeHtml(initial.price || "")}" required />
+        </div>
+
+        <div class="form-group sales-row-total-group">
+          <label>إجمالي البند</label>
+          <input type="text" class="form-control sales-compact-input item-row-total" readonly value="0.00" />
+        </div>
+
+        <div class="sales-row-actions">
+          ${isFirst
+            ? `<button type="button" class="btn-remove-item-row hidden" title="حذف السطر">×</button>`
+            : `<button type="button" class="btn-remove-item-row" title="حذف السطر">×</button>`
+          }
+        </div>
+      `;
+
+      refreshRowSelects(row, defDur, defSim);
+
+      const qtyInput = row.querySelector(".item-qty");
+      const priceInput = row.querySelector(".item-price");
+      const codeInput = row.querySelector(".item-code");
+      const durSel = row.querySelector(".item-duration");
+      const simSel = row.querySelector(".item-simtype");
+
+      qtyInput.addEventListener("input", () => {
+        qtyInput.value = qtyInput.value.replace(/[^0-9.]/g, "");
+        recalculateSalesInvoiceTotal();
+        saveDrafts();
+      });
+
+      priceInput.addEventListener("input", () => {
+        recalculateSalesInvoiceTotal();
+        saveDrafts();
+      });
+
+      codeInput.addEventListener("input", saveDrafts);
+
+      durSel.addEventListener("change", () => {
+        durSel.dataset.userSelected = "true";
+        saveDrafts();
+      });
+
+      simSel.addEventListener("change", () => {
+        simSel.dataset.userSelected = "true";
+        saveDrafts();
+      });
+
+      row.querySelector(".row-add-dur").addEventListener("click", () => {
+        openEntityModal("durations", "add", null, row);
+      });
+
+      row.querySelector(".row-add-sim").addEventListener("click", () => {
+        openEntityModal("simTypes", "add", null, row);
+      });
+
+      const removeBtn = row.querySelector(".btn-remove-item-row");
+      if (removeBtn) {
+        removeBtn.addEventListener("click", () => {
+          row.remove();
+          recalculateSalesInvoiceTotal();
+          saveDrafts();
+        });
+      }
+
+      container.appendChild(row);
+      recalculateSalesInvoiceTotal();
+      if (!skipDraftSave) saveDrafts();
+    }
+
+    function recalculateSalesInvoiceTotal() {
+      let grandTotal = 0;
+      document.querySelectorAll("#sales-items-container .sales-item-row").forEach((row) => {
+        const q = Number(row.querySelector(".item-qty")?.value) || 0;
+        const p = Number(row.querySelector(".item-price")?.value) || 0;
+        const lineTotal = q * p;
+        const rowTotalEl = row.querySelector(".item-row-total");
+        if (rowTotalEl) rowTotalEl.value = formatNumber(lineTotal);
+        grandTotal += lineTotal;
+      });
+      document.getElementById("sales-grand-total").textContent = formatNumber(grandTotal);
+      return grandTotal;
     }
 
     function getNameById(list, id, explicitName = "", fallback = "-") {
@@ -2431,23 +2627,28 @@
       rents_list: { label: "بند إيجار", inputLabel: "بند الإيجار", selectId: "rents-name", maxLen: 100 }
     };
 
+    function openEntityModal(entity, action, targetId = null, rowEl = null) {
+      const cfg = entityConfig[entity];
+      modalContext = { entity, action, targetId, rowEl };
+      entityModalTitle.textContent = action === "add" ? `إضافة ${cfg.label}` : `تعديل ${cfg.label}`;
+      entityModalLabel.textContent = cfg.inputLabel;
+      entityModalInput.maxLength = cfg.maxLen || 100;
+      entityModalInput.value = "";
+      entityModal.classList.remove("hidden");
+      entityModalInput.focus();
+    }
+
     document.querySelectorAll(".icon-btn[data-entity]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const entity = btn.dataset.entity;
         const action = btn.dataset.action;
         const cfg = entityConfig[entity];
         const selectEl = document.getElementById(cfg.selectId);
-        const selectedId = selectEl.value;
+        const selectedId = selectEl ? selectEl.value : "";
         const list = state[entity] || [];
 
         if (action === "add") {
-          modalContext = { entity, action: "add", targetId: null };
-          entityModalTitle.textContent = `إضافة ${cfg.label}`;
-          entityModalLabel.textContent = cfg.inputLabel;
-          entityModalInput.maxLength = cfg.maxLen || 100;
-          entityModalInput.value = "";
-          entityModal.classList.remove("hidden");
-          entityModalInput.focus();
+          openEntityModal(entity, "add", null, null);
         } else if (action === "edit") {
           if (!selectedId) {
             showToast(`اختر ${cfg.label} أولاً لتعديله`, true);
@@ -2455,13 +2656,8 @@
           }
           const item = list.find((x) => x.id === selectedId);
           if (!item) return;
-          modalContext = { entity, action: "edit", targetId: selectedId };
-          entityModalTitle.textContent = `تعديل ${cfg.label}`;
-          entityModalLabel.textContent = cfg.inputLabel;
-          entityModalInput.maxLength = cfg.maxLen || 100;
+          openEntityModal(entity, "edit", selectedId, null);
           entityModalInput.value = item.name;
-          entityModal.classList.remove("hidden");
-          entityModalInput.focus();
         } else if (action === "delete") {
           if (!selectedId) {
             showToast(`اختر ${cfg.label} أولاً لحذفه`, true);
@@ -2490,21 +2686,33 @@
         showToast("يرجى إدخال القيمة المطلوبة", true);
         return;
       }
-      const { entity, action, targetId } = modalContext;
+      const { entity, action, targetId, rowEl } = modalContext;
       try {
         if (action === "add") {
           const docRef = await addDoc(collection(db, entity), {
             name,
             createdAt: Date.now()
           });
-          const cfg = entityConfig[entity];
           setTimeout(() => {
-            const sel = document.getElementById(cfg.selectId);
-            if (sel) {
-              sel.value = docRef.id;
-              saveDrafts();
+            if (rowEl && entity === "durations") {
+              const dSel = rowEl.querySelector(".item-duration");
+              if (dSel) {
+                dSel.dataset.userSelected = "true";
+                dSel.value = docRef.id;
+              }
+            } else if (rowEl && entity === "simTypes") {
+              const sSel = rowEl.querySelector(".item-simtype");
+              if (sSel) {
+                sSel.dataset.userSelected = "true";
+                sSel.value = docRef.id;
+              }
+            } else {
+              const cfg = entityConfig[entity];
+              const sel = document.getElementById(cfg.selectId);
+              if (sel) sel.value = docRef.id;
             }
-          }, 180);
+            saveDrafts();
+          }, 200);
           showToast("تمت الإضافة بنجاح");
         } else if (action === "edit" && targetId) {
           await updateDoc(doc(db, entity, targetId), { name });
@@ -2533,14 +2741,12 @@
       { btn: "subtab-individuals", panel: "panel-individuals" },
       { btn: "subtab-employees", panel: "panel-employees" },
       { btn: "subtab-rents", panel: "panel-rents" },
-      { btn: "subtab-goods", panel: "panel-goods" },
       { btn: "subtab-other", panel: "panel-other" }
     ];
 
     const recordSubTabs = [
       { btn: "rec-tab-paid-list", view: "rec-view-paid-list" },
       { btn: "rec-tab-current-debt", view: "rec-view-current-debt" },
-      { btn: "rec-tab-total-paid", view: "rec-view-total-paid" },
       { btn: "rec-tab-prev-debt", view: "rec-view-prev-debt" }
     ];
 
@@ -2610,7 +2816,7 @@
       document.getElementById(btn).addEventListener("click", () => activateRecordSubTab(btn));
     });
 
-    // حسابات الإجمالي التلقائية
+    // حسابات الإجمالي التلقائية لفواتير الهوية
     function bindMultiplication(inputClass, qtyId, priceId, totalId) {
       const updateTotal = () => {
         const q = Number(document.getElementById(qtyId).value) || 0;
@@ -2623,74 +2829,126 @@
       return updateTotal;
     }
 
-    const updateSalesTotal = bindMultiplication("calc-sales", "sales-qty", "sales-price", "sales-total");
     const updateIdTotal = bindMultiplication("calc-id", "id-qty", "id-price", "id-total");
-    const updateGoodsTotal = bindMultiplication("calc-goods", "goods-qty", "goods-price", "goods-total");
 
-    ["sales-qty", "comp-qty"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("input", () => {
-          el.value = el.value.replace(/[^0-9.]/g, "");
-        });
-      }
+    const compQtyEl = document.getElementById("comp-qty");
+    if (compQtyEl) {
+      compQtyEl.addEventListener("input", () => {
+        compQtyEl.value = compQtyEl.value.replace(/[^0-9.]/g, "");
+      });
+    }
+
+    // ================= عمليات المبيعات (متعددة البنود) =================
+    document.getElementById("btn-add-sales-row").addEventListener("click", () => {
+      addSalesItemRow({
+        durationId: findDefaultDurationId(),
+        simTypeId: findDefaultSimTypeId()
+      });
     });
 
-    // ================= عمليات المبيعات =================
     const salesForm = document.getElementById("sales-form");
     salesForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("sales-edit-id").value;
       const customerId = document.getElementById("sales-customer").value;
       const customerName = getNameById(state.customers, customerId, "", "");
-      const code = document.getElementById("sales-code").value.trim().slice(0, 4);
-      const qty = Number(document.getElementById("sales-qty").value) || 0;
-      const durationId = document.getElementById("sales-duration").value;
-      const durationName = getNameById(state.durations, durationId, "", "");
-      const simTypeId = document.getElementById("sales-sim-type").value;
-      const simTypeName = getNameById(state.simTypes, simTypeId, "", "");
       const date = document.getElementById("sales-date").value;
-      const price = Number(document.getElementById("sales-price").value) || 0;
-      const total = qty * price;
 
-      if (!customerId || !date || qty <= 0) {
-        showToast("يرجى استكمال بيانات الفاتورة بشكل صحيح", true);
+      if (!customerId || !date) {
+        showToast("يرجى اختيار العميل والتاريخ", true);
         return;
       }
 
-      const payload = {
-        customerId,
-        customerName,
-        code,
-        qty,
-        codes: [{ code, qty }],
-        durationId,
-        durationName,
-        simTypeId,
-        simTypeName,
-        date,
-        dateTime: `${date}T00:00`,
-        price,
-        total
-      };
+      const rowElements = Array.from(document.querySelectorAll("#sales-items-container .sales-item-row"));
+      const parsedItems = [];
+
+      for (const row of rowElements) {
+        const code = (row.querySelector(".item-code")?.value || "").trim().slice(0, 4);
+        const qty = Number(row.querySelector(".item-qty")?.value) || 0;
+        const durationId = row.querySelector(".item-duration")?.value || "";
+        const durationName = getNameById(state.durations, durationId, "", "");
+        const simTypeId = row.querySelector(".item-simtype")?.value || "";
+        const simTypeName = getNameById(state.simTypes, simTypeId, "", "");
+        const price = Number(row.querySelector(".item-price")?.value) || 0;
+        const total = qty * price;
+
+        if (qty <= 0) {
+          showToast("يرجى إدخال عدد صحيح لكل بند", true);
+          return;
+        }
+
+        parsedItems.push({
+          code,
+          qty,
+          durationId,
+          durationName,
+          simTypeId,
+          simTypeName,
+          price,
+          total
+        });
+      }
+
+      if (!parsedItems.length) {
+        showToast("يرجى إضافة بند واحد على الأقل", true);
+        return;
+      }
 
       try {
         if (editId) {
-          await updateDoc(doc(db, "sarfRecords", editId), payload);
+          const primary = parsedItems[0];
+          const combinedTotal = parsedItems.reduce((s, x) => s + x.total, 0);
+          const combinedQty = parsedItems.reduce((s, x) => s + x.qty, 0);
+          await updateDoc(doc(db, "sarfRecords", editId), {
+            customerId,
+            customerName,
+            code: primary.code,
+            qty: combinedQty,
+            codes: parsedItems.map((x) => ({
+              code: x.code,
+              qty: x.qty,
+              durationId: x.durationId,
+              durationName: x.durationName,
+              simTypeId: x.simTypeId,
+              simTypeName: x.simTypeName,
+              price: x.price,
+              total: x.total
+            })),
+            durationId: primary.durationId,
+            durationName: primary.durationName,
+            simTypeId: primary.simTypeId,
+            simTypeName: primary.simTypeName,
+            date,
+            dateTime: `${date}T00:00`,
+            price: parsedItems.length === 1 ? primary.price : (combinedQty ? combinedTotal / combinedQty : 0),
+            total: combinedTotal
+          });
           showToast("تم تعديل فاتورة المبيعات");
         } else {
-          await addDoc(collection(db, "sarfRecords"), { ...payload, createdAt: Date.now() });
-          showToast("تم حفظ فاتورة المبيعات");
+          const baseTime = Date.now();
+          for (let i = 0; i < parsedItems.length; i++) {
+            const item = parsedItems[i];
+            await addDoc(collection(db, "sarfRecords"), {
+              customerId,
+              customerName,
+              code: item.code,
+              qty: item.qty,
+              codes: [{ code: item.code, qty: item.qty }],
+              durationId: item.durationId,
+              durationName: item.durationName,
+              simTypeId: item.simTypeId,
+              simTypeName: item.simTypeName,
+              date,
+              dateTime: `${date}T00:00`,
+              price: item.price,
+              total: item.total,
+              createdAt: baseTime + i
+            });
+          }
+          showToast(parsedItems.length > 1 ? `تم حفظ ${parsedItems.length} بنود في الفاتورة` : "تم حفظ فاتورة المبيعات");
         }
-        clearFormDrafts([
-          "sales-customer",
-          "sales-code",
-          "sales-qty",
-          "sales-duration",
-          "sales-sim-type",
-          "sales-date",
-          "sales-price"
-        ]);
+
+        clearFormDrafts(["sales-customer", "sales-date", "__salesRows"]);
         resetSalesForm();
       } catch (err) {
         showToast("خطأ في حفظ الفاتورة: " + err.message, true);
@@ -2698,10 +2956,15 @@
     });
 
     function resetSalesForm() {
-      salesForm.reset();
       document.getElementById("sales-edit-id").value = "";
+      document.getElementById("sales-customer").value = "";
       document.getElementById("sales-date").value = getTodayDateString();
-      document.getElementById("sales-total").value = "0.00";
+      document.getElementById("sales-items-container").innerHTML = "";
+      addSalesItemRow({
+        durationId: findDefaultDurationId(),
+        simTypeId: findDefaultSimTypeId()
+      }, true);
+      recalculateSalesInvoiceTotal();
       document.getElementById("sales-form-title").textContent = "إضافة فاتورة مبيعات";
       document.getElementById("sales-submit-btn").textContent = "حفظ الفاتورة";
       document.getElementById("sales-cancel-edit").classList.add("hidden");
@@ -2720,26 +2983,37 @@
         if (foundCust) custId = foundCust.id;
       }
       document.getElementById("sales-customer").value = custId;
-      document.getElementById("sales-code").value = item.code || "";
-      document.getElementById("sales-qty").value = item.qty ?? "";
+      document.getElementById("sales-date").value = item.date || "";
 
       let durId = item.durationId || "";
       if (!durId && item.durationName) {
-        const foundDur = state.durations.find((d) => d.name === item.durationName);
+        const foundDur = state.durations.find((d) => String(d.name).trim() === String(item.durationName).trim());
         if (foundDur) durId = foundDur.id;
       }
-      document.getElementById("sales-duration").value = durId;
 
       let simId = item.simTypeId || "";
       if (!simId && item.simTypeName) {
-        const foundSim = state.simTypes.find((s) => s.name === item.simTypeName);
+        const foundSim = state.simTypes.find((s) => String(s.name).trim().toUpperCase() === String(item.simTypeName).trim().toUpperCase());
         if (foundSim) simId = foundSim.id;
       }
-      document.getElementById("sales-sim-type").value = simId;
 
-      document.getElementById("sales-date").value = item.date || "";
-      document.getElementById("sales-price").value = item.price ?? "";
-      updateSalesTotal();
+      const container = document.getElementById("sales-items-container");
+      container.innerHTML = "";
+      addSalesItemRow({
+        code: item.code || "",
+        qty: item.qty ?? "",
+        durationId: durId,
+        simTypeId: simId,
+        price: item.price ?? ""
+      }, true);
+
+      const firstRow = container.querySelector(".sales-item-row");
+      if (firstRow) {
+        if (durId) firstRow.querySelector(".item-duration").dataset.userSelected = "true";
+        if (simId) firstRow.querySelector(".item-simtype").dataset.userSelected = "true";
+      }
+
+      recalculateSalesInvoiceTotal();
       document.getElementById("sales-form-title").textContent = "تعديل فاتورة مبيعات";
       document.getElementById("sales-submit-btn").textContent = "تحديث الفاتورة";
       document.getElementById("sales-cancel-edit").classList.remove("hidden");
@@ -3084,75 +3358,6 @@
       deleteFnName: "deleteRentExpense"
     });
 
-    // ================= عمليات بضاعة المحل =================
-    const goodsForm = document.getElementById("goods-form");
-    goodsForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("goods-edit-id").value;
-      const name = document.getElementById("goods-name").value.trim();
-      const qty = Number(document.getElementById("goods-qty").value) || 0;
-      const price = Number(document.getElementById("goods-price").value) || 0;
-      const date = document.getElementById("goods-date").value;
-      const total = qty * price;
-
-      if (!name || !date || qty <= 0) {
-        showToast("يرجى استكمال اسم البند والعدد والسعر والتاريخ", true);
-        return;
-      }
-
-      const payload = { name, qty, price, total, date };
-      try {
-        if (editId) {
-          await updateDoc(doc(db, "goods_expenses", editId), payload);
-          showToast("تم تعديل بند بضاعة المحل");
-        } else {
-          await addDoc(collection(db, "goods_expenses"), { ...payload, createdAt: Date.now() });
-          showToast("تم حفظ بند بضاعة المحل");
-        }
-        clearFormDrafts(["goods-name", "goods-qty", "goods-price", "goods-date"]);
-        resetGoodsForm();
-      } catch (err) {
-        showToast("خطأ في الحفظ: " + err.message, true);
-      }
-    });
-
-    function resetGoodsForm() {
-      goodsForm.reset();
-      document.getElementById("goods-edit-id").value = "";
-      document.getElementById("goods-date").value = getTodayDateString();
-      document.getElementById("goods-total").value = "0.00";
-      document.getElementById("goods-form-title").textContent = "إضافة بضاعة المحل";
-      document.getElementById("goods-submit-btn").textContent = "حفظ";
-      document.getElementById("goods-cancel-edit").classList.add("hidden");
-    }
-
-    document.getElementById("goods-cancel-edit").addEventListener("click", resetGoodsForm);
-
-    window.editGoodsExpense = (id) => {
-      const item = state.goodsExpenses.find((x) => x.id === id);
-      if (!item) return;
-      document.getElementById("goods-edit-id").value = item.id;
-      document.getElementById("goods-name").value = item.name;
-      document.getElementById("goods-qty").value = item.qty;
-      document.getElementById("goods-price").value = item.price;
-      document.getElementById("goods-date").value = item.date;
-      updateGoodsTotal();
-      document.getElementById("goods-form-title").textContent = "تعديل بضاعة المحل";
-      document.getElementById("goods-submit-btn").textContent = "تحديث";
-      document.getElementById("goods-cancel-edit").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.deleteGoodsExpense = async (id) => {
-      if (!confirm("هل تريد حذف هذا السجل؟")) return;
-      try {
-        await deleteDoc(doc(db, "goods_expenses", id));
-        showToast("تم الحذف بنجاح");
-      } catch (err) {
-        showToast("خطأ في الحذف: " + err.message, true);
-      }
-    };
-
     // ================= عمليات المصروفات الأخرى =================
     const otherForm = document.getElementById("other-form");
     otherForm.addEventListener("submit", async (e) => {
@@ -3234,8 +3439,6 @@
       "employees-filter-month",
       "rents-filter-name",
       "rents-filter-month",
-      "goods-filter-name",
-      "goods-filter-month",
       "other-filter-name",
       "other-filter-month"
     ].forEach((id) => {
@@ -3254,7 +3457,6 @@
       renderNamedExpenseTable("individuals", "individualsExpenses", "individuals_list", "editIndividualExpense", "deleteIndividualExpense");
       renderNamedExpenseTable("employees", "employeesExpenses", "employees_list", "editEmployeeExpense", "deleteEmployeeExpense");
       renderNamedExpenseTable("rents", "rentsExpenses", "rents_list", "editRentExpense", "deleteRentExpense");
-      renderGoodsTable();
       renderOtherTable();
       renderCurrentMonthSummary();
     }
@@ -3310,7 +3512,7 @@
       document.getElementById("sales-foot-total").textContent = formatNumber(sumTotal);
     }
 
-    // جداول سجل الدفعات المسددة + إجمالي المديونية + إجمالي السداد + مديونية سابقة
+    // جداول سجل الدفعات المسددة + إجمالي المديونية + مديونية سابقة
     function renderPaymentsAndDebtsTables() {
       const filterCust = document.getElementById("payments-filter-customer").value;
       const filterMonth = document.getElementById("payments-filter-month").value;
@@ -3351,10 +3553,9 @@
       const sumAmount = paidRows.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
       document.getElementById("payments-foot-amount").textContent = formatNumber(sumAmount);
 
-      // تجميع العملاء المراد عرضهم في تقارير المديونية والسداد
-      const relevantCustomers = filterCust
-        ? state.customers.filter((c) => c.id === filterCust)
-        : state.customers;
+      const relevantCustomers = sortCustomersAlpha(
+        filterCust ? state.customers.filter((c) => c.id === filterCust) : state.customers
+      );
 
       // 2. إجمالي المديونية (الشهر الحالي)
       let totalCurSales = 0;
@@ -3393,38 +3594,7 @@
       document.getElementById("cdebt-foot-paid").textContent = formatNumber(totalCurPaid);
       document.getElementById("cdebt-foot-net").textContent = formatNumber(totalCurNet);
 
-      // 3. إجمالي السداد (حسب الفلتر أو الإجمالي العام)
-      let totalPaidCount = 0;
-      let totalPaidVal = 0;
-      const totalPaidRowsHtml = relevantCustomers
-        .map((c) => {
-          const cPayments = state.payments.filter((p) => {
-            if (!matchesCustomerFilter(p, c.id)) return false;
-            const pMonth = p.month || (p.date || "").slice(0, 7);
-            if (filterMonth && pMonth !== filterMonth) return false;
-            return true;
-          });
-          const sumP = cPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
-          if (cPayments.length === 0 && !filterCust) return "";
-          totalPaidCount += cPayments.length;
-          totalPaidVal += sumP;
-          return `
-            <tr>
-              <td>${escapeHtml(c.name)}</td>
-              <td>${cPayments.length}</td>
-              <td>${formatNumber(sumP)}</td>
-            </tr>
-          `;
-        })
-        .filter(Boolean)
-        .join("");
-
-      document.getElementById("total-paid-tbody").innerHTML =
-        totalPaidRowsHtml || `<tr><td colspan="3" class="empty-row">لا توجد دفعات مسددة</td></tr>`;
-      document.getElementById("tpaid-foot-count").textContent = String(totalPaidCount);
-      document.getElementById("tpaid-foot-amount").textContent = formatNumber(totalPaidVal);
-
-      // 4. مديونية سابقة (الأشهر السابقة للشهر الحالي)
+      // 3. مديونية سابقة (الأشهر السابقة للشهر الحالي)
       let totalPrevSales = 0;
       let totalPrevPaid = 0;
       let totalPrevNet = 0;
@@ -3588,51 +3758,6 @@
       document.getElementById(`${prefix}-foot-amount`).textContent = formatNumber(sumAmount);
     }
 
-    function renderGoodsTable() {
-      const filterName = document.getElementById("goods-filter-name").value.trim().toLowerCase();
-      const filterMonth = document.getElementById("goods-filter-month").value;
-
-      const rows = state.goodsExpenses.filter((item) => {
-        if (filterName && !(item.name || "").toLowerCase().includes(filterName)) return false;
-        if (filterMonth && !(item.date || "").startsWith(filterMonth)) return false;
-        return true;
-      });
-
-      const tbody = document.getElementById("goods-tbody");
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-row">لا توجد سجلات مطابقة</td></tr>`;
-      } else {
-        tbody.innerHTML = rows
-          .map((item) => {
-            const total = (Number(item.qty) || 0) * (Number(item.price) || 0);
-            return `
-              <tr>
-                <td>${escapeHtml(item.name)}</td>
-                <td>${escapeHtml(item.date || "")}</td>
-                <td>${formatQty(item.qty)}</td>
-                <td>${formatNumber(item.price)}</td>
-                <td>${formatNumber(total)}</td>
-                <td>
-                  <div class="action-btns">
-                    <button type="button" class="btn btn-edit-outline" onclick="editGoodsExpense('${item.id}')">تعديل</button>
-                    <button type="button" class="btn btn-danger-outline" onclick="deleteGoodsExpense('${item.id}')">حذف</button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          })
-          .join("");
-      }
-
-      const sumQty = rows.reduce((acc, x) => acc + (Number(x.qty) || 0), 0);
-      const sumPrice = rows.reduce((acc, x) => acc + (Number(x.price) || 0), 0);
-      const sumTotal = rows.reduce((acc, x) => acc + ((Number(x.qty) || 0) * (Number(x.price) || 0)), 0);
-
-      document.getElementById("goods-foot-qty").textContent = formatQty(sumQty);
-      document.getElementById("goods-foot-price").textContent = formatNumber(sumPrice);
-      document.getElementById("goods-foot-total").textContent = formatNumber(sumTotal);
-    }
-
     function renderOtherTable() {
       const filterName = document.getElementById("other-filter-name").value.trim().toLowerCase();
       const filterMonth = document.getElementById("other-filter-month").value;
@@ -3696,10 +3821,6 @@
         .filter((item) => (item.date || "").startsWith(selectedMonth))
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
-      const monthGoodsExpenses = state.goodsExpenses
-        .filter((item) => (item.date || "").startsWith(selectedMonth))
-        .reduce((acc, item) => acc + ((Number(item.qty) || 0) * (Number(item.price) || 0)), 0);
-
       const monthOtherExpenses = state.otherExpenses
         .filter((item) => (item.date || "").startsWith(selectedMonth))
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
@@ -3710,7 +3831,6 @@
         monthIndividualsExpenses +
         monthEmployeesExpenses +
         monthRentsExpenses +
-        monthGoodsExpenses +
         monthOtherExpenses;
       const totalMonthDebts = monthSales - monthPayments;
 
