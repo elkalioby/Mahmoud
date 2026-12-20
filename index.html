@@ -1086,7 +1086,7 @@
       </nav>
 
       <!-- ملخص الشهر مع فلتر المدة بالشهر -->
-      <section class="summary-wrapper" aria-label="ملخص الإيرادات والمصروفات والمديونيات">
+      <section id="summary-wrapper" class="summary-wrapper" aria-label="ملخص الإيرادات والمصروفات والمديونيات">
         <div class="summary-topbar">
           <span class="summary-topbar-title">ملخص الحركة المالية</span>
           <div class="summary-month-picker">
@@ -1946,8 +1946,8 @@
               <span id="profits-net-profit" class="summary-metric-value">0.00</span>
             </div>
             <div class="summary-metric-card withdrawal-card">
-              <span class="summary-metric-label">نصيب الفرد الواحد</span>
-              <span id="profits-per-person" class="summary-metric-value">0.00</span>
+              <span class="summary-metric-label">إجمالي المسحوبات الشخصية</span>
+              <span id="profits-total-withdrawals" class="summary-metric-value">0.00</span>
             </div>
           </div>
 
@@ -3015,6 +3015,7 @@
     const sectionRevenue = document.getElementById("section-revenue");
     const sectionExpense = document.getElementById("section-expense");
     const sectionProfits = document.getElementById("section-profits");
+    const summaryWrapper = document.getElementById("summary-wrapper");
 
     const revenueSubTabs = [
       { btn: "subtab-sales", panel: "panel-sales" },
@@ -3048,14 +3049,17 @@
       if (tabName === "expense") {
         tabExpense.classList.add("active-expense");
         sectionExpense.classList.remove("hidden");
+        summaryWrapper.classList.remove("hidden");
         saveNavState("expense", null, null, null);
       } else if (tabName === "profits") {
         tabProfits.classList.add("active-profits");
         sectionProfits.classList.remove("hidden");
+        summaryWrapper.classList.add("hidden");
         saveNavState("profits", null, null, null);
       } else {
         tabRevenue.classList.add("active-revenue");
         sectionRevenue.classList.remove("hidden");
+        summaryWrapper.classList.remove("hidden");
         saveNavState("revenue", null, null, null);
       }
     }
@@ -4222,10 +4226,10 @@
       document.getElementById("current-month-debt").textContent = formatNumber(totalDebt);
       document.getElementById("current-month-withdrawals").textContent = formatNumber(monthWithdrawals);
 
-      renderProfitsTab(selectedMonth, monthSales, totalExpenses);
+      renderProfitsTab(selectedMonth, monthSales, totalExpenses, monthWithdrawals);
     }
 
-    function renderProfitsTab(selectedMonth, totalRevenue, totalExpenses) {
+    function renderProfitsTab(selectedMonth, totalRevenue, totalExpenses, totalWithdrawals) {
       const netProfit = totalRevenue - totalExpenses;
       const partners = sortCustomersAlpha(state.withdrawals_list);
       const count = partners.length;
@@ -4237,7 +4241,7 @@
       document.getElementById("profits-total-revenue").textContent = formatNumber(totalRevenue);
       document.getElementById("profits-total-expense").textContent = formatNumber(totalExpenses);
       document.getElementById("profits-net-profit").textContent = formatNumber(netProfit);
-      document.getElementById("profits-per-person").textContent = formatNumber(sharePerPerson);
+      document.getElementById("profits-total-withdrawals").textContent = formatNumber(totalWithdrawals);
 
       const tbody = document.getElementById("profits-tbody");
       if (count === 0) {
