@@ -299,7 +299,7 @@
     /* التابات الرئيسية */
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       background: var(--bg-surface);
       padding: 8px;
@@ -329,6 +329,11 @@
 
     .main-tab-btn.active-expense {
       background: #991b1b;
+      color: #ffffff;
+    }
+
+    .main-tab-btn.active-profits {
+      background: #1d4ed8;
       color: #ffffff;
     }
 
@@ -390,7 +395,7 @@
 
     .monthly-summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
 
@@ -450,6 +455,56 @@
 
     .summary-metric-card.debt-card .summary-metric-value {
       color: var(--warning);
+    }
+
+    .summary-metric-card.withdrawal-card {
+      background: #faf5ff;
+      border-color: #d8b4fe;
+    }
+
+    .summary-metric-card.withdrawal-card .summary-metric-label,
+    .summary-metric-card.withdrawal-card .summary-metric-value {
+      color: #7e22ce;
+    }
+
+    .summary-metric-card.profit-card {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .summary-metric-card.profit-card .summary-metric-label,
+    .summary-metric-card.profit-card .summary-metric-value {
+      color: #1d4ed8;
+    }
+
+    .badge-danger {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-sim {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-cash {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--danger-bg);
+      color: var(--danger);
     }
 
     /* التابات الفرعية */
@@ -893,7 +948,7 @@
 
     @media (max-width: 900px) {
       .monthly-summary-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
       }
       .summary-metric-card {
@@ -923,13 +978,13 @@
         margin-top: 12px;
       }
       .main-tabs {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
         padding: 6px;
       }
       .main-tab-btn {
-        padding: 9px 10px;
-        font-size: 0.94rem;
+        padding: 9px 6px;
+        font-size: 0.88rem;
       }
       .summary-wrapper {
         padding: 10px;
@@ -1027,6 +1082,7 @@
       <nav class="main-tabs" aria-label="الأقسام الرئيسية">
         <button id="tab-revenue" class="main-tab-btn active-revenue" type="button">الإيرادات</button>
         <button id="tab-expense" class="main-tab-btn" type="button">مصروفات</button>
+        <button id="tab-profits" class="main-tab-btn" type="button">الأرباح</button>
       </nav>
 
       <!-- ملخص الشهر مع فلتر المدة بالشهر -->
@@ -1053,6 +1109,11 @@
           <div class="summary-metric-card debt-card">
             <span class="summary-metric-label">إجمالي مديونيات العملاء</span>
             <span id="current-month-debt" class="summary-metric-value">0.00</span>
+          </div>
+
+          <div class="summary-metric-card withdrawal-card">
+            <span class="summary-metric-label">المسحوبات الشخصية</span>
+            <span id="current-month-withdrawals" class="summary-metric-value">0.00</span>
           </div>
         </div>
       </section>
@@ -1290,12 +1351,27 @@
                   </select>
                 </div>
                 <div class="form-group">
+                  <label for="comp-type">نوع التعويض</label>
+                  <select id="comp-type" class="form-control draft-field" required>
+                    <option value="sim">شريحة</option>
+                    <option value="cash">نقدي</option>
+                  </select>
+                </div>
+                <div class="form-group" id="comp-qty-group">
                   <label for="comp-qty">العدد</label>
-                  <input type="text" inputmode="decimal" id="comp-qty" class="form-control no-spinners draft-field" placeholder="" required />
+                  <input type="text" inputmode="decimal" id="comp-qty" class="form-control no-spinners draft-field" placeholder="0" required />
+                </div>
+                <div class="form-group hidden" id="comp-amount-group">
+                  <label for="comp-amount">المبلغ (يُخصم من مديونية العميل)</label>
+                  <input type="number" id="comp-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" />
                 </div>
                 <div class="form-group">
                   <label for="comp-date">التاريخ</label>
                   <input type="date" id="comp-date" class="form-control draft-field" required />
+                </div>
+                <div class="form-group hidden" id="comp-notes-group">
+                  <label for="comp-notes">الملاحظات</label>
+                  <input type="text" id="comp-notes" class="form-control draft-field" placeholder="سبب التعويض..." />
                 </div>
               </div>
               <div class="form-actions-full">
@@ -1315,6 +1391,14 @@
                 </select>
               </div>
               <div class="form-group">
+                <label for="comp-filter-type">النوع</label>
+                <select id="comp-filter-type" class="form-control">
+                  <option value="">الكل</option>
+                  <option value="sim">شريحة</option>
+                  <option value="cash">نقدي</option>
+                </select>
+              </div>
+              <div class="form-group">
                 <label for="comp-filter-month">الشهر</label>
                 <input type="month" id="comp-filter-month" class="form-control" />
               </div>
@@ -1328,19 +1412,23 @@
                 <thead>
                   <tr>
                     <th>العميل</th>
+                    <th>النوع</th>
                     <th>التاريخ</th>
                     <th>العدد</th>
+                    <th>المبلغ</th>
+                    <th>الملاحظات</th>
                     <th>إجراءات</th>
                   </tr>
                 </thead>
                 <tbody id="comp-tbody">
-                  <tr><td colspan="4" class="empty-row">جاري التحميل...</td></tr>
+                  <tr><td colspan="7" class="empty-row">جاري التحميل...</td></tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <td colspan="2">إجمالي العدد</td>
+                    <td colspan="3">الإجمالي</td>
                     <td id="comp-foot-qty">0</td>
-                    <td></td>
+                    <td id="comp-foot-amount">0.00</td>
+                    <td colspan="2"></td>
                   </tr>
                 </tfoot>
               </table>
@@ -1357,6 +1445,7 @@
           <button id="subtab-employees" class="sub-tab-btn" type="button">موظفين</button>
           <button id="subtab-rents" class="sub-tab-btn" type="button">إيجارات</button>
           <button id="subtab-other" class="sub-tab-btn" type="button">مصروفات أخرى</button>
+          <button id="subtab-withdrawals" class="sub-tab-btn" type="button">مسحوبات شخصية</button>
         </div>
 
         <!-- 1. فواتير الهوية -->
@@ -1752,6 +1841,140 @@
             </div>
           </div>
         </div>
+        <!-- 6. مسحوبات شخصية (خارج إجمالي المصروفات) -->
+        <div id="panel-withdrawals" class="hidden">
+          <div class="card">
+            <h2 class="card-title"><span id="withdrawals-form-title">إضافة مسحوبات شخصية</span></h2>
+            <form id="withdrawals-form">
+              <input type="hidden" id="withdrawals-edit-id" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="withdrawals-name">الاسم</label>
+                  <div class="select-with-actions">
+                    <select id="withdrawals-name" class="form-control draft-field" required>
+                      <option value="">-- اختر الاسم --</option>
+                    </select>
+                    <button type="button" class="icon-btn add" data-entity="withdrawals_list" data-action="add" title="إضافة اسم">+</button>
+                    <button type="button" class="icon-btn edit" data-entity="withdrawals_list" data-action="edit" title="تعديل اسم">✎</button>
+                    <button type="button" class="icon-btn delete" data-entity="withdrawals_list" data-action="delete" title="حذف اسم">🗑</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="withdrawals-amount">المبلغ</label>
+                  <input type="number" id="withdrawals-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="withdrawals-notes">البيان</label>
+                  <input type="text" id="withdrawals-notes" class="form-control draft-field" placeholder="بيان السحبة..." />
+                </div>
+                <div class="form-group">
+                  <label for="withdrawals-date">التاريخ</label>
+                  <input type="date" id="withdrawals-date" class="form-control draft-field" required />
+                </div>
+              </div>
+              <div class="form-actions-full">
+                <button type="submit" id="withdrawals-submit-btn" class="btn btn-primary">حفظ</button>
+                <button type="button" id="withdrawals-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">فلتر المسحوبات الشخصية</h2>
+            <div class="filter-grid">
+              <div class="form-group">
+                <label for="withdrawals-filter-name">الاسم</label>
+                <select id="withdrawals-filter-name" class="form-control">
+                  <option value="">الكل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="withdrawals-filter-month">الشهر</label>
+                <input type="month" id="withdrawals-filter-month" class="form-control" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">سجل المسحوبات الشخصية</h2>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>التاريخ</th>
+                    <th>المبلغ</th>
+                    <th>البيان</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="withdrawals-tbody">
+                  <tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">الإجمالي</td>
+                    <td id="withdrawals-foot-amount">0.00</td>
+                    <td colspan="2"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= قسم الأرباح ================= -->
+      <section id="section-profits" class="hidden">
+        <div class="card">
+          <h2 class="card-title">
+            <span>توزيع الأرباح على الشركاء</span>
+            <span id="profits-month-label" style="font-size:0.84rem;color:var(--text-muted);font-weight:700;"></span>
+          </h2>
+
+          <div class="monthly-summary-grid" style="margin-bottom: 16px;">
+            <div class="summary-metric-card revenue-card">
+              <span class="summary-metric-label">إجمالي الإيرادات</span>
+              <span id="profits-total-revenue" class="summary-metric-value">0.00</span>
+            </div>
+            <div class="summary-metric-card expense-card">
+              <span class="summary-metric-label">إجمالي المصروفات</span>
+              <span id="profits-total-expense" class="summary-metric-value">0.00</span>
+            </div>
+            <div class="summary-metric-card profit-card">
+              <span class="summary-metric-label">صافي الربح</span>
+              <span id="profits-net-profit" class="summary-metric-value">0.00</span>
+            </div>
+            <div class="summary-metric-card withdrawal-card">
+              <span class="summary-metric-label">نصيب الفرد الواحد</span>
+              <span id="profits-per-person" class="summary-metric-value">0.00</span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>نصيبه من الربح</th>
+                  <th>إجمالي مسحوباته</th>
+                  <th>الصافي المستحق له</th>
+                </tr>
+              </thead>
+              <tbody id="profits-tbody">
+                <tr><td colspan="4" class="empty-row">لا يوجد أشخاص مضافين في قائمة المسحوبات الشخصية</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>الإجمالي</td>
+                  <td id="profits-foot-share">0.00</td>
+                  <td id="profits-foot-withdrawals">0.00</td>
+                  <td id="profits-foot-net">0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -1824,6 +2047,7 @@
       individuals_list: [],
       employees_list: [],
       rents_list: [],
+      withdrawals_list: [],
       sales: [],
       payments: [],
       compensations: [],
@@ -1831,7 +2055,8 @@
       individualsExpenses: [],
       employeesExpenses: [],
       rentsExpenses: [],
-      otherExpenses: []
+      otherExpenses: [],
+      withdrawalsExpenses: []
     };
 
     let unsubscribers = [];
@@ -1925,7 +2150,8 @@
         "individuals-date",
         "employees-date",
         "rents-date",
-        "other-date"
+        "other-date",
+        "withdrawals-date"
       ].forEach((id) => {
         const el = document.getElementById(id);
         if (el && !el.value) el.value = today;
@@ -1944,7 +2170,8 @@
         "individuals-filter-month",
         "employees-filter-month",
         "rents-filter-month",
-        "other-filter-month"
+        "other-filter-month",
+        "withdrawals-filter-month"
       ].forEach((id) => {
         const el = document.getElementById(id);
         if (el && !el.value) el.value = currentMonth;
@@ -1979,7 +2206,10 @@
       "payments-amount",
       "payments-date",
       "comp-customer",
+      "comp-type",
       "comp-qty",
+      "comp-amount",
+      "comp-notes",
       "comp-date",
       "id-number",
       "id-date",
@@ -1999,7 +2229,11 @@
       "rents-notes",
       "other-name",
       "other-amount",
-      "other-date"
+      "other-date",
+      "withdrawals-name",
+      "withdrawals-amount",
+      "withdrawals-notes",
+      "withdrawals-date"
     ];
 
     function collectSalesRowsDraft() {
@@ -2057,6 +2291,7 @@
       isRestoringDrafts = false;
       recalculateSalesInvoiceTotal();
       updateIdTotal();
+      updateCompTypeVisibility();
     }
 
     function clearFormDrafts(ids) {
@@ -2264,6 +2499,17 @@
         (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
       );
 
+      subscribeCollection(
+        "withdrawals_list",
+        (rows) => {
+          state.withdrawals_list = rows;
+          populateEntitySelect("withdrawals-name", "withdrawals-filter-name", rows, "-- اختر الاسم --");
+          restoreDrafts();
+        },
+        null,
+        (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" })
+      );
+
       subscribeCollection("sarfRecords", (rows) => {
         state.sales = rows.map((r) => {
           const firstCodeObj = Array.isArray(r.codes) && r.codes.length > 0 ? r.codes[0] : {};
@@ -2293,8 +2539,11 @@
       subscribeCollection("compensations", (rows) => {
         state.compensations = rows.map((r) => ({
           ...r,
+          type: r.type === "cash" ? "cash" : "sim",
           date: normalizeDateOnly(r.date || r.dateTime || ""),
-          qty: Number(r.qty) || 0
+          qty: Number(r.qty) || 0,
+          amount: Number(r.amount) || 0,
+          notes: r.notes || ""
         }));
       });
 
@@ -2316,6 +2565,10 @@
 
       subscribeCollection("other_expenses", (rows) => {
         state.otherExpenses = rows;
+      });
+
+      subscribeCollection("withdrawals_expenses", (rows) => {
+        state.withdrawalsExpenses = rows;
       });
     }
 
@@ -2651,7 +2904,8 @@
       simTypes: { label: "نوع شريحة", inputLabel: "نوع الشريحة", selectId: "sales-sim-type", maxLen: 80 },
       individuals_list: { label: "اسم فرد", inputLabel: "اسم الفرد", selectId: "individuals-name", maxLen: 100 },
       employees_list: { label: "موظف", inputLabel: "اسم الموظف", selectId: "employees-name", maxLen: 100 },
-      rents_list: { label: "بند إيجار", inputLabel: "بند الإيجار", selectId: "rents-name", maxLen: 100 }
+      rents_list: { label: "بند إيجار", inputLabel: "بند الإيجار", selectId: "rents-name", maxLen: 100 },
+      withdrawals_list: { label: "اسم شريك / مسحوبات", inputLabel: "الاسم", selectId: "withdrawals-name", maxLen: 100 }
     };
 
     function openEntityModal(entity, action, targetId = null, rowEl = null) {
@@ -2757,8 +3011,10 @@
     // التنقل بين التابات الرئيسية والفرعية وتابات الدفعات
     const tabRevenue = document.getElementById("tab-revenue");
     const tabExpense = document.getElementById("tab-expense");
+    const tabProfits = document.getElementById("tab-profits");
     const sectionRevenue = document.getElementById("section-revenue");
     const sectionExpense = document.getElementById("section-expense");
+    const sectionProfits = document.getElementById("section-profits");
 
     const revenueSubTabs = [
       { btn: "subtab-sales", panel: "panel-sales" },
@@ -2771,7 +3027,8 @@
       { btn: "subtab-individuals", panel: "panel-individuals" },
       { btn: "subtab-employees", panel: "panel-employees" },
       { btn: "subtab-rents", panel: "panel-rents" },
-      { btn: "subtab-other", panel: "panel-other" }
+      { btn: "subtab-other", panel: "panel-other" },
+      { btn: "subtab-withdrawals", panel: "panel-withdrawals" }
     ];
 
     const recordSubTabs = [
@@ -2781,17 +3038,24 @@
     ];
 
     function activateMainTab(tabName) {
+      tabRevenue.classList.remove("active-revenue");
+      tabExpense.classList.remove("active-expense");
+      tabProfits.classList.remove("active-profits");
+      sectionRevenue.classList.add("hidden");
+      sectionExpense.classList.add("hidden");
+      sectionProfits.classList.add("hidden");
+
       if (tabName === "expense") {
         tabExpense.classList.add("active-expense");
-        tabRevenue.classList.remove("active-revenue");
         sectionExpense.classList.remove("hidden");
-        sectionRevenue.classList.add("hidden");
         saveNavState("expense", null, null, null);
+      } else if (tabName === "profits") {
+        tabProfits.classList.add("active-profits");
+        sectionProfits.classList.remove("hidden");
+        saveNavState("profits", null, null, null);
       } else {
         tabRevenue.classList.add("active-revenue");
-        tabExpense.classList.remove("active-expense");
         sectionRevenue.classList.remove("hidden");
-        sectionExpense.classList.add("hidden");
         saveNavState("revenue", null, null, null);
       }
     }
@@ -2833,6 +3097,7 @@
 
     tabRevenue.addEventListener("click", () => activateMainTab("revenue"));
     tabExpense.addEventListener("click", () => activateMainTab("expense"));
+    tabProfits.addEventListener("click", () => activateMainTab("profits"));
 
     revenueSubTabs.forEach(({ btn }) => {
       document.getElementById(btn).addEventListener("click", () => activateRevenueSubTab(btn));
@@ -3137,31 +3402,64 @@
       }
     };
 
-    // ================= عمليات التعويضات =================
+    // ================= عمليات التعويضات (شريحة / نقدي) =================
+    const compTypeEl = document.getElementById("comp-type");
+    const compQtyGroup = document.getElementById("comp-qty-group");
+    const compAmountGroup = document.getElementById("comp-amount-group");
+    const compNotesGroup = document.getElementById("comp-notes-group");
+    const compAmountEl = document.getElementById("comp-amount");
+
+    function updateCompTypeVisibility() {
+      const isCash = compTypeEl && compTypeEl.value === "cash";
+      if (compQtyGroup) compQtyGroup.classList.toggle("hidden", isCash);
+      if (compAmountGroup) compAmountGroup.classList.toggle("hidden", !isCash);
+      if (compNotesGroup) compNotesGroup.classList.toggle("hidden", !isCash);
+      if (compQtyEl) compQtyEl.required = !isCash;
+      if (compAmountEl) compAmountEl.required = isCash;
+    }
+
+    if (compTypeEl) {
+      compTypeEl.addEventListener("change", () => {
+        updateCompTypeVisibility();
+        saveDrafts();
+      });
+    }
+
     const compForm = document.getElementById("comp-form");
     compForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const editId = document.getElementById("comp-edit-id").value;
       const customerId = document.getElementById("comp-customer").value;
       const customerName = getNameById(state.customers, customerId, "", "");
-      const qty = Number(document.getElementById("comp-qty").value) || 0;
+      const type = compTypeEl.value === "cash" ? "cash" : "sim";
       const date = document.getElementById("comp-date").value;
+      const qty = type === "sim" ? (Number(document.getElementById("comp-qty").value) || 0) : 0;
+      const amount = type === "cash" ? (Number(document.getElementById("comp-amount").value) || 0) : 0;
+      const notes = type === "cash" ? document.getElementById("comp-notes").value.trim() : "";
 
-      if (!customerId || !date || qty <= 0) {
-        showToast("يرجى اختيار العميل وإدخال العدد والتاريخ", true);
+      if (!customerId || !date) {
+        showToast("يرجى اختيار العميل والتاريخ", true);
+        return;
+      }
+      if (type === "sim" && qty <= 0) {
+        showToast("يرجى إدخال عدد الشرائح", true);
+        return;
+      }
+      if (type === "cash" && amount <= 0) {
+        showToast("يرجى إدخال مبلغ التعويض النقدي", true);
         return;
       }
 
-      const payload = { customerId, customerName, qty, date };
+      const payload = { customerId, customerName, type, qty, amount, notes, date };
       try {
         if (editId) {
           await updateDoc(doc(db, "compensations", editId), payload);
           showToast("تم تعديل التعويض");
         } else {
           await addDoc(collection(db, "compensations"), { ...payload, createdAt: Date.now() });
-          showToast("تم حفظ التعويض");
+          showToast(type === "cash" ? "تم حفظ التعويض النقدي وخصمه من مديونية العميل" : "تم حفظ تعويض الشريحة");
         }
-        clearFormDrafts(["comp-customer", "comp-qty", "comp-date"]);
+        clearFormDrafts(["comp-customer", "comp-type", "comp-qty", "comp-amount", "comp-notes", "comp-date"]);
         resetCompForm();
       } catch (err) {
         showToast("خطأ في الحفظ: " + err.message, true);
@@ -3171,7 +3469,9 @@
     function resetCompForm() {
       compForm.reset();
       document.getElementById("comp-edit-id").value = "";
+      document.getElementById("comp-type").value = "sim";
       document.getElementById("comp-date").value = getTodayDateString();
+      updateCompTypeVisibility();
       document.getElementById("comp-form-title").textContent = "إضافة تعويض";
       document.getElementById("comp-submit-btn").textContent = "حفظ";
       document.getElementById("comp-cancel-edit").classList.add("hidden");
@@ -3188,8 +3488,13 @@
         const foundCust = state.customers.find((c) => c.name === item.customerName);
         if (foundCust) custId = foundCust.id;
       }
+      const compType = item.type === "cash" ? "cash" : "sim";
       document.getElementById("comp-customer").value = custId;
-      document.getElementById("comp-qty").value = item.qty;
+      document.getElementById("comp-type").value = compType;
+      updateCompTypeVisibility();
+      document.getElementById("comp-qty").value = compType === "sim" ? (item.qty || "") : "";
+      document.getElementById("comp-amount").value = compType === "cash" ? (item.amount || "") : "";
+      document.getElementById("comp-notes").value = item.notes || "";
       document.getElementById("comp-date").value = item.date;
       document.getElementById("comp-form-title").textContent = "تعديل تعويض";
       document.getElementById("comp-submit-btn").textContent = "تحديث";
@@ -3387,6 +3692,16 @@
       deleteFnName: "deleteRentExpense"
     });
 
+    setupNamedExpenseHandler({
+      prefix: "withdrawals",
+      colName: "withdrawals_expenses",
+      stateKey: "withdrawalsExpenses",
+      addLabel: "إضافة مسحوبات شخصية",
+      editLabel: "تعديل مسحوبات شخصية",
+      editFnName: "editWithdrawalExpense",
+      deleteFnName: "deleteWithdrawalExpense"
+    });
+
     // ================= عمليات المصروفات الأخرى =================
     const otherForm = document.getElementById("other-form");
     otherForm.addEventListener("submit", async (e) => {
@@ -3459,6 +3774,7 @@
       "payments-filter-customer",
       "payments-filter-month",
       "comp-filter-customer",
+      "comp-filter-type",
       "comp-filter-month",
       "id-filter-number",
       "id-filter-month",
@@ -3469,7 +3785,9 @@
       "rents-filter-name",
       "rents-filter-month",
       "other-filter-name",
-      "other-filter-month"
+      "other-filter-month",
+      "withdrawals-filter-name",
+      "withdrawals-filter-month"
     ].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
@@ -3487,6 +3805,7 @@
       renderNamedExpenseTable("employees", "employeesExpenses", "employees_list", "editEmployeeExpense", "deleteEmployeeExpense");
       renderNamedExpenseTable("rents", "rentsExpenses", "rents_list", "editRentExpense", "deleteRentExpense");
       renderOtherTable();
+      renderNamedExpenseTable("withdrawals", "withdrawalsExpenses", "withdrawals_list", "editWithdrawalExpense", "deleteWithdrawalExpense");
       renderCurrentMonthSummary();
     }
 
@@ -3598,7 +3917,10 @@
           const cPaid = state.payments
             .filter((p) => matchesCustomerFilter(p, c.id) && (p.month || (p.date || "").slice(0, 7)) === currentMonth)
             .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
-          const cNet = cSales - cPaid;
+          const cCashComp = state.compensations
+            .filter((comp) => comp.type === "cash" && matchesCustomerFilter(comp, c.id) && (comp.date || "").startsWith(currentMonth))
+            .reduce((acc, comp) => acc + (Number(comp.amount) || 0), 0);
+          const cNet = cSales - cPaid - cCashComp;
 
           if (cSales === 0 && cPaid === 0 && !filterCust) return "";
           totalCurSales += cSales;
@@ -3643,7 +3965,14 @@
             })
             .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
 
-          const prevNet = prevSales - prevPaid;
+          const prevCashComp = state.compensations
+            .filter((comp) => {
+              const m = (comp.date || "").slice(0, 7);
+              return comp.type === "cash" && matchesCustomerFilter(comp, c.id) && m && m < currentMonth;
+            })
+            .reduce((acc, comp) => acc + (Number(comp.amount) || 0), 0);
+
+          const prevNet = prevSales - prevPaid - prevCashComp;
           if (prevNet <= 0 && !filterCust) return "";
           totalPrevSales += prevSales;
           totalPrevPaid += prevPaid;
@@ -3670,26 +3999,36 @@
 
     function renderCompTable() {
       const filterCust = document.getElementById("comp-filter-customer").value;
+      const filterType = document.getElementById("comp-filter-type").value;
       const filterMonth = document.getElementById("comp-filter-month").value;
 
       const rows = state.compensations.filter((item) => {
+        const itemType = item.type === "cash" ? "cash" : "sim";
         if (!matchesCustomerFilter(item, filterCust)) return false;
+        if (filterType && itemType !== filterType) return false;
         if (filterMonth && !(item.date || "").startsWith(filterMonth)) return false;
         return true;
       });
 
       const tbody = document.getElementById("comp-tbody");
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="empty-row">لا توجد تعويضات مطابقة</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-row">لا توجد تعويضات مطابقة</td></tr>`;
       } else {
         tbody.innerHTML = rows
           .map((item) => {
             const customerLabel = getNameById(state.customers, item.customerId, item.customerName, "عميل");
+            const isCash = item.type === "cash";
+            const typeBadge = isCash
+              ? `<span class="badge-cash">نقدي</span>`
+              : `<span class="badge-sim">شريحة</span>`;
             return `
               <tr>
                 <td>${escapeHtml(customerLabel)}</td>
+                <td>${typeBadge}</td>
                 <td>${escapeHtml(item.date || "")}</td>
-                <td>${formatQty(item.qty)}</td>
+                <td>${isCash ? "-" : formatQty(item.qty)}</td>
+                <td>${isCash ? formatNumber(item.amount) : "-"}</td>
+                <td>${escapeHtml(item.notes || "-")}</td>
                 <td>
                   <div class="action-btns">
                     <button type="button" class="btn btn-edit-outline" onclick="editCompensation('${item.id}')">تعديل</button>
@@ -3702,8 +4041,14 @@
           .join("");
       }
 
-      const sumQty = rows.reduce((acc, x) => acc + (Number(x.qty) || 0), 0);
+      const sumQty = rows
+        .filter((x) => x.type !== "cash")
+        .reduce((acc, x) => acc + (Number(x.qty) || 0), 0);
+      const sumAmount = rows
+        .filter((x) => x.type === "cash")
+        .reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
       document.getElementById("comp-foot-qty").textContent = formatQty(sumQty);
+      document.getElementById("comp-foot-amount").textContent = formatNumber(sumAmount);
     }
 
     function renderIdTable() {
@@ -3854,18 +4199,85 @@
         .filter((item) => (item.date || "").startsWith(selectedMonth))
         .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
 
+      const monthCashCompensations = state.compensations
+        .filter((item) => item.type === "cash" && (item.date || "").startsWith(selectedMonth))
+        .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+
+      const monthWithdrawals = state.withdrawalsExpenses
+        .filter((item) => (item.date || "").startsWith(selectedMonth))
+        .reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+
       const totalExpenses =
         monthIdExpenses +
         monthIndividualsExpenses +
         monthEmployeesExpenses +
         monthRentsExpenses +
-        monthOtherExpenses;
+        monthOtherExpenses +
+        monthCashCompensations;
 
-      const totalDebt = monthSales - monthPayments;
+      const totalDebt = monthSales - monthPayments - monthCashCompensations;
 
       document.getElementById("current-month-revenue").textContent = formatNumber(monthSales);
       document.getElementById("current-month-expense").textContent = formatNumber(totalExpenses);
       document.getElementById("current-month-debt").textContent = formatNumber(totalDebt);
+      document.getElementById("current-month-withdrawals").textContent = formatNumber(monthWithdrawals);
+
+      renderProfitsTab(selectedMonth, monthSales, totalExpenses);
+    }
+
+    function renderProfitsTab(selectedMonth, totalRevenue, totalExpenses) {
+      const netProfit = totalRevenue - totalExpenses;
+      const partners = sortCustomersAlpha(state.withdrawals_list);
+      const count = partners.length;
+      const sharePerPerson = count > 0 ? netProfit / count : 0;
+
+      const monthLabelEl = document.getElementById("profits-month-label");
+      if (monthLabelEl) monthLabelEl.textContent = selectedMonth ? `(${selectedMonth})` : "";
+
+      document.getElementById("profits-total-revenue").textContent = formatNumber(totalRevenue);
+      document.getElementById("profits-total-expense").textContent = formatNumber(totalExpenses);
+      document.getElementById("profits-net-profit").textContent = formatNumber(netProfit);
+      document.getElementById("profits-per-person").textContent = formatNumber(sharePerPerson);
+
+      const tbody = document.getElementById("profits-tbody");
+      if (count === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-row">لا يوجد أشخاص مضافين في قائمة المسحوبات الشخصية</td></tr>`;
+        document.getElementById("profits-foot-share").textContent = "0.00";
+        document.getElementById("profits-foot-withdrawals").textContent = "0.00";
+        document.getElementById("profits-foot-net").textContent = "0.00";
+        return;
+      }
+
+      let sumShare = 0;
+      let sumWithdrawals = 0;
+      let sumNet = 0;
+
+      tbody.innerHTML = partners
+        .map((person) => {
+          const personWithdrawals = state.withdrawalsExpenses
+            .filter((w) => w.entityId === person.id && (w.date || "").startsWith(selectedMonth))
+            .reduce((acc, w) => acc + (Number(w.amount) || 0), 0);
+          const personNet = sharePerPerson - personWithdrawals;
+
+          sumShare += sharePerPerson;
+          sumWithdrawals += personWithdrawals;
+          sumNet += personNet;
+
+          const badgeClass = personNet >= 0 ? "badge-paid" : "badge-danger";
+          return `
+            <tr>
+              <td>${escapeHtml(person.name)}</td>
+              <td>${formatNumber(sharePerPerson)}</td>
+              <td>${formatNumber(personWithdrawals)}</td>
+              <td><span class="${badgeClass}">${formatNumber(personNet)}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("profits-foot-share").textContent = formatNumber(sumShare);
+      document.getElementById("profits-foot-withdrawals").textContent = formatNumber(sumWithdrawals);
+      document.getElementById("profits-foot-net").textContent = formatNumber(sumNet);
     }
   </script>
 </body>
