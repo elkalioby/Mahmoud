@@ -1291,19 +1291,21 @@
                 <thead>
                   <tr>
                     <th>العميل</th>
-                    <th>فواتير الشهر الحالي</th>
-                    <th>سداد الشهر الحالي</th>
-                    <th>صافي مديونية الشهر الحالي</th>
+                    <th>فواتير الشهر</th>
+                    <th>سداد الشهر</th>
+                    <th>التعويضات النقدية</th>
+                    <th>صافي مديونية الشهر</th>
                   </tr>
                 </thead>
                 <tbody id="current-debt-tbody">
-                  <tr><td colspan="4" class="empty-row">لا توجد بيانات</td></tr>
+                  <tr><td colspan="5" class="empty-row">لا توجد بيانات</td></tr>
                 </tbody>
                 <tfoot>
                   <tr>
                     <td>الإجمالي</td>
                     <td id="cdebt-foot-sales">0.00</td>
                     <td id="cdebt-foot-paid">0.00</td>
+                    <td id="cdebt-foot-comp">0.00</td>
                     <td id="cdebt-foot-net">0.00</td>
                   </tr>
                 </tfoot>
@@ -1318,17 +1320,19 @@
                     <th>العميل</th>
                     <th>إجمالي الفواتير السابقة</th>
                     <th>إجمالي السداد السابق</th>
+                    <th>التعويضات النقدية السابقة</th>
                     <th>المديونية السابقة المتبقية</th>
                   </tr>
                 </thead>
                 <tbody id="prev-debt-tbody">
-                  <tr><td colspan="4" class="empty-row">لا توجد مديونيات سابقة</td></tr>
+                  <tr><td colspan="5" class="empty-row">لا توجد مديونيات سابقة</td></tr>
                 </tbody>
                 <tfoot>
                   <tr>
                     <td>الإجمالي</td>
                     <td id="pdebt-foot-sales">0.00</td>
                     <td id="pdebt-foot-paid">0.00</td>
+                    <td id="pdebt-foot-comp">0.00</td>
                     <td id="pdebt-foot-net">0.00</td>
                   </tr>
                 </tfoot>
@@ -3868,7 +3872,7 @@
     function renderPaymentsAndDebtsTables() {
       const filterCust = document.getElementById("payments-filter-customer").value;
       const filterMonth = document.getElementById("payments-filter-month").value;
-      const currentMonth = getCurrentMonthString();
+      const currentMonth = filterMonth || document.getElementById("summary-month-filter").value || getCurrentMonthString();
 
       // 1. سجل الدفعات المسددة
       const paidRows = state.payments.filter((item) => {
@@ -3909,9 +3913,10 @@
         filterCust ? state.customers.filter((c) => c.id === filterCust) : state.customers
       );
 
-      // 2. إجمالي المديونية (الشهر الحالي)
+      // 2. إجمالي المديونية (حسب الشهر المحدد)
       let totalCurSales = 0;
       let totalCurPaid = 0;
+      let totalCurComp = 0;
       let totalCurNet = 0;
       const currentDebtRowsHtml = relevantCustomers
         .map((c) => {
@@ -3926,9 +3931,10 @@
             .reduce((acc, comp) => acc + (Number(comp.amount) || 0), 0);
           const cNet = cSales - cPaid - cCashComp;
 
-          if (cSales === 0 && cPaid === 0 && !filterCust) return "";
+          if (cSales === 0 && cPaid === 0 && cCashComp === 0 && !filterCust) return "";
           totalCurSales += cSales;
           totalCurPaid += cPaid;
+          totalCurComp += cCashComp;
           totalCurNet += cNet;
 
           return `
@@ -3936,6 +3942,7 @@
               <td>${escapeHtml(c.name)}</td>
               <td>${formatNumber(cSales)}</td>
               <td>${formatNumber(cPaid)}</td>
+              <td>${formatNumber(cCashComp)}</td>
               <td><span class="${cNet > 0 ? "badge-debt" : "badge-paid"}">${formatNumber(cNet)}</span></td>
             </tr>
           `;
@@ -3944,14 +3951,16 @@
         .join("");
 
       document.getElementById("current-debt-tbody").innerHTML =
-        currentDebtRowsHtml || `<tr><td colspan="4" class="empty-row">لا توجد مديونيات للشهر الحالي</td></tr>`;
+        currentDebtRowsHtml || `<tr><td colspan="5" class="empty-row">لا توجد مديونيات لهذا الشهر</td></tr>`;
       document.getElementById("cdebt-foot-sales").textContent = formatNumber(totalCurSales);
       document.getElementById("cdebt-foot-paid").textContent = formatNumber(totalCurPaid);
+      document.getElementById("cdebt-foot-comp").textContent = formatNumber(totalCurComp);
       document.getElementById("cdebt-foot-net").textContent = formatNumber(totalCurNet);
 
-      // 3. مديونية سابقة (الأشهر السابقة للشهر الحالي)
+      // 3. مديونية سابقة (الأشهر السابقة للشهر المحدد)
       let totalPrevSales = 0;
       let totalPrevPaid = 0;
+      let totalPrevComp = 0;
       let totalPrevNet = 0;
       const prevDebtRowsHtml = relevantCustomers
         .map((c) => {
@@ -3980,6 +3989,7 @@
           if (prevNet <= 0 && !filterCust) return "";
           totalPrevSales += prevSales;
           totalPrevPaid += prevPaid;
+          totalPrevComp += prevCashComp;
           totalPrevNet += prevNet;
 
           return `
@@ -3987,6 +3997,7 @@
               <td>${escapeHtml(c.name)}</td>
               <td>${formatNumber(prevSales)}</td>
               <td>${formatNumber(prevPaid)}</td>
+              <td>${formatNumber(prevCashComp)}</td>
               <td><span class="${prevNet > 0 ? "badge-debt" : "badge-paid"}">${formatNumber(prevNet)}</span></td>
             </tr>
           `;
@@ -3995,9 +4006,10 @@
         .join("");
 
       document.getElementById("prev-debt-tbody").innerHTML =
-        prevDebtRowsHtml || `<tr><td colspan="4" class="empty-row">لا توجد مديونيات سابقة غير مسددة</td></tr>`;
+        prevDebtRowsHtml || `<tr><td colspan="5" class="empty-row">لا توجد مديونيات سابقة غير مسددة</td></tr>`;
       document.getElementById("pdebt-foot-sales").textContent = formatNumber(totalPrevSales);
       document.getElementById("pdebt-foot-paid").textContent = formatNumber(totalPrevPaid);
+      document.getElementById("pdebt-foot-comp").textContent = formatNumber(totalPrevComp);
       document.getElementById("pdebt-foot-net").textContent = formatNumber(totalPrevNet);
     }
 
