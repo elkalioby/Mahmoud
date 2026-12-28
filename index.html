@@ -39,17 +39,8 @@
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-page);
@@ -57,402 +48,89 @@
       line-height: 1.6;
       min-height: 100vh;
     }
+    .hidden { display: none !important; }
+    input[type="date"], input[type="month"] { direction: ltr; text-align: right; }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* إصلاح اتجاه حقول التاريخ والشهر لمنع عكس النص العربي */
-    input[type="date"],
-    input[type="month"] {
-      direction: ltr;
-      text-align: right;
-    }
-
-    /* شاشة تسجيل الدخول */
     #auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #0b192c 0%, #134e4a 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: linear-gradient(135deg, #0b192c 0%, #134e4a 100%);
     }
-
     .auth-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      box-shadow: var(--shadow-lg);
-      text-align: center;
+      width: 100%; max-width: 440px; background: var(--bg-surface);
+      border-radius: var(--radius-lg); padding: 36px 28px; box-shadow: var(--shadow-lg); text-align: center;
     }
-
     .auth-badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-block; background: var(--primary-light); color: var(--primary);
+      font-weight: 700; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
     }
-
-    .auth-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .auth-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
+    .auth-title { font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+    .auth-subtitle { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 24px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 10px 18px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.95rem;
+      border: none; border-radius: var(--radius-sm); padding: 10px 18px; cursor: pointer; transition: all 0.2s ease;
     }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      width: 100%;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #ffffff; width: 100%; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-whatsapp-icon {
-      background: #16a34a;
-      color: #ffffff;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border-radius: var(--radius-sm);
-      flex-shrink: 0;
+      background: #16a34a; color: #ffffff; width: 44px; height: 44px;
+      padding: 0; border-radius: var(--radius-sm); flex-shrink: 0;
     }
-
-    .btn-whatsapp-icon:hover:not(:disabled) {
-      background: #15803d;
-    }
-
-    .btn-pdf {
-      background: #1e293b;
-      color: #ffffff;
-      height: 44px;
-    }
-
-    .btn-pdf:hover:not(:disabled) {
-      background: #0f172a;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-    }
-
-    .btn-outline:hover:not(:disabled) {
-      background: var(--bg-subtle);
-    }
-
-    .btn-danger-outline {
-      background: #ffffff;
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-      padding: 5px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-danger-outline:hover:not(:disabled) {
-      background: var(--danger-bg);
-    }
-
-    .btn-edit-outline {
-      background: #ffffff;
-      color: var(--primary);
-      border: 1px solid #99f6e4;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-edit-outline:hover:not(:disabled) {
-      background: var(--primary-light);
-    }
+    .btn-whatsapp-icon:hover:not(:disabled) { background: #15803d; }
+    .btn-pdf { background: #1e293b; color: #ffffff; height: 44px; }
+    .btn-pdf:hover:not(:disabled) { background: #0f172a; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 1px solid var(--border-color); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-danger-outline { background: #ffffff; color: var(--danger); border: 1px solid var(--danger-border); padding: 5px 10px; font-size: 0.8rem; }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+    .btn-edit-outline { background: #ffffff; color: var(--primary); border: 1px solid #99f6e4; padding: 5px 10px; font-size: 0.8rem; }
+    .btn-edit-outline:hover:not(:disabled) { background: var(--primary-light); }
 
     .icon-btn {
-      width: 32px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
+      width: 32px; height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+      background: #ffffff; color: var(--text-main); font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; flex-shrink: 0;
     }
-
-    .icon-btn:hover {
-      background: var(--bg-subtle);
-      border-color: #cbd5e1;
-    }
-
-    .icon-btn.add {
-      color: var(--primary);
-      border-color: #99f6e4;
-      background: var(--primary-light);
-    }
-
-    .icon-btn.edit {
-      color: var(--warning);
-      border-color: var(--warning-border);
-      background: var(--warning-bg);
-    }
-
-    .icon-btn.delete {
-      color: var(--danger);
-      border-color: var(--danger-border);
-      background: var(--danger-bg);
-    }
+    .icon-btn:hover { background: var(--bg-subtle); border-color: #cbd5e1; }
+    .icon-btn.add { color: var(--primary); border-color: #99f6e4; background: var(--primary-light); }
+    .icon-btn.edit { color: var(--warning); border-color: var(--warning-border); background: var(--warning-bg); }
+    .icon-btn.delete { color: var(--danger); border-color: var(--danger-border); background: var(--danger-bg); }
 
     .auth-error {
-      margin-top: 16px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-align: right;
+      margin-top: 16px; background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border);
+      padding: 12px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 600; text-align: right;
     }
 
-    /* الهيدر العلوي */
-    .top-header {
-      background: var(--bg-header);
-      color: #ffffff;
-      padding: 12px 18px;
-      box-shadow: var(--shadow-sm);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
+    .top-header { background: var(--bg-header); color: #ffffff; padding: 12px 18px; box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 40; }
+    .header-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 800; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #2dd4bf; flex-shrink: 0; }
+    .user-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .user-email-pill { background: rgba(255, 255, 255, 0.12); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-logout { background: #7f1d1d; color: #ffffff; padding: 6px 14px; font-size: 0.84rem; border-radius: var(--radius-sm); }
+    .btn-logout:hover { background: #991b1b; }
 
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .container { max-width: 1280px; margin: 18px auto 48px; padding: 0 14px; }
+    .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: var(--bg-surface); padding: 8px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 14px; }
+    .main-tab-btn { padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 800; color: var(--text-main); cursor: pointer; transition: all 0.2s ease; }
+    .main-tab-btn.active-revenue { background: var(--primary); color: #ffffff; }
+    .main-tab-btn.active-expense { background: #991b1b; color: #ffffff; }
+    .main-tab-btn.active-profits { background: #1d4ed8; color: #ffffff; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
+    .summary-wrapper { background: var(--bg-surface); border-radius: var(--radius-md); padding: 12px 14px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+    .summary-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; }
+    .summary-topbar-title { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); }
+    .summary-month-picker { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 999px; padding: 3px 10px; }
+    .summary-month-picker label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .summary-month-picker input[type="month"] { border: none; background: transparent; font-family: 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text-main); outline: none; cursor: pointer; height: 26px; }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #2dd4bf;
-      flex-shrink: 0;
-    }
+    .monthly-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .profits-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .statement-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
 
-    .user-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .user-email-pill {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .btn-logout {
-      background: #7f1d1d;
-      color: #ffffff;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-logout:hover {
-      background: #991b1b;
-    }
-
-    /* الحاوية الرئيسية */
-    .container {
-      max-width: 1280px;
-      margin: 18px auto 48px;
-      padding: 0 14px;
-    }
-
-    /* التابات الرئيسية */
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      background: var(--bg-surface);
-      padding: 8px;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-color);
-      margin-bottom: 14px;
-    }
-
-    .main-tab-btn {
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      background: transparent;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .main-tab-btn.active-revenue {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .main-tab-btn.active-expense {
-      background: #991b1b;
-      color: #ffffff;
-    }
-
-    .main-tab-btn.active-profits {
-      background: #1d4ed8;
-      color: #ffffff;
-    }
-
-    /* شريط الملخص + فلتر الشهر */
-    .summary-wrapper {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-
-    .summary-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .summary-topbar-title {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .summary-month-picker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 999px;
-      padding: 3px 10px;
-    }
-
-    .summary-month-picker label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .summary-month-picker input[type="month"] {
-      border: none;
-      background: transparent;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-main);
-      outline: none;
-      cursor: pointer;
-      height: 26px;
-    }
-
-    .monthly-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .profits-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .statement-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .summary-metric-card {
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      border: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
+    .summary-metric-card { border-radius: var(--radius-sm); padding: 11px 14px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 2px; }
     .summary-metric-card.revenue-card { background: #f0fdf4; border-color: var(--success-border); }
     .summary-metric-card.expense-card { background: #fef2f2; border-color: var(--danger-border); }
     .summary-metric-card.debt-card { background: #fffbeb; border-color: var(--warning-border); }
@@ -463,97 +141,47 @@
 
     .summary-metric-label { font-size: 0.84rem; font-weight: 700; }
     .summary-metric-value { font-size: 1.3rem; font-weight: 800; }
+    .summary-metric-card.revenue-card .summary-metric-label, .summary-metric-card.revenue-card .summary-metric-value { color: var(--success); }
+    .summary-metric-card.expense-card .summary-metric-label, .summary-metric-card.expense-card .summary-metric-value { color: var(--danger); }
+    .summary-metric-card.debt-card .summary-metric-label, .summary-metric-card.debt-card .summary-metric-value { color: var(--warning); }
+    .summary-metric-card.custody-card .summary-metric-label, .summary-metric-card.custody-card .summary-metric-value { color: #c2410c; }
+    .summary-metric-card.distributable-card .summary-metric-label, .summary-metric-card.distributable-card .summary-metric-value { color: var(--primary); }
+    .summary-metric-card.withdrawal-card .summary-metric-label, .summary-metric-card.withdrawal-card .summary-metric-value { color: #7e22ce; }
+    .summary-metric-card.profit-card .summary-metric-label, .summary-metric-card.profit-card .summary-metric-value { color: #1d4ed8; }
 
-    .summary-metric-card.revenue-card .summary-metric-label,
-    .summary-metric-card.revenue-card .summary-metric-value { color: var(--success); }
-    .summary-metric-card.expense-card .summary-metric-label,
-    .summary-metric-card.expense-card .summary-metric-value { color: var(--danger); }
-    .summary-metric-card.debt-card .summary-metric-label,
-    .summary-metric-card.debt-card .summary-metric-value { color: var(--warning); }
-    .summary-metric-card.custody-card .summary-metric-label,
-    .summary-metric-card.custody-card .summary-metric-value { color: #c2410c; }
-    .summary-metric-card.distributable-card .summary-metric-label,
-    .summary-metric-card.distributable-card .summary-metric-value { color: var(--primary); }
-    .summary-metric-card.withdrawal-card .summary-metric-label,
-    .summary-metric-card.withdrawal-card .summary-metric-value { color: #7e22ce; }
-    .summary-metric-card.profit-card .summary-metric-label,
-    .summary-metric-card.profit-card .summary-metric-value { color: #1d4ed8; }
-
-    /* شريط العهدة في الأرباح */
-    .custody-box {
-      display: flex;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #fff7ed;
-      border: 1px solid #fdba74;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      margin-bottom: 16px;
-    }
-
-    .custody-box .form-group { flex: 1 1 200px; max-width: 280px; }
+    .custody-box { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; background: #fff7ed; border: 1px solid #fdba74; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px; }
+    .custody-box .form-group { flex: 1 1 220px; max-width: 340px; }
     .custody-box label { color: #9a3412; }
     .custody-box .btn-save-custody { background: #c2410c; color: #ffffff; height: 38px; padding: 0 20px; }
     .custody-box .btn-save-custody:hover:not(:disabled) { background: #9a3412; }
 
     .code-old-text { color: var(--danger); font-weight: 800; direction: ltr; display: inline-block; }
     .code-new-text { color: var(--success); font-weight: 800; direction: ltr; display: inline-block; }
-
     .badge-danger { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; background: var(--danger-bg); color: var(--danger); }
     .badge-sim { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; background: #e0f2fe; color: #0369a1; }
     .badge-router { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; background: #ede9fe; color: #6d28d9; }
     .badge-cash { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; background: var(--danger-bg); color: var(--danger); }
 
-    /* التابات الفرعية */
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .sub-tab-btn {
-      flex: 1 1 115px; padding: 9px 12px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color); background: var(--bg-surface);
-      font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700;
-      color: var(--text-main); cursor: pointer; transition: all 0.2s ease; text-align: center;
-    }
+    .sub-tab-btn { flex: 1 1 115px; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--text-main); cursor: pointer; transition: all 0.2s ease; text-align: center; }
     .sub-tab-btn.active { background: var(--secondary); color: #ffffff; border-color: var(--secondary); }
 
-    /* تابات سجل الدفعات / التعويضات */
     .records-tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-    .record-tab-btn {
-      padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);
-      background: var(--bg-subtle); font-family: 'Cairo', sans-serif; font-size: 0.84rem;
-      font-weight: 700; color: var(--text-main); cursor: pointer; transition: all 0.2s ease;
-    }
+    .record-tab-btn { padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-subtle); font-family: 'Cairo', sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--text-main); cursor: pointer; transition: all 0.2s ease; }
     .record-tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .record-tab-btn.active-incoming { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
 
-    /* تقسيم الصفحات (Pagination) */
-    .pagination-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9;
-      font-size: 0.82rem; color: var(--text-muted); font-weight: 700;
-    }
+    .pagination-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 0.82rem; color: var(--text-muted); font-weight: 700; }
     .pagination-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-    .page-btn {
-      min-width: 32px; height: 32px; padding: 0 9px; border-radius: 6px;
-      border: 1px solid var(--border-color); background: #ffffff; color: var(--text-main);
-      font-family: 'Cairo', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      transition: all 0.15s ease;
-    }
+    .page-btn { min-width: 32px; height: 32px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--border-color); background: #ffffff; color: var(--text-main); font-family: 'Cairo', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
     .page-btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: #cbd5e1; }
     .page-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* البطاقات والنماذج */
-    .card {
-      background: var(--bg-surface); border-radius: var(--radius-md); padding: 18px;
-      box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px;
-    }
-    .card-title {
-      font-size: 1.02rem; font-weight: 800; margin-bottom: 14px; color: var(--text-main);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    }
+    .card { background: var(--bg-surface); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 16px; }
+    .card-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 14px; color: var(--text-main); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: end; }
 
-    /* صف المبيعات */
     .sales-items-stack { display: flex; flex-direction: column; gap: 8px; }
     .sales-item-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: flex-end; width: 100%; }
     .sales-customer-group { flex: 1.55 1 155px; min-width: 145px; margin-left: 36px; }
@@ -565,22 +193,13 @@
     .sales-price-group { flex: 0 0 82px; width: 82px; }
     .sales-row-total-group { flex: 0 0 88px; width: 88px; }
     .sales-row-actions { display: flex; align-items: center; height: 38px; }
-    .btn-remove-item-row {
-      width: 30px; height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--danger-border);
-      background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 1rem;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .btn-remove-item-row { width: 30px; height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--danger-border); background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; }
 
     .form-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-main); white-space: nowrap; }
-    .form-control {
-      width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm); font-family: 'Cairo', sans-serif; font-size: 0.85rem;
-      color: var(--text-main); background: #ffffff; transition: border-color 0.2s ease;
-    }
+    .form-control { width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--text-main); background: #ffffff; transition: border-color 0.2s ease; }
     .sales-compact-input { padding: 0 5px; font-size: 0.82rem; text-align: center; }
-    input.no-spinners::-webkit-outer-spin-button,
-    input.no-spinners::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input.no-spinners::-webkit-outer-spin-button, input.no-spinners::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input.no-spinners { -moz-appearance: textfield; appearance: textfield; }
     .form-control:focus { outline: none; border-color: var(--primary); }
     .form-control[readonly] { background: var(--bg-subtle); font-weight: 700; color: var(--primary); }
@@ -589,28 +208,14 @@
 
     .sales-footer-bar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .sales-total-and-plus { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .invoice-grand-total-box {
-      display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
-      border-radius: var(--radius-sm); border: 1px solid #99f6e4; background: var(--primary-light);
-      color: var(--primary); font-weight: 800; font-size: 0.92rem;
-    }
-    .btn-add-invoice-line {
-      width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--secondary);
-      color: #ffffff; font-size: 1.25rem; font-weight: 800; display: inline-flex;
-      align-items: center; justify-content: center; padding: 0;
-    }
+    .invoice-grand-total-box { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid #99f6e4; background: var(--primary-light); color: var(--primary); font-weight: 800; font-size: 0.92rem; }
+    .btn-add-invoice-line { width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--secondary); color: #ffffff; font-size: 1.25rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
     .btn-add-invoice-line:hover { background: var(--secondary-hover); }
     .form-actions-full { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
     .form-actions-full .btn-primary, .sales-footer-bar .btn-primary { width: auto; min-width: 150px; }
 
-    /* الفلاتر */
     .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; }
-
-    /* الجداول */
-    .table-responsive {
-      width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm); -webkit-overflow-scrolling: touch;
-    }
+    .table-responsive { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-sm); -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; min-width: 640px; background: #ffffff; }
     th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border-color); font-size: 0.87rem; white-space: nowrap; }
     th { background: var(--bg-subtle); font-weight: 800; color: var(--text-main); }
@@ -622,86 +227,33 @@
     .badge-paid { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; background: var(--success-bg); color: var(--success); }
     .opening-form-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; }
 
-    /* كشف حساب العميل (PDF Ready) */
     .statement-actions-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    #statement-printable-area {
-      background: #ffffff; border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); padding: 20px; color: #0f172a;
-    }
-    .statement-header {
-      display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
-      gap: 12px; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 16px;
-    }
+    #statement-printable-area { background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; color: #0f172a; }
+    .statement-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 16px; }
     .statement-header h2 { font-size: 1.25rem; font-weight: 800; color: var(--bg-header); }
     .statement-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
     .statement-section { margin-bottom: 18px; }
-    .statement-section-title {
-      font-size: 0.96rem; font-weight: 800; color: var(--bg-header); background: #f1f5f9;
-      padding: 7px 12px; border-right: 4px solid var(--primary); border-radius: 4px; margin-bottom: 8px;
-    }
+    .statement-section-title { font-size: 0.96rem; font-weight: 800; color: var(--bg-header); background: #f1f5f9; padding: 7px 12px; border-right: 4px solid var(--primary); border-radius: 4px; margin-bottom: 8px; }
     .statement-section table { min-width: 100%; }
     .statement-section th, .statement-section td { padding: 7px 9px; font-size: 0.82rem; }
-    .statement-final-box {
-      background: #f0fdfa; border: 2px solid var(--primary); border-radius: var(--radius-sm);
-      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px; margin-top: 12px;
-    }
+    .statement-final-box { background: #f0fdfa; border: 2px solid var(--primary); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .statement-final-label { font-size: 1.05rem; font-weight: 800; color: var(--bg-header); }
     .statement-final-value { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
 
-    /* منع قص الأقسام والصفوف أثناء تصدير PDF وفك overflow */
-    .statement-section,
-    .statement-summary-grid,
-    .statement-final-box,
-    .statement-header,
-    #statement-printable-area tr {
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-    #statement-printable-area thead {
-      display: table-header-group;
-    }
-    #statement-printable-area.pdf-export-mode {
-      border: none !important;
-      padding: 8px !important;
-      border-radius: 0 !important;
-      width: 100% !important;
-    }
-    #statement-printable-area.pdf-export-mode .table-responsive {
-      overflow: visible !important;
-      border: none !important;
-    }
-    #statement-printable-area.pdf-export-mode table {
-      min-width: 0 !important;
-      width: 100% !important;
-      border: 1px solid #e2e8f0;
-    }
-    #statement-printable-area.pdf-export-mode th,
-    #statement-printable-area.pdf-export-mode td {
-      white-space: normal !important;
-      padding: 6px 8px !important;
-      font-size: 0.78rem !important;
-    }
+    .statement-section, .statement-summary-grid, .statement-final-box, .statement-header, #statement-printable-area tr { page-break-inside: avoid; break-inside: avoid; }
+    #statement-printable-area thead { display: table-header-group; }
+    #statement-printable-area.pdf-export-mode { border: none !important; padding: 8px !important; border-radius: 0 !important; width: 100% !important; }
+    #statement-printable-area.pdf-export-mode .table-responsive { overflow: visible !important; border: none !important; }
+    #statement-printable-area.pdf-export-mode table { min-width: 0 !important; width: 100% !important; border: 1px solid #e2e8f0; }
+    #statement-printable-area.pdf-export-mode th, #statement-printable-area.pdf-export-mode td { white-space: normal !important; padding: 6px 8px !important; font-size: 0.78rem !important; }
 
-    /* نافذة منبثقة */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-box { width: 100%; max-width: 420px; background: #ffffff; border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-lg); }
     .modal-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; }
     .modal-footer { margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px; }
 
-    /* إشعارات */
-    .toast-container {
-      position: fixed; bottom: 18px; left: 18px; right: 18px; z-index: 120;
-      display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none;
-    }
-    .toast {
-      background: var(--bg-header); color: #ffffff; padding: 11px 16px; border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md); font-size: 0.86rem; font-weight: 700;
-      border-right: 4px solid #2dd4bf; pointer-events: auto; max-width: 100%;
-    }
+    .toast-container { position: fixed; bottom: 18px; left: 18px; right: 18px; z-index: 120; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+    .toast { background: var(--bg-header); color: #ffffff; padding: 11px 16px; border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-size: 0.86rem; font-weight: 700; border-right: 4px solid #2dd4bf; pointer-events: auto; max-width: 100%; }
     .toast.error { border-right-color: #f87171; }
 
     @media (max-width: 900px) {
@@ -710,7 +262,6 @@
       .summary-metric-label { font-size: 0.78rem; }
       .summary-metric-value { font-size: 1.1rem; }
     }
-
     @media (max-width: 640px) {
       .top-header { padding: 10px 12px; }
       .brand { font-size: 0.96rem; }
@@ -736,27 +287,20 @@
   </style>
 </head>
 <body>
-  <!-- شاشة تسجيل الدخول -->
   <section id="auth-screen">
     <div class="auth-card">
       <div class="auth-badge">نظام محاسبي خاص</div>
       <h1 class="auth-title">نظام إدارة الإيرادات والمصروفات</h1>
       <p class="auth-subtitle">سجّل الدخول بحساب Google المصرّح له للوصول إلى البيانات</p>
-      <button id="btn-google-login" class="btn btn-primary" type="button">
-        <span>تسجيل الدخول عبر Google</span>
-      </button>
+      <button id="btn-google-login" class="btn btn-primary" type="button"><span>تسجيل الدخول عبر Google</span></button>
       <div id="auth-error" class="auth-error hidden"></div>
     </div>
   </section>
 
-  <!-- التطبيق الرئيسي -->
   <div id="app-screen" class="hidden">
     <header class="top-header">
       <div class="header-inner">
-        <div class="brand">
-          <span class="brand-dot"></span>
-          <span>نظام إدارة الإيرادات والمصروفات</span>
-        </div>
+        <div class="brand"><span class="brand-dot"></span><span>نظام إدارة الإيرادات والمصروفات</span></div>
         <div class="user-controls">
           <span id="user-email-display" class="user-email-pill"></span>
           <button id="btn-logout" class="btn btn-logout" type="button">خروج</button>
@@ -765,14 +309,12 @@
     </header>
 
     <main class="container">
-      <!-- التابات الرئيسية -->
       <nav class="main-tabs" aria-label="الأقسام الرئيسية">
         <button id="tab-revenue" class="main-tab-btn active-revenue" type="button">الإيرادات</button>
         <button id="tab-expense" class="main-tab-btn" type="button">مصروفات</button>
         <button id="tab-profits" class="main-tab-btn" type="button">الأرباح</button>
       </nav>
 
-      <!-- ملخص الشهر مع فلتر المدة بالشهر -->
       <section id="summary-wrapper" class="summary-wrapper" aria-label="ملخص الإيرادات والمصروفات والمديونيات">
         <div class="summary-topbar">
           <span class="summary-topbar-title">ملخص الحركة المالية</span>
@@ -781,24 +323,11 @@
             <input type="month" id="summary-month-filter" lang="en" />
           </div>
         </div>
-
         <div class="monthly-summary-grid">
-          <div class="summary-metric-card revenue-card">
-            <span class="summary-metric-label">إجمالي الإيرادات</span>
-            <span id="current-month-revenue" class="summary-metric-value">0.00</span>
-          </div>
-          <div class="summary-metric-card expense-card">
-            <span class="summary-metric-label">إجمالي المصروفات</span>
-            <span id="current-month-expense" class="summary-metric-value">0.00</span>
-          </div>
-          <div class="summary-metric-card debt-card">
-            <span class="summary-metric-label">إجمالي مديونيات العملاء</span>
-            <span id="current-month-debt" class="summary-metric-value">0.00</span>
-          </div>
-          <div class="summary-metric-card withdrawal-card">
-            <span class="summary-metric-label">المسحوبات الشخصية</span>
-            <span id="current-month-withdrawals" class="summary-metric-value">0.00</span>
-          </div>
+          <div class="summary-metric-card revenue-card"><span class="summary-metric-label">إجمالي الإيرادات</span><span id="current-month-revenue" class="summary-metric-value">0.00</span></div>
+          <div class="summary-metric-card expense-card"><span class="summary-metric-label">إجمالي المصروفات</span><span id="current-month-expense" class="summary-metric-value">0.00</span></div>
+          <div class="summary-metric-card debt-card"><span class="summary-metric-label">إجمالي مديونيات العملاء</span><span id="current-month-debt" class="summary-metric-value">0.00</span></div>
+          <div class="summary-metric-card withdrawal-card"><span class="summary-metric-label">المسحوبات الشخصية</span><span id="current-month-withdrawals" class="summary-metric-value">0.00</span></div>
         </div>
       </section>
 
@@ -811,7 +340,6 @@
           <button id="subtab-statement" class="sub-tab-btn" type="button">كشف حساب عميل</button>
         </div>
 
-        <!-- تبويب فرعي: مبيعات -->
         <div id="panel-sales">
           <div class="card">
             <h2 class="card-title"><span id="sales-form-title">إضافة فاتورة مبيعات</span></h2>
@@ -820,10 +348,7 @@
               <div id="sales-items-container" class="sales-items-stack"></div>
               <div class="sales-footer-bar">
                 <div class="sales-total-and-plus">
-                  <div class="invoice-grand-total-box">
-                    <span>الإجمالي:</span>
-                    <span id="sales-grand-total">0.00</span>
-                  </div>
+                  <div class="invoice-grand-total-box"><span>الإجمالي:</span><span id="sales-grand-total">0.00</span></div>
                   <button type="button" id="btn-add-sales-row" class="btn-add-invoice-line" title="إضافة سطر بند آخر">+</button>
                 </div>
                 <div class="form-actions-full" style="margin-top:0;">
@@ -833,88 +358,46 @@
               </div>
             </form>
           </div>
-
           <div class="card">
             <h2 class="card-title">فلتر فواتير المبيعات</h2>
             <div class="filter-grid">
-              <div class="form-group">
-                <label for="sales-filter-customer">اسم العميل</label>
-                <select id="sales-filter-customer" class="form-control"><option value="">الكل</option></select>
-              </div>
-              <div class="form-group">
-                <label for="sales-filter-month">الشهر</label>
-                <input type="month" id="sales-filter-month" class="form-control" lang="en" />
-              </div>
+              <div class="form-group"><label for="sales-filter-customer">اسم العميل</label><select id="sales-filter-customer" class="form-control"><option value="">الكل</option></select></div>
+              <div class="form-group"><label for="sales-filter-month">الشهر</label><input type="month" id="sales-filter-month" class="form-control" lang="en" /></div>
             </div>
           </div>
-
           <div class="card">
             <h2 class="card-title">سجل المبيعات</h2>
             <div class="table-responsive">
               <table>
-                <thead>
-                  <tr>
-                    <th>العميل</th><th>الرمز</th><th>المدة</th><th>نوع الشريحة</th>
-                    <th>التاريخ</th><th>العدد</th><th>السعر</th><th>الإجمالي</th><th>إجراءات</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>العميل</th><th>الرمز</th><th>المدة</th><th>نوع الشريحة</th><th>التاريخ</th><th>العدد</th><th>السعر</th><th>الإجمالي</th><th>إجراءات</th></tr></thead>
                 <tbody id="sales-tbody"><tr><td colspan="9" class="empty-row">جاري التحميل...</td></tr></tbody>
-                <tfoot>
-                  <tr>
-                    <td colspan="5">الإجمالي</td>
-                    <td id="sales-foot-qty">0</td>
-                    <td id="sales-foot-price">0.00</td>
-                    <td id="sales-foot-total">0.00</td>
-                    <td></td>
-                  </tr>
-                </tfoot>
+                <tfoot><tr><td colspan="5">الإجمالي</td><td id="sales-foot-qty">0</td><td id="sales-foot-price">0.00</td><td id="sales-foot-total">0.00</td><td></td></tr></tfoot>
               </table>
             </div>
             <div id="sales-pagination" class="pagination-bar hidden"></div>
           </div>
         </div>
 
-        <!-- تبويب فرعي: سداد دفعات عملاء -->
         <div id="panel-payments" class="hidden">
           <div class="card">
             <h2 class="card-title"><span id="payments-form-title">سداد دفعات عملاء</span></h2>
             <form id="payments-form">
               <input type="hidden" id="payments-edit-id" />
               <div class="form-grid">
-                <div class="form-group">
-                  <label for="payments-customer">اسم العميل</label>
-                  <select id="payments-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select>
-                </div>
-                <div class="form-group">
-                  <label for="payments-amount">المبلغ</label>
-                  <input type="number" id="payments-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
-                </div>
-                <div class="form-group">
-                  <label for="payments-date">التاريخ</label>
-                  <input type="date" id="payments-date" class="form-control draft-field" lang="en" required />
-                </div>
+                <div class="form-group"><label for="payments-customer">اسم العميل</label><select id="payments-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select></div>
+                <div class="form-group"><label for="payments-amount">المبلغ</label><input type="number" id="payments-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required /></div>
+                <div class="form-group"><label for="payments-date">التاريخ</label><input type="date" id="payments-date" class="form-control draft-field" lang="en" required /></div>
               </div>
-              <div class="form-actions-full">
-                <button type="submit" id="payments-submit-btn" class="btn btn-primary">حفظ</button>
-                <button type="button" id="payments-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
-              </div>
+              <div class="form-actions-full"><button type="submit" id="payments-submit-btn" class="btn btn-primary">حفظ</button><button type="button" id="payments-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button></div>
             </form>
           </div>
-
           <div class="card">
             <h2 class="card-title">فلتر</h2>
             <div class="filter-grid">
-              <div class="form-group">
-                <label for="payments-filter-customer">اسم العميل</label>
-                <select id="payments-filter-customer" class="form-control"><option value="">الكل</option></select>
-              </div>
-              <div class="form-group">
-                <label for="payments-filter-month">التاريخ</label>
-                <input type="month" id="payments-filter-month" class="form-control" lang="en" />
-              </div>
+              <div class="form-group"><label for="payments-filter-customer">اسم العميل</label><select id="payments-filter-customer" class="form-control"><option value="">الكل</option></select></div>
+              <div class="form-group"><label for="payments-filter-month">التاريخ</label><input type="month" id="payments-filter-month" class="form-control" lang="en" /></div>
             </div>
           </div>
-
           <div class="card">
             <div class="records-tabs-bar" role="tablist">
               <button type="button" id="rec-tab-paid-list" class="record-tab-btn active">سجل الدفعات المسددة</button>
@@ -922,7 +405,6 @@
               <button type="button" id="rec-tab-prev-debt" class="record-tab-btn">مديونية سابقة</button>
               <button type="button" id="rec-tab-opening-balance" class="record-tab-btn">رصيد أول المدة</button>
             </div>
-
             <div id="rec-view-paid-list">
               <div class="table-responsive">
                 <table>
@@ -933,72 +415,36 @@
               </div>
               <div id="payments-pagination" class="pagination-bar hidden"></div>
             </div>
-
             <div id="rec-view-current-debt" class="hidden">
               <div class="table-responsive">
                 <table>
-                  <thead>
-                    <tr>
-                      <th>العميل</th><th>فواتير الشهر</th><th>تعويض نقدي وارد (+)</th>
-                      <th>سداد الشهر (-)</th><th>تعويض نقدي صادر (-)</th><th>مشتريات من العميل (-)</th><th>صافي مديونية الشهر</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>العميل</th><th>فواتير الشهر</th><th>تعويض نقدي وارد (+)</th><th>سداد الشهر (-)</th><th>تعويض نقدي صادر (-)</th><th>مشتريات من العميل (-)</th><th>صافي مديونية الشهر</th></tr></thead>
                   <tbody id="current-debt-tbody"><tr><td colspan="7" class="empty-row">لا توجد بيانات</td></tr></tbody>
-                  <tfoot>
-                    <tr>
-                      <td>الإجمالي</td><td id="cdebt-foot-sales">0.00</td><td id="cdebt-foot-incomp">0.00</td>
-                      <td id="cdebt-foot-paid">0.00</td><td id="cdebt-foot-comp">0.00</td><td id="cdebt-foot-purchases">0.00</td><td id="cdebt-foot-net">0.00</td>
-                    </tr>
-                  </tfoot>
+                  <tfoot><tr><td>الإجمالي</td><td id="cdebt-foot-sales">0.00</td><td id="cdebt-foot-incomp">0.00</td><td id="cdebt-foot-paid">0.00</td><td id="cdebt-foot-comp">0.00</td><td id="cdebt-foot-purchases">0.00</td><td id="cdebt-foot-net">0.00</td></tr></tfoot>
                 </table>
               </div>
               <div id="cdebt-pagination" class="pagination-bar hidden"></div>
             </div>
-
             <div id="rec-view-prev-debt" class="hidden">
               <div class="table-responsive">
                 <table>
-                  <thead>
-                    <tr>
-                      <th>العميل</th><th>رصيد أول المدة</th><th>الفواتير السابقة</th><th>تعويض نقدي وارد (+)</th>
-                      <th>السداد السابق (-)</th><th>تعويض نقدي صادر (-)</th><th>مشتريات سابقة (-)</th><th>المديونية السابقة المتبقية</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>العميل</th><th>رصيد أول المدة</th><th>الفواتير السابقة</th><th>تعويض نقدي وارد (+)</th><th>السداد السابق (-)</th><th>تعويض نقدي صادر (-)</th><th>مشتريات سابقة (-)</th><th>المديونية السابقة المتبقية</th></tr></thead>
                   <tbody id="prev-debt-tbody"><tr><td colspan="8" class="empty-row">لا توجد مديونيات سابقة</td></tr></tbody>
-                  <tfoot>
-                    <tr>
-                      <td>الإجمالي</td><td id="pdebt-foot-opening">0.00</td><td id="pdebt-foot-sales">0.00</td>
-                      <td id="pdebt-foot-incomp">0.00</td><td id="pdebt-foot-paid">0.00</td><td id="pdebt-foot-comp">0.00</td>
-                      <td id="pdebt-foot-purchases">0.00</td><td id="pdebt-foot-net">0.00</td>
-                    </tr>
-                  </tfoot>
+                  <tfoot><tr><td>الإجمالي</td><td id="pdebt-foot-opening">0.00</td><td id="pdebt-foot-sales">0.00</td><td id="pdebt-foot-incomp">0.00</td><td id="pdebt-foot-paid">0.00</td><td id="pdebt-foot-comp">0.00</td><td id="pdebt-foot-purchases">0.00</td><td id="pdebt-foot-net">0.00</td></tr></tfoot>
                 </table>
               </div>
               <div id="pdebt-pagination" class="pagination-bar hidden"></div>
             </div>
-
             <div id="rec-view-opening-balance" class="hidden">
               <div class="opening-form-box">
                 <form id="opening-form">
                   <input type="hidden" id="opening-edit-id" />
                   <div class="form-grid">
-                    <div class="form-group">
-                      <label for="opening-customer">اسم العميل</label>
-                      <select id="opening-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select>
-                    </div>
-                    <div class="form-group">
-                      <label for="opening-amount">رصيد أول المدة (مديونية سابقة)</label>
-                      <input type="number" id="opening-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required />
-                    </div>
-                    <div class="form-group">
-                      <label for="opening-notes">ملاحظات (اختياري)</label>
-                      <input type="text" id="opening-notes" class="form-control draft-field" placeholder="تفاصيل الرصيد السابق..." />
-                    </div>
+                    <div class="form-group"><label for="opening-customer">اسم العميل</label><select id="opening-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select></div>
+                    <div class="form-group"><label for="opening-amount">رصيد أول المدة (مديونية سابقة)</label><input type="number" id="opening-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" required /></div>
+                    <div class="form-group"><label for="opening-notes">ملاحظات (اختياري)</label><input type="text" id="opening-notes" class="form-control draft-field" placeholder="تفاصيل الرصيد السابق..." /></div>
                   </div>
-                  <div class="form-actions-full">
-                    <button type="submit" id="opening-submit-btn" class="btn btn-primary">حفظ رصيد أول المدة</button>
-                    <button type="button" id="opening-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
-                  </div>
+                  <div class="form-actions-full"><button type="submit" id="opening-submit-btn" class="btn btn-primary">حفظ رصيد أول المدة</button><button type="button" id="opening-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button></div>
                 </form>
               </div>
               <div class="table-responsive">
@@ -1013,7 +459,7 @@
           </div>
         </div>
 
-        <!-- تبويب فرعي: تعويضات (صادر / وارد) -->
+        <!-- تبويب فرعي: تعويضات (صادر / وارد) مع الشركة والمدة -->
         <div id="panel-compensations" class="hidden">
           <div class="card" style="padding: 12px 16px;">
             <div class="records-tabs-bar" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
@@ -1028,48 +474,20 @@
               <form id="comp-form">
                 <input type="hidden" id="comp-edit-id" />
                 <div class="form-grid">
-                  <div class="form-group">
-                    <label for="comp-customer">اسم العميل</label>
-                    <select id="comp-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select>
-                  </div>
-                  <div class="form-group">
-                    <label for="comp-type">نوع التعويض</label>
-                    <select id="comp-type" class="form-control draft-field" required>
-                      <option value="sim">شريحة</option><option value="cash">نقدي</option>
-                    </select>
-                  </div>
-                  <div class="form-group" id="comp-qty-group">
-                    <label for="comp-qty">العدد</label>
-                    <input type="text" inputmode="decimal" id="comp-qty" class="form-control no-spinners draft-field" placeholder="0" required />
-                  </div>
-                  <div class="form-group" id="comp-old-code-group">
-                    <label for="comp-old-code" style="color:var(--danger);">الرمز القديم</label>
-                    <input type="text" id="comp-old-code" class="form-control draft-field" placeholder="أدخل الرمز القديم" />
-                  </div>
-                  <div class="form-group" id="comp-new-code-group">
-                    <label for="comp-new-code" style="color:var(--success);">الرمز الجديد</label>
-                    <input type="text" id="comp-new-code" class="form-control draft-field" placeholder="أدخل الرمز الجديد" />
-                  </div>
-                  <div class="form-group hidden" id="comp-amount-group">
-                    <label for="comp-amount">المبلغ (يُخصم من مديونية العميل ويُضاف للمصروفات)</label>
-                    <input type="number" id="comp-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" />
-                  </div>
-                  <div class="form-group">
-                    <label for="comp-date">التاريخ</label>
-                    <input type="date" id="comp-date" class="form-control draft-field" lang="en" required />
-                  </div>
-                  <div class="form-group hidden" id="comp-notes-group">
-                    <label for="comp-notes">الملاحظات</label>
-                    <input type="text" id="comp-notes" class="form-control draft-field" placeholder="سبب التعويض..." />
-                  </div>
+                  <div class="form-group"><label for="comp-customer">اسم العميل</label><select id="comp-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select></div>
+                  <div class="form-group"><label for="comp-type">نوع التعويض</label><select id="comp-type" class="form-control draft-field" required><option value="sim">شريحة</option><option value="cash">نقدي</option></select></div>
+                  <div class="form-group" id="comp-simtype-group"><label for="comp-simtype">الشركة</label><select id="comp-simtype" class="form-control draft-field"><option value="">-- اختر الشركة --</option></select></div>
+                  <div class="form-group" id="comp-duration-group"><label for="comp-duration">المدة</label><select id="comp-duration" class="form-control draft-field"><option value="">المدة</option></select></div>
+                  <div class="form-group" id="comp-qty-group"><label for="comp-qty">العدد</label><input type="text" inputmode="decimal" id="comp-qty" class="form-control no-spinners draft-field" placeholder="0" required /></div>
+                  <div class="form-group" id="comp-old-code-group"><label for="comp-old-code" style="color:var(--danger);">الرمز القديم</label><input type="text" id="comp-old-code" class="form-control draft-field" placeholder="أدخل الرمز القديم" /></div>
+                  <div class="form-group" id="comp-new-code-group"><label for="comp-new-code" style="color:var(--success);">الرمز الجديد</label><input type="text" id="comp-new-code" class="form-control draft-field" placeholder="أدخل الرمز الجديد" /></div>
+                  <div class="form-group hidden" id="comp-amount-group"><label for="comp-amount">المبلغ (يُخصم من مديونية العميل ويُضاف للمصروفات)</label><input type="number" id="comp-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" /></div>
+                  <div class="form-group"><label for="comp-date">التاريخ</label><input type="date" id="comp-date" class="form-control draft-field" lang="en" required /></div>
+                  <div class="form-group hidden" id="comp-notes-group"><label for="comp-notes">الملاحظات</label><input type="text" id="comp-notes" class="form-control draft-field" placeholder="سبب التعويض..." /></div>
                 </div>
-                <div class="form-actions-full">
-                  <button type="submit" id="comp-submit-btn" class="btn btn-primary">حفظ</button>
-                  <button type="button" id="comp-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
-                </div>
+                <div class="form-actions-full"><button type="submit" id="comp-submit-btn" class="btn btn-primary">حفظ</button><button type="button" id="comp-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button></div>
               </form>
             </div>
-
             <div class="card">
               <h2 class="card-title">فلتر التعويضات الصادرة</h2>
               <div class="filter-grid">
@@ -1078,14 +496,13 @@
                 <div class="form-group"><label for="comp-filter-month">الشهر</label><input type="month" id="comp-filter-month" class="form-control" lang="en" /></div>
               </div>
             </div>
-
             <div class="card">
               <h2 class="card-title">سجل التعويضات الصادرة للعملاء</h2>
               <div class="table-responsive">
                 <table>
-                  <thead><tr><th>العميل</th><th>النوع</th><th>التاريخ</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>الملاحظات</th><th>إجراءات</th></tr></thead>
-                  <tbody id="comp-tbody"><tr><td colspan="9" class="empty-row">جاري التحميل...</td></tr></tbody>
-                  <tfoot><tr><td colspan="3">الإجمالي</td><td id="comp-foot-qty">0</td><td colspan="2"></td><td id="comp-foot-amount">0.00</td><td colspan="2"></td></tr></tfoot>
+                  <thead><tr><th>العميل</th><th>النوع</th><th>الشركة</th><th>المدة</th><th>التاريخ</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>الملاحظات</th><th>إجراءات</th></tr></thead>
+                  <tbody id="comp-tbody"><tr><td colspan="11" class="empty-row">جاري التحميل...</td></tr></tbody>
+                  <tfoot><tr><td colspan="5">الإجمالي</td><td id="comp-foot-qty">0</td><td colspan="2"></td><td id="comp-foot-amount">0.00</td><td colspan="2"></td></tr></tfoot>
                 </table>
               </div>
               <div id="comp-pagination" class="pagination-bar hidden"></div>
@@ -1098,48 +515,20 @@
               <form id="incomp-form">
                 <input type="hidden" id="incomp-edit-id" />
                 <div class="form-grid">
-                  <div class="form-group">
-                    <label for="incomp-customer">اسم العميل</label>
-                    <select id="incomp-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select>
-                  </div>
-                  <div class="form-group">
-                    <label for="incomp-type">نوع التعويض</label>
-                    <select id="incomp-type" class="form-control draft-field" required>
-                      <option value="sim">شريحة</option><option value="cash">نقدي</option>
-                    </select>
-                  </div>
-                  <div class="form-group" id="incomp-qty-group">
-                    <label for="incomp-qty">العدد</label>
-                    <input type="text" inputmode="decimal" id="incomp-qty" class="form-control no-spinners draft-field" placeholder="0" required />
-                  </div>
-                  <div class="form-group" id="incomp-old-code-group">
-                    <label for="incomp-old-code" style="color:var(--danger);">الرمز القديم</label>
-                    <input type="text" id="incomp-old-code" class="form-control draft-field" placeholder="أدخل الرمز القديم" />
-                  </div>
-                  <div class="form-group" id="incomp-new-code-group">
-                    <label for="incomp-new-code" style="color:var(--success);">الرمز الجديد</label>
-                    <input type="text" id="incomp-new-code" class="form-control draft-field" placeholder="أدخل الرمز الجديد" />
-                  </div>
-                  <div class="form-group hidden" id="incomp-amount-group">
-                    <label for="incomp-amount">المبلغ (يُخصم من المصروفات ويُضاف لمديونية العميل)</label>
-                    <input type="number" id="incomp-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" />
-                  </div>
-                  <div class="form-group">
-                    <label for="incomp-date">التاريخ</label>
-                    <input type="date" id="incomp-date" class="form-control draft-field" lang="en" required />
-                  </div>
-                  <div class="form-group hidden" id="incomp-notes-group">
-                    <label for="incomp-notes">الملاحظات</label>
-                    <input type="text" id="incomp-notes" class="form-control draft-field" placeholder="سبب التعويض..." />
-                  </div>
+                  <div class="form-group"><label for="incomp-customer">اسم العميل</label><select id="incomp-customer" class="form-control draft-field" required><option value="">-- اختر العميل --</option></select></div>
+                  <div class="form-group"><label for="incomp-type">نوع التعويض</label><select id="incomp-type" class="form-control draft-field" required><option value="sim">شريحة</option><option value="cash">نقدي</option></select></div>
+                  <div class="form-group" id="incomp-simtype-group"><label for="incomp-simtype">الشركة</label><select id="incomp-simtype" class="form-control draft-field"><option value="">-- اختر الشركة --</option></select></div>
+                  <div class="form-group" id="incomp-duration-group"><label for="incomp-duration">المدة</label><select id="incomp-duration" class="form-control draft-field"><option value="">المدة</option></select></div>
+                  <div class="form-group" id="incomp-qty-group"><label for="incomp-qty">العدد</label><input type="text" inputmode="decimal" id="incomp-qty" class="form-control no-spinners draft-field" placeholder="0" required /></div>
+                  <div class="form-group" id="incomp-old-code-group"><label for="incomp-old-code" style="color:var(--danger);">الرمز القديم</label><input type="text" id="incomp-old-code" class="form-control draft-field" placeholder="أدخل الرمز القديم" /></div>
+                  <div class="form-group" id="incomp-new-code-group"><label for="incomp-new-code" style="color:var(--success);">الرمز الجديد</label><input type="text" id="incomp-new-code" class="form-control draft-field" placeholder="أدخل الرمز الجديد" /></div>
+                  <div class="form-group hidden" id="incomp-amount-group"><label for="incomp-amount">المبلغ (يُخصم من المصروفات ويُضاف لمديونية العميل)</label><input type="number" id="incomp-amount" class="form-control draft-field" min="0.01" step="any" placeholder="0.00" /></div>
+                  <div class="form-group"><label for="incomp-date">التاريخ</label><input type="date" id="incomp-date" class="form-control draft-field" lang="en" required /></div>
+                  <div class="form-group hidden" id="incomp-notes-group"><label for="incomp-notes">الملاحظات</label><input type="text" id="incomp-notes" class="form-control draft-field" placeholder="سبب التعويض..." /></div>
                 </div>
-                <div class="form-actions-full">
-                  <button type="submit" id="incomp-submit-btn" class="btn btn-primary">حفظ</button>
-                  <button type="button" id="incomp-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button>
-                </div>
+                <div class="form-actions-full"><button type="submit" id="incomp-submit-btn" class="btn btn-primary">حفظ</button><button type="button" id="incomp-cancel-edit" class="btn btn-outline hidden">إلغاء التعديل</button></div>
               </form>
             </div>
-
             <div class="card">
               <h2 class="card-title">فلتر التعويضات الواردة</h2>
               <div class="filter-grid">
@@ -1148,14 +537,13 @@
                 <div class="form-group"><label for="incomp-filter-month">الشهر</label><input type="month" id="incomp-filter-month" class="form-control" lang="en" /></div>
               </div>
             </div>
-
             <div class="card">
               <h2 class="card-title">سجل التعويضات الواردة من العملاء</h2>
               <div class="table-responsive">
                 <table>
-                  <thead><tr><th>العميل</th><th>النوع</th><th>التاريخ</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>الملاحظات</th><th>إجراءات</th></tr></thead>
-                  <tbody id="incomp-tbody"><tr><td colspan="9" class="empty-row">جاري التحميل...</td></tr></tbody>
-                  <tfoot><tr><td colspan="3">الإجمالي</td><td id="incomp-foot-qty">0</td><td colspan="2"></td><td id="incomp-foot-amount">0.00</td><td colspan="2"></td></tr></tfoot>
+                  <thead><tr><th>العميل</th><th>النوع</th><th>الشركة</th><th>المدة</th><th>التاريخ</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>الملاحظات</th><th>إجراءات</th></tr></thead>
+                  <tbody id="incomp-tbody"><tr><td colspan="11" class="empty-row">جاري التحميل...</td></tr></tbody>
+                  <tfoot><tr><td colspan="5">الإجمالي</td><td id="incomp-foot-qty">0</td><td colspan="2"></td><td id="incomp-foot-amount">0.00</td><td colspan="2"></td></tr></tfoot>
                 </table>
               </div>
               <div id="incomp-pagination" class="pagination-bar hidden"></div>
@@ -1163,23 +551,13 @@
           </div>
         </div>
 
-        <!-- تبويب فرعي: كشف حساب عميل -->
         <div id="panel-statement" class="hidden">
           <div class="card">
             <h2 class="card-title">إعداد كشف حساب العميل</h2>
             <div class="filter-grid">
-              <div class="form-group">
-                <label for="stmt-customer">اسم العميل</label>
-                <select id="stmt-customer" class="form-control"><option value="">-- اختر العميل --</option></select>
-              </div>
-              <div class="form-group">
-                <label for="stmt-date-from">من تاريخ (اختياري)</label>
-                <input type="date" id="stmt-date-from" class="form-control" lang="en" />
-              </div>
-              <div class="form-group">
-                <label for="stmt-date-to">إلى تاريخ (اختياري)</label>
-                <input type="date" id="stmt-date-to" class="form-control" lang="en" />
-              </div>
+              <div class="form-group"><label for="stmt-customer">اسم العميل</label><select id="stmt-customer" class="form-control"><option value="">-- اختر العميل --</option></select></div>
+              <div class="form-group"><label for="stmt-date-from">من تاريخ (اختياري)</label><input type="date" id="stmt-date-from" class="form-control" lang="en" /></div>
+              <div class="form-group"><label for="stmt-date-to">إلى تاريخ (اختياري)</label><input type="date" id="stmt-date-to" class="form-control" lang="en" /></div>
             </div>
             <div class="statement-actions-bar">
               <button type="button" id="btn-stmt-download-pdf" class="btn btn-pdf">تحميل PDF</button>
@@ -1193,16 +571,9 @@
 
           <div id="statement-printable-area" class="hidden">
             <div class="statement-header">
-              <div>
-                <h2>كشف حساب عميل تفصيلي</h2>
-                <div class="statement-meta" id="stmt-header-customer">العميل: -</div>
-              </div>
-              <div style="text-align:left;">
-                <div class="statement-meta" id="stmt-header-period">الفترة: الكل</div>
-                <div class="statement-meta" id="stmt-header-generated">تاريخ التقرير: -</div>
-              </div>
+              <div><h2>كشف حساب عميل تفصيلي</h2><div class="statement-meta" id="stmt-header-customer">العميل: -</div></div>
+              <div style="text-align:left;"><div class="statement-meta" id="stmt-header-period">الفترة: الكل</div><div class="statement-meta" id="stmt-header-generated">تاريخ التقرير: -</div></div>
             </div>
-
             <div class="statement-summary-grid">
               <div class="summary-metric-card debt-card"><span class="summary-metric-label">رصيد أول المدة</span><span id="stmt-sum-opening" class="summary-metric-value">0.00</span></div>
               <div class="summary-metric-card revenue-card"><span class="summary-metric-label">إجمالي المبيعات (+)</span><span id="stmt-sum-sales" class="summary-metric-value">0.00</span></div>
@@ -1212,23 +583,16 @@
               <div class="summary-metric-card withdrawal-card"><span class="summary-metric-label">مشتريات من العميل (−)</span><span id="stmt-sum-purchases" class="summary-metric-value">0.00</span></div>
               <div class="summary-metric-card profit-card" style="grid-column: span 2;"><span class="summary-metric-label">صافي المديونية المتبقية على العميل</span><span id="stmt-sum-net" class="summary-metric-value">0.00</span></div>
             </div>
-
-            <!-- 1. فواتير المبيعات (بدون عمود الرمز) -->
             <div class="statement-section">
               <div class="statement-section-title">1. فواتير المبيعات</div>
               <div class="table-responsive">
                 <table>
-                  <thead>
-                    <tr><th>التاريخ</th><th>المدة</th><th>نوع الشريحة</th><th>العدد</th><th>سعر الواحدة</th><th>الإجمالي</th></tr>
-                  </thead>
+                  <thead><tr><th>التاريخ</th><th>المدة</th><th>نوع الشريحة</th><th>العدد</th><th>سعر الواحدة</th><th>الإجمالي</th></tr></thead>
                   <tbody id="stmt-sales-tbody"></tbody>
-                  <tfoot>
-                    <tr><td colspan="3">إجمالي المبيعات</td><td id="stmt-sales-qty">0</td><td></td><td id="stmt-sales-total">0.00</td></tr>
-                  </tfoot>
+                  <tfoot><tr><td colspan="3">إجمالي المبيعات</td><td id="stmt-sales-qty">0</td><td></td><td id="stmt-sales-total">0.00</td></tr></tfoot>
                 </table>
               </div>
             </div>
-
             <div class="statement-section">
               <div class="statement-section-title">2. دفعات السداد</div>
               <div class="table-responsive">
@@ -1239,29 +603,26 @@
                 </table>
               </div>
             </div>
-
             <div class="statement-section">
               <div class="statement-section-title">3. التعويضات الصادرة للعميل</div>
               <div class="table-responsive">
                 <table>
-                  <thead><tr><th>التاريخ</th><th>النوع</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
+                  <thead><tr><th>التاريخ</th><th>النوع</th><th>الشركة</th><th>المدة</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
                   <tbody id="stmt-outcomp-tbody"></tbody>
-                  <tfoot><tr><td colspan="2">الإجمالي</td><td id="stmt-outcomp-qty">0</td><td colspan="2"></td><td id="stmt-outcomp-total">0.00</td><td></td></tr></tfoot>
+                  <tfoot><tr><td colspan="4">الإجمالي</td><td id="stmt-outcomp-qty">0</td><td colspan="2"></td><td id="stmt-outcomp-total">0.00</td><td></td></tr></tfoot>
                 </table>
               </div>
             </div>
-
             <div class="statement-section">
               <div class="statement-section-title">4. التعويضات الواردة من العميل</div>
               <div class="table-responsive">
                 <table>
-                  <thead><tr><th>التاريخ</th><th>النوع</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
+                  <thead><tr><th>التاريخ</th><th>النوع</th><th>الشركة</th><th>المدة</th><th>العدد</th><th>الرمز القديم</th><th>الرمز الجديد</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
                   <tbody id="stmt-incomp-tbody"></tbody>
-                  <tfoot><tr><td colspan="2">الإجمالي</td><td id="stmt-incomp-qty">0</td><td colspan="2"></td><td id="stmt-incomp-total">0.00</td><td></td></tr></tfoot>
+                  <tfoot><tr><td colspan="4">الإجمالي</td><td id="stmt-incomp-qty">0</td><td colspan="2"></td><td id="stmt-incomp-total">0.00</td><td></td></tr></tfoot>
                 </table>
               </div>
             </div>
-
             <div class="statement-section">
               <div class="statement-section-title">5. المشتريات من العميل</div>
               <div class="table-responsive">
@@ -1272,13 +633,11 @@
                 </table>
               </div>
             </div>
-
             <div class="statement-final-box">
               <span class="statement-final-label">إجمالي المديونية المتبقية على العميل:</span>
               <span id="stmt-final-net-value" class="statement-final-value">0.00</span>
             </div>
           </div>
-
           <div id="stmt-empty-placeholder" class="card" style="text-align:center; color:var(--text-muted); font-weight:700;">
             اختر اسم العميل من الأعلى لعرض كشف الحساب التفصيلي وإمكانية تحميله أو مشاركته عبر واتساب.
           </div>
@@ -1592,22 +951,26 @@
           </h2>
           <div class="custody-box">
             <div class="form-group">
-              <label for="profits-custody-input">العهدة (تُخصم من صافي الربح قبل التوزيع)</label>
+              <label for="profits-custody-input">العهدة (تُخصم من إجمالي مديونيات العملاء قبل التوزيع)</label>
               <input type="number" id="profits-custody-input" class="form-control" min="0" step="any" placeholder="0.00" />
             </div>
             <button type="button" id="btn-save-custody" class="btn btn-save-custody">حفظ العهدة</button>
           </div>
           <div class="profits-summary-grid" style="margin-bottom: 16px;">
+            <div class="summary-metric-card debt-card"><span class="summary-metric-label">إجمالي مديونيات العملاء</span><span id="profits-total-debt" class="summary-metric-value">0.00</span></div>
+            <div class="summary-metric-card custody-card"><span class="summary-metric-label">العهدة</span><span id="profits-custody-value" class="summary-metric-value">0.00</span></div>
+            <div class="summary-metric-card distributable-card"><span class="summary-metric-label">المتبقي للتوزيع (المديونية − العهدة)</span><span id="profits-distributable-profit" class="summary-metric-value">0.00</span></div>
             <div class="summary-metric-card revenue-card"><span class="summary-metric-label">إجمالي الإيرادات</span><span id="profits-total-revenue" class="summary-metric-value">0.00</span></div>
             <div class="summary-metric-card expense-card"><span class="summary-metric-label">إجمالي المصروفات</span><span id="profits-total-expense" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card profit-card"><span class="summary-metric-label">صافي الربح</span><span id="profits-net-profit" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card custody-card"><span class="summary-metric-label">العهدة</span><span id="profits-custody-value" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card distributable-card"><span class="summary-metric-label">المتبقي للتوزيع</span><span id="profits-distributable-profit" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card withdrawal-card"><span class="summary-metric-label">إجمالي المسحوبات الشخصية</span><span id="profits-total-withdrawals" class="summary-metric-value">0.00</span></div>
+            <div class="summary-metric-card profit-card"><span class="summary-metric-label">صافي الربح (إرشادي)</span><span id="profits-net-profit" class="summary-metric-value">0.00</span></div>
+          </div>
+          <div class="summary-metric-card withdrawal-card" style="margin-bottom: 16px; flex-direction: row; align-items: center; justify-content: space-between;">
+            <span class="summary-metric-label">إجمالي المسحوبات الشخصية</span>
+            <span id="profits-total-withdrawals" class="summary-metric-value">0.00</span>
           </div>
           <div class="table-responsive">
             <table>
-              <thead><tr><th>الاسم</th><th>نصيبه من الربح</th><th>إجمالي مسحوباته</th><th>الصافي المستحق له</th></tr></thead>
+              <thead><tr><th>الاسم</th><th>نصيبه من التوزيع</th><th>إجمالي مسحوباته</th><th>الصافي المستحق له</th></tr></thead>
               <tbody id="profits-tbody"><tr><td colspan="4" class="empty-row">لا يوجد أشخاص مضافين في قائمة المسحوبات الشخصية</td></tr></tbody>
               <tfoot><tr><td>الإجمالي</td><td id="profits-foot-share">0.00</td><td id="profits-foot-withdrawals">0.00</td><td id="profits-foot-net">0.00</td></tr></tfoot>
             </table>
@@ -1618,7 +981,6 @@
     </main>
   </div>
 
-  <!-- نافذة إضافة / تعديل -->
   <div id="entity-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <h3 id="entity-modal-title" class="modal-title">إدارة البيانات</h3>
@@ -1644,8 +1006,8 @@
     };
 
     const ALLOWED_EMAILS = ["mahmoud.sebaey2000@gmail.com", "indexelkalioby@gmail.com"];
-    const NAV_STORAGE_KEY = "rev_exp_last_nav_v9";
-    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v9";
+    const NAV_STORAGE_KEY = "rev_exp_last_nav_v10";
+    const DRAFT_STORAGE_KEY = "rev_exp_drafts_v10";
     const PAGE_SIZE = 15;
 
     const app = initializeApp(firebaseConfig);
@@ -1768,8 +1130,8 @@
     const draftFieldIds = [
       "payments-customer","payments-amount","payments-date",
       "opening-customer","opening-amount","opening-notes",
-      "comp-customer","comp-type","comp-qty","comp-old-code","comp-new-code","comp-amount","comp-notes","comp-date",
-      "incomp-customer","incomp-type","incomp-qty","incomp-old-code","incomp-new-code","incomp-amount","incomp-notes","incomp-date",
+      "comp-customer","comp-type","comp-simtype","comp-duration","comp-qty","comp-old-code","comp-new-code","comp-amount","comp-notes","comp-date",
+      "incomp-customer","incomp-type","incomp-simtype","incomp-duration","incomp-qty","incomp-old-code","incomp-new-code","incomp-amount","incomp-notes","incomp-date",
       "id-number","id-date","id-qty","id-price",
       "cp-customer","cp-type","cp-duration","cp-simtype","cp-router-model","cp-qty","cp-price","cp-date","cp-notes",
       "individuals-name","individuals-amount","individuals-date","individuals-notes",
@@ -1889,11 +1251,11 @@
     function startRealtimeListeners() {
       const arSort = (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "ar", { sensitivity: "base" });
       subscribeCollection("customers", (rows) => { state.customers = rows; populateCustomerSelects(); restoreDrafts(); }, ["name","customerName","title"], arSort);
-      subscribeCollection("durations", (rows) => { state.durations = rows; refreshAllSalesRowSelects(); populatePurchaseDurationAndSimSelects(); restoreDrafts(); }, ["name","duration","value","label"], (a, b) => {
+      subscribeCollection("durations", (rows) => { state.durations = rows; refreshAllSalesRowSelects(); populateDurationAndSimSelects(); restoreDrafts(); }, ["name","duration","value","label"], (a, b) => {
         const na = parseFloat(String(a.name ?? "").trim()), nb = parseFloat(String(b.name ?? "").trim());
         return (!Number.isNaN(na) && !Number.isNaN(nb)) ? na - nb : String(a.name ?? "").localeCompare(String(b.name ?? ""), "ar", { numeric: true });
       });
-      subscribeCollection("simTypes", (rows) => { state.simTypes = rows; refreshAllSalesRowSelects(); populatePurchaseDurationAndSimSelects(); restoreDrafts(); }, ["name","type","simType","title"]);
+      subscribeCollection("simTypes", (rows) => { state.simTypes = rows; refreshAllSalesRowSelects(); populateDurationAndSimSelects(); restoreDrafts(); }, ["name","type","simType","title"]);
       subscribeCollection("router_models_list", (rows) => { state.router_models_list = rows; populateRouterModelsSelect(); restoreDrafts(); }, null, arSort);
       subscribeCollection("individuals_list", (rows) => { state.individuals_list = rows; populateEntitySelect("individuals-name","individuals-filter-name",rows,"-- اختر الاسم --"); restoreDrafts(); }, null, arSort);
       subscribeCollection("employees_list", (rows) => { state.employees_list = rows; populateEntitySelect("employees-name","employees-filter-name",rows,"-- اختر الموظف --"); restoreDrafts(); }, null, arSort);
@@ -1910,8 +1272,8 @@
       });
       subscribeCollection("paymentRecords", (rows) => { state.payments = rows.map((r) => ({ ...r, date: normalizeDateOnly(r.date || r.dateTime || ""), amount: Number(r.amount) || 0 })); });
       subscribeCollection("opening_balances", (rows) => { state.openingBalances = rows.map((r) => ({ ...r, amount: Number(r.amount) || 0, notes: r.notes || "" })); });
-      subscribeCollection("compensations", (rows) => { state.compensations = rows.map((r) => ({ ...r, type: r.type === "cash" ? "cash" : "sim", date: normalizeDateOnly(r.date || r.dateTime || ""), qty: Number(r.qty) || 0, oldCode: r.oldCode || "", newCode: r.newCode || "", amount: Number(r.amount) || 0, notes: r.notes || "" })); });
-      subscribeCollection("incoming_compensations", (rows) => { state.incomingCompensations = rows.map((r) => ({ ...r, type: r.type === "cash" ? "cash" : "sim", date: normalizeDateOnly(r.date || r.dateTime || ""), qty: Number(r.qty) || 0, oldCode: r.oldCode || "", newCode: r.newCode || "", amount: Number(r.amount) || 0, notes: r.notes || "" })); });
+      subscribeCollection("compensations", (rows) => { state.compensations = rows.map((r) => ({ ...r, type: r.type === "cash" ? "cash" : "sim", date: normalizeDateOnly(r.date || r.dateTime || ""), qty: Number(r.qty) || 0, oldCode: r.oldCode || "", newCode: r.newCode || "", simTypeId: r.simTypeId || "", simTypeName: r.simTypeName || "", durationId: r.durationId || "", durationName: r.durationName || "", amount: Number(r.amount) || 0, notes: r.notes || "" })); });
+      subscribeCollection("incoming_compensations", (rows) => { state.incomingCompensations = rows.map((r) => ({ ...r, type: r.type === "cash" ? "cash" : "sim", date: normalizeDateOnly(r.date || r.dateTime || ""), qty: Number(r.qty) || 0, oldCode: r.oldCode || "", newCode: r.newCode || "", simTypeId: r.simTypeId || "", simTypeName: r.simTypeName || "", durationId: r.durationId || "", durationName: r.durationName || "", amount: Number(r.amount) || 0, notes: r.notes || "" })); });
       subscribeCollection("id_invoices", (rows) => { state.idInvoices = rows; });
       subscribeCollection("customer_purchases", (rows) => { state.customerPurchases = rows.map((r) => ({ ...r, type: r.type === "router" ? "router" : "sim", date: normalizeDateOnly(r.date || ""), qty: Number(r.qty) || 0, price: Number(r.price) || 0, total: r.total !== undefined ? (Number(r.total) || 0) : ((Number(r.qty) || 0) * (Number(r.price) || 0)), notes: r.notes || "" })); });
       subscribeCollection("individuals_expenses", (rows) => { state.individualsExpenses = rows; });
@@ -1945,11 +1307,29 @@
       });
       document.querySelectorAll("#sales-items-container .sales-item-row").forEach((r) => refreshRowSelects(r));
     }
-    function populatePurchaseDurationAndSimSelects() {
-      const dSel = document.getElementById("cp-duration"), sSel = document.getElementById("cp-simtype");
-      if (dSel) { const prev = dSel.value; dSel.innerHTML = `<option value="">المدة</option>`; sortDurationsSequential(state.durations).forEach((d) => { if (!d.name) return; const o = document.createElement("option"); o.value = d.id; o.textContent = d.name; dSel.appendChild(o); }); if (prev) dSel.value = prev; }
-      if (sSel) { const prev = sSel.value; sSel.innerHTML = `<option value="">-- نوع الشريحة --</option>`; state.simTypes.forEach((s) => { if (!s.name) return; const o = document.createElement("option"); o.value = s.id; o.textContent = s.name; sSel.appendChild(o); }); if (prev) sSel.value = prev; }
+
+    function populateDurationAndSimSelects() {
+      const sortedDurs = sortDurationsSequential(state.durations);
+      ["cp-duration", "comp-duration", "incomp-duration"].forEach((id) => {
+        const dSel = document.getElementById(id); if (!dSel) return;
+        const prev = dSel.value;
+        dSel.innerHTML = `<option value="">المدة</option>`;
+        sortedDurs.forEach((d) => { if (!d.name) return; const o = document.createElement("option"); o.value = d.id; o.textContent = d.name; dSel.appendChild(o); });
+        if (prev) dSel.value = prev;
+      });
+      [
+        { id: "cp-simtype", p: "-- نوع الشريحة --" },
+        { id: "comp-simtype", p: "-- اختر الشركة --" },
+        { id: "incomp-simtype", p: "-- اختر الشركة --" }
+      ].forEach(({ id, p }) => {
+        const sSel = document.getElementById(id); if (!sSel) return;
+        const prev = sSel.value;
+        sSel.innerHTML = `<option value="">${p}</option>`;
+        state.simTypes.forEach((s) => { if (!s.name) return; const o = document.createElement("option"); o.value = s.id; o.textContent = s.name; sSel.appendChild(o); });
+        if (prev) sSel.value = prev;
+      });
     }
+
     function populateRouterModelsSelect() {
       const sel = document.getElementById("cp-router-model"); if (!sel) return;
       const prev = sel.value; sel.innerHTML = `<option value="">-- اختر الموديل --</option>`;
@@ -2276,6 +1656,8 @@
 
     function updateCompTypeVisibility(prefix) {
       const isCash = document.getElementById(`${prefix}-type`)?.value === "cash";
+      document.getElementById(`${prefix}-simtype-group`)?.classList.toggle("hidden", isCash);
+      document.getElementById(`${prefix}-duration-group`)?.classList.toggle("hidden", isCash);
       document.getElementById(`${prefix}-qty-group`)?.classList.toggle("hidden", isCash);
       document.getElementById(`${prefix}-old-code-group`)?.classList.toggle("hidden", isCash);
       document.getElementById(`${prefix}-new-code-group`)?.classList.toggle("hidden", isCash);
@@ -2291,6 +1673,10 @@
         e.preventDefault();
         const editId = document.getElementById(`${prefix}-edit-id`).value, customerId = document.getElementById(`${prefix}-customer`).value;
         const type = document.getElementById(`${prefix}-type`).value === "cash" ? "cash" : "sim", date = document.getElementById(`${prefix}-date`).value;
+        const simTypeId = type === "sim" ? (document.getElementById(`${prefix}-simtype`).value || "") : "";
+        const simTypeName = type === "sim" ? getNameById(state.simTypes, simTypeId, "", "") : "";
+        const durationId = type === "sim" ? (document.getElementById(`${prefix}-duration`).value || "") : "";
+        const durationName = type === "sim" ? getNameById(state.durations, durationId, "", "") : "";
         const qty = type === "sim" ? (Number(document.getElementById(`${prefix}-qty`).value) || 0) : 0;
         const oldCode = type === "sim" ? document.getElementById(`${prefix}-old-code`).value.trim() : "";
         const newCode = type === "sim" ? document.getElementById(`${prefix}-new-code`).value.trim() : "";
@@ -2299,11 +1685,11 @@
         if (!customerId || !date) { showToast("يرجى اختيار العميل والتاريخ", true); return; }
         if (type === "sim" && qty <= 0) { showToast("يرجى إدخال عدد الشرائح", true); return; }
         if (type === "cash" && amount <= 0) { showToast("يرجى إدخال مبلغ التعويض النقدي", true); return; }
-        const payload = { customerId, customerName: getNameById(state.customers, customerId, "", ""), type, qty, oldCode, newCode, amount, notes, date };
+        const payload = { customerId, customerName: getNameById(state.customers, customerId, "", ""), type, simTypeId, simTypeName, durationId, durationName, qty, oldCode, newCode, amount, notes, date };
         try {
           if (editId) { await updateDoc(doc(db, colName, editId), payload); showToast("تم تعديل التعويض"); }
           else { await addDoc(collection(db, colName), { ...payload, createdAt: Date.now() }); showToast(type === "cash" ? cashToast : "تم حفظ تعويض الشريحة"); }
-          clearFormDrafts([`${prefix}-customer`,`${prefix}-type`,`${prefix}-qty`,`${prefix}-old-code`,`${prefix}-new-code`,`${prefix}-amount`,`${prefix}-notes`,`${prefix}-date`]);
+          clearFormDrafts([`${prefix}-customer`,`${prefix}-type`,`${prefix}-simtype`,`${prefix}-duration`,`${prefix}-qty`,`${prefix}-old-code`,`${prefix}-new-code`,`${prefix}-amount`,`${prefix}-notes`,`${prefix}-date`]);
           resetForm();
         } catch (err) { showToast("خطأ في الحفظ: " + err.message, true); }
       });
@@ -2316,6 +1702,8 @@
         const i = state[stateKey].find((x) => x.id === id); if (!i) return;
         document.getElementById(`${prefix}-edit-id`).value = i.id; const ct = i.type === "cash" ? "cash" : "sim";
         document.getElementById(`${prefix}-customer`).value = i.customerId || ""; document.getElementById(`${prefix}-type`).value = ct; updateCompTypeVisibility(prefix);
+        document.getElementById(`${prefix}-simtype`).value = ct === "sim" ? (i.simTypeId || "") : "";
+        document.getElementById(`${prefix}-duration`).value = ct === "sim" ? (i.durationId || "") : "";
         document.getElementById(`${prefix}-qty`).value = ct === "sim" ? (i.qty || "") : ""; document.getElementById(`${prefix}-old-code`).value = ct === "sim" ? (i.oldCode || "") : "";
         document.getElementById(`${prefix}-new-code`).value = ct === "sim" ? (i.newCode || "") : ""; document.getElementById(`${prefix}-amount`).value = ct === "cash" ? (i.amount || "") : "";
         document.getElementById(`${prefix}-notes`).value = i.notes || ""; document.getElementById(`${prefix}-date`).value = i.date;
@@ -2541,10 +1929,12 @@
       const fC = document.getElementById(`${prefix}-filter-customer`).value, fT = document.getElementById(`${prefix}-filter-type`).value, fM = document.getElementById(`${prefix}-filter-month`).value;
       const rows = state[stateKey].filter((i) => matchesCustomerFilter(i, fC) && (!fT || (i.type==="cash"?"cash":"sim")===fT) && (!fM || (i.date||"").startsWith(fM)));
       const meta = paginateArray(rows, prefix);
-      document.getElementById(`${prefix}-tbody`).innerHTML = !meta.totalItems ? `<tr><td colspan="9" class="empty-row">لا توجد تعويضات مطابقة</td></tr>`
+      document.getElementById(`${prefix}-tbody`).innerHTML = !meta.totalItems ? `<tr><td colspan="11" class="empty-row">لا توجد تعويضات مطابقة</td></tr>`
         : meta.pageItems.map((i) => {
             const c = i.type === "cash";
-            return `<tr><td>${escapeHtml(getNameById(state.customers,i.customerId,i.customerName,"عميل"))}</td><td>${c?`<span class="badge-cash">نقدي</span>`:`<span class="badge-sim">شريحة</span>`}</td><td>${escapeHtml(i.date||"")}</td><td>${c?"-":formatQty(i.qty)}</td><td>${c||!i.oldCode?"-":`<span class="code-old-text">${escapeHtml(i.oldCode)}</span>`}</td><td>${c||!i.newCode?"-":`<span class="code-new-text">${escapeHtml(i.newCode)}</span>`}</td><td>${c?formatNumber(i.amount):"-"}</td><td>${escapeHtml(i.notes||"-")}</td><td><div class="action-btns"><button type="button" class="btn btn-edit-outline" onclick="${editFn}('${i.id}')">تعديل</button><button type="button" class="btn btn-danger-outline" onclick="${delFn}('${i.id}')">حذف</button></div></td></tr>`;
+            const compName = c ? "-" : escapeHtml(getNameById(state.simTypes, i.simTypeId, i.simTypeName, "-"));
+            const durName = c ? "-" : escapeHtml(getNameById(state.durations, i.durationId, i.durationName, "-"));
+            return `<tr><td>${escapeHtml(getNameById(state.customers,i.customerId,i.customerName,"عميل"))}</td><td>${c?`<span class="badge-cash">نقدي</span>`:`<span class="badge-sim">شريحة</span>`}</td><td>${compName}</td><td>${durName}</td><td>${escapeHtml(i.date||"")}</td><td>${c?"-":formatQty(i.qty)}</td><td>${c||!i.oldCode?"-":`<span class="code-old-text">${escapeHtml(i.oldCode)}</span>`}</td><td>${c||!i.newCode?"-":`<span class="code-new-text">${escapeHtml(i.newCode)}</span>`}</td><td>${c?formatNumber(i.amount):"-"}</td><td>${escapeHtml(i.notes||"-")}</td><td><div class="action-btns"><button type="button" class="btn btn-edit-outline" onclick="${editFn}('${i.id}')">تعديل</button><button type="button" class="btn btn-danger-outline" onclick="${delFn}('${i.id}')">حذف</button></div></td></tr>`;
           }).join("");
       document.getElementById(`${prefix}-foot-qty`).textContent = formatQty(rows.filter((x)=>x.type!=="cash").reduce((a,x)=>a+(Number(x.qty)||0),0));
       document.getElementById(`${prefix}-foot-amount`).textContent = formatNumber(rows.filter((x)=>x.type==="cash").reduce((a,x)=>a+(Number(x.amount)||0),0));
@@ -2650,8 +2040,8 @@
         : pRows.map((p)=>`<tr><td>${escapeHtml(p.date||"")}</td><td>${formatNumber(p.amount)}</td></tr>`).join("");
       document.getElementById("stmt-payments-total").textContent = formatNumber(sumP);
 
-      const mapC = (rows, empty) => !rows.length ? `<tr><td colspan="7" class="empty-row">${empty}</td></tr>`
-        : rows.map((c)=>{const ca=c.type==="cash";return `<tr><td>${escapeHtml(c.date||"")}</td><td>${ca?"نقدي":"شريحة"}</td><td>${ca?"-":formatQty(c.qty)}</td><td>${ca||!c.oldCode?"-":`<span class="code-old-text">${escapeHtml(c.oldCode)}</span>`}</td><td>${ca||!c.newCode?"-":`<span class="code-new-text">${escapeHtml(c.newCode)}</span>`}</td><td>${ca?formatNumber(c.amount):"-"}</td><td>${escapeHtml(c.notes||"-")}</td></tr>`;}).join("");
+      const mapC = (rows, empty) => !rows.length ? `<tr><td colspan="9" class="empty-row">${empty}</td></tr>`
+        : rows.map((c)=>{const ca=c.type==="cash";return `<tr><td>${escapeHtml(c.date||"")}</td><td>${ca?"نقدي":"شريحة"}</td><td>${ca?"-":escapeHtml(getNameById(state.simTypes,c.simTypeId,c.simTypeName,"-"))}</td><td>${ca?"-":escapeHtml(getNameById(state.durations,c.durationId,c.durationName,"-"))}</td><td>${ca?"-":formatQty(c.qty)}</td><td>${ca||!c.oldCode?"-":`<span class="code-old-text">${escapeHtml(c.oldCode)}</span>`}</td><td>${ca||!c.newCode?"-":`<span class="code-new-text">${escapeHtml(c.newCode)}</span>`}</td><td>${ca?formatNumber(c.amount):"-"}</td><td>${escapeHtml(c.notes||"-")}</td></tr>`;}).join("");
       document.getElementById("stmt-outcomp-tbody").innerHTML = mapC(oRows, "لا توجد تعويضات صادرة");
       document.getElementById("stmt-outcomp-qty").textContent = formatQty(sumOQ); document.getElementById("stmt-outcomp-total").textContent = formatNumber(sumOC);
       document.getElementById("stmt-incomp-tbody").innerHTML = mapC(iRows, "لا توجد تعويضات واردة");
@@ -2739,15 +2129,18 @@
       document.getElementById("current-month-expense").textContent = formatNumber(totalExpenses);
       document.getElementById("current-month-debt").textContent = formatNumber(totalDebt);
       document.getElementById("current-month-withdrawals").textContent = formatNumber(wd);
-      renderProfitsTab(m, sales, totalExpenses, wd);
+      renderProfitsTab(m, sales, totalExpenses, wd, totalDebt);
     }
 
-    function renderProfitsTab(m, totalRev, totalExp, totalWd) {
-      const net = totalRev - totalExp, custody = Number(state.monthlyCustody[m]) || 0, dist = net - custody;
+    function renderProfitsTab(m, totalRev, totalExp, totalWd, totalDebt) {
+      const net = totalRev - totalExp;
+      const custody = Number(state.monthlyCustody[m]) || 0;
+      const dist = totalDebt - custody;
       const cIn = document.getElementById("profits-custody-input");
       if (cIn && lastLoadedCustodyMonth !== m && document.activeElement !== cIn) { cIn.value = custody > 0 ? custody : ""; lastLoadedCustodyMonth = m; }
       const partners = sortCustomersAlpha(state.withdrawals_list), count = partners.length, share = count > 0 ? dist / count : 0;
       const lbl = document.getElementById("profits-month-label"); if (lbl) lbl.textContent = m ? `(${m})` : "";
+      document.getElementById("profits-total-debt").textContent = formatNumber(totalDebt);
       document.getElementById("profits-total-revenue").textContent = formatNumber(totalRev);
       document.getElementById("profits-total-expense").textContent = formatNumber(totalExp);
       document.getElementById("profits-net-profit").textContent = formatNumber(net);
