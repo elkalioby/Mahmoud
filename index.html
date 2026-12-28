@@ -1,3 +1,5 @@
+index-v2.html
+100%
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -150,7 +152,7 @@
     .summary-metric-card.profit-card .summary-metric-label, .summary-metric-card.profit-card .summary-metric-value { color: #1d4ed8; }
 
     .custody-box { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; background: #fff7ed; border: 1px solid #fdba74; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px; }
-    .custody-box .form-group { flex: 1 1 220px; max-width: 340px; }
+    .custody-box .form-group { flex: 1 1 200px; max-width: 280px; }
     .custody-box label { color: #9a3412; }
     .custody-box .btn-save-custody { background: #c2410c; color: #ffffff; height: 38px; padding: 0 20px; }
     .custody-box .btn-save-custody:hover:not(:disabled) { background: #9a3412; }
@@ -951,26 +953,22 @@
           </h2>
           <div class="custody-box">
             <div class="form-group">
-              <label for="profits-custody-input">العهدة (تُخصم من إجمالي مديونيات العملاء قبل التوزيع)</label>
+              <label for="profits-custody-input">العهدة</label>
               <input type="number" id="profits-custody-input" class="form-control" min="0" step="any" placeholder="0.00" />
             </div>
             <button type="button" id="btn-save-custody" class="btn btn-save-custody">حفظ العهدة</button>
           </div>
           <div class="profits-summary-grid" style="margin-bottom: 16px;">
-            <div class="summary-metric-card debt-card"><span class="summary-metric-label">إجمالي مديونيات العملاء</span><span id="profits-total-debt" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card custody-card"><span class="summary-metric-label">العهدة</span><span id="profits-custody-value" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card distributable-card"><span class="summary-metric-label">المتبقي للتوزيع (المديونية − العهدة)</span><span id="profits-distributable-profit" class="summary-metric-value">0.00</span></div>
             <div class="summary-metric-card revenue-card"><span class="summary-metric-label">إجمالي الإيرادات</span><span id="profits-total-revenue" class="summary-metric-value">0.00</span></div>
             <div class="summary-metric-card expense-card"><span class="summary-metric-label">إجمالي المصروفات</span><span id="profits-total-expense" class="summary-metric-value">0.00</span></div>
-            <div class="summary-metric-card profit-card"><span class="summary-metric-label">صافي الربح (إرشادي)</span><span id="profits-net-profit" class="summary-metric-value">0.00</span></div>
-          </div>
-          <div class="summary-metric-card withdrawal-card" style="margin-bottom: 16px; flex-direction: row; align-items: center; justify-content: space-between;">
-            <span class="summary-metric-label">إجمالي المسحوبات الشخصية</span>
-            <span id="profits-total-withdrawals" class="summary-metric-value">0.00</span>
+            <div class="summary-metric-card profit-card"><span class="summary-metric-label">صافي الربح</span><span id="profits-net-profit" class="summary-metric-value">0.00</span></div>
+            <div class="summary-metric-card custody-card"><span class="summary-metric-label">العهدة</span><span id="profits-custody-value" class="summary-metric-value">0.00</span></div>
+            <div class="summary-metric-card distributable-card"><span class="summary-metric-label">المتبقي للتوزيع</span><span id="profits-distributable-profit" class="summary-metric-value">0.00</span></div>
+            <div class="summary-metric-card withdrawal-card"><span class="summary-metric-label">إجمالي المسحوبات الشخصية</span><span id="profits-total-withdrawals" class="summary-metric-value">0.00</span></div>
           </div>
           <div class="table-responsive">
             <table>
-              <thead><tr><th>الاسم</th><th>نصيبه من التوزيع</th><th>إجمالي مسحوباته</th><th>الصافي المستحق له</th></tr></thead>
+              <thead><tr><th>الاسم</th><th>نصيبه من الربح</th><th>إجمالي مسحوباته</th><th>الصافي المستحق له</th></tr></thead>
               <tbody id="profits-tbody"><tr><td colspan="4" class="empty-row">لا يوجد أشخاص مضافين في قائمة المسحوبات الشخصية</td></tr></tbody>
               <tfoot><tr><td>الإجمالي</td><td id="profits-foot-share">0.00</td><td id="profits-foot-withdrawals">0.00</td><td id="profits-foot-net">0.00</td></tr></tfoot>
             </table>
@@ -2135,17 +2133,18 @@
     function renderProfitsTab(m, totalRev, totalExp, totalWd, totalDebt) {
       const net = totalRev - totalExp;
       const custody = Number(state.monthlyCustody[m]) || 0;
-      const dist = totalDebt - custody;
+      const distCard = net - custody;
+      const aboveCustody = custody > 0 ? Math.max(0, totalDebt - custody) : 0;
+      const partnersPool = custody > 0 ? (aboveCustody + net - custody) : net;
       const cIn = document.getElementById("profits-custody-input");
       if (cIn && lastLoadedCustodyMonth !== m && document.activeElement !== cIn) { cIn.value = custody > 0 ? custody : ""; lastLoadedCustodyMonth = m; }
-      const partners = sortCustomersAlpha(state.withdrawals_list), count = partners.length, share = count > 0 ? dist / count : 0;
+      const partners = sortCustomersAlpha(state.withdrawals_list), count = partners.length, share = count > 0 ? partnersPool / count : 0;
       const lbl = document.getElementById("profits-month-label"); if (lbl) lbl.textContent = m ? `(${m})` : "";
-      document.getElementById("profits-total-debt").textContent = formatNumber(totalDebt);
       document.getElementById("profits-total-revenue").textContent = formatNumber(totalRev);
       document.getElementById("profits-total-expense").textContent = formatNumber(totalExp);
       document.getElementById("profits-net-profit").textContent = formatNumber(net);
       document.getElementById("profits-custody-value").textContent = formatNumber(custody);
-      document.getElementById("profits-distributable-profit").textContent = formatNumber(dist);
+      document.getElementById("profits-distributable-profit").textContent = formatNumber(distCard);
       document.getElementById("profits-total-withdrawals").textContent = formatNumber(totalWd);
 
       const tbody = document.getElementById("profits-tbody");
@@ -2165,3 +2164,4 @@
   </script>
 </body>
 </html>
+Displaying index-v2.html.
